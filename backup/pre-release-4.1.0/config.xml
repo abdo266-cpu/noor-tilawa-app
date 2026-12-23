@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="com.noor.tilawa" version="1.0.0" xmlns="http://www.w3.org/ns/widgets">
+  <name>نور التلاوة</name>
+  <content src="index.html"/>
+  <access origin="https://*.mp3quran.net"/>
+  <allow-intent href="https://*/*"/>
+  <preference name="android-minSdkVersion" value="24"/>
+</widget>

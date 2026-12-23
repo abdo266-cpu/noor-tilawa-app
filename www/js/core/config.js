@@ -1,0 +1,46 @@
+/*
+ * Noor Tilawa — Core config (التكوين المركزي)
+ * نقطة واحدة لكل الإعدادات الثابتة: الإصدار، روابط التحديث، مفاتيح التخزين، الميزات الافتراضية.
+ * لا تحتوي على أي أسرار؛ كل ما هنا يذهب مع ملفات الويب العامة.
+ */
+(function (global) {
+  'use strict';
+  const Noor = (global.Noor = global.Noor || {});
+
+  Noor.Config = Object.freeze({
+    appName: 'نور التلاوة',
+    // يجب أن يوازي version في config.xml و package.json
+    version: '4.1.0',
+    build: 40100,
+    widgetId: 'com.noor.tilawa',
+
+    // رابط ملف التحديثات (update-manifest.json). اتركه فارغًا لتعطيل فحص التحديثات عن بُعد.
+    // مثال: 'https://raw.githubusercontent.com/<user>/<repo>/main/update-manifest.json'
+    // يجب أن يكون https (يُسمح بـ http محليًا على localhost فقط لأغراض الاختبار).
+    updateManifestUrl: '',
+    // أقل مدة بين فحصين تلقائيين (6 ساعات)
+    updateCheckIntervalMs: 6 * 60 * 60 * 1000,
+    // الملفات التي يُسمح بتحديثها عن بُعد (محتوى JSON فقط — لا كود ولا HTML ولا JS)
+    contentFiles: Object.freeze(['data/quran.json', 'data/adhkar.json', 'data/tafsir.json']),
+    // حدود حجم ملف المحتوى الواحد (حماية من ملفات ضخمة غير متوقعة)
+    maxContentFileBytes: 12 * 1024 * 1024,
+
+    storageKeys: Object.freeze({
+      state: 'noor_tilawa_state_v7',
+      stateBackup: 'noor_state_backup_v1',
+      contentInstalled: 'noor_content_installed_v1',
+      updateState: 'noor_update_state_v1',
+      updateManifestOverride: 'noor_update_manifest_url',
+      errorLog: 'noor_error_log_v1'
+    }),
+
+    // الميزات القابلة للتفعيل/التعطيل من مركز النظام (الأقسام الأساسية: الرئيسية، المصحف، الإعدادات غير قابلة للتعطيل)
+    features: Object.freeze({
+      adhkar: true,
+      tasbih: true,
+      tajweed: true,
+      sadaqa: true,
+      share: true
+    })
+  });
+})(window);

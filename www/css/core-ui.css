@@ -1,0 +1,28 @@
+/* Noor Tilawa — Core UI (مركز النظام: التحديثات، التشخيص، النسخ الاحتياطي، الميزات)
+ * يعتمد بالكامل على متغيرات noor-pro.css حتى يعمل في الوضعين الفاتح والداكن. */
+[hidden] { display: none !important; }
+
+.sys-upd-card { margin: 12px 20px 14px; padding: 14px 16px; border-radius: 20px; background: rgba(102, 51, 196, .06); border: 1px solid rgba(102, 51, 196, .16); display: flex; flex-direction: column; gap: 8px; }
+html.dark .sys-upd-card { background: rgba(240, 111, 159, .08); border-color: rgba(240, 111, 159, .2); }
+.sys-upd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sys-upd-title { font-size: .8rem; font-weight: 800; color: var(--pri-800); }
+html.dark .sys-upd-title { color: var(--acc-300); }
+.sys-badge { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; font-size: .64rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--acc-500), var(--acc-700)); direction: ltr; }
+.sys-badge.muted { background: var(--surface-2); color: var(--muted); }
+.sys-notes { margin: 0; padding-inline-start: 18px; font-size: .7rem; line-height: 1.9; color: var(--muted); font-weight: 600; }
+.sys-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.sys-status { font-size: .68rem; font-weight: 700; color: var(--muted); line-height: 1.7; }
+.sys-status.ok { color: #1c7a4a; }
+html.dark .sys-status.ok { color: #7fe0ae; }
+.sys-status.err { color: var(--danger); }
+html.dark .sys-status.err { color: #ff9bb0; }
+
+.sys-log { margin: 0 20px 16px; max-height: 220px; overflow: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.sys-log-item { padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: .66rem; line-height: 1.7; color: var(--text); }
+.sys-log-item:last-child { border-bottom: 0; }
+.sys-log-scope { font-weight: 800; color: var(--acc-700); }
+html.dark .sys-log-scope { color: var(--acc-300); }
+.sys-log-time { color: var(--muted); font-size: .6rem; margin-inline-start: 6px; }
+.sys-log-msg { display: block; color: var(--muted); word-break: break-word; }
+.sys-empty { padding: 14px; text-align: center; font-size: .7rem; color: var(--muted); }
+.sys-kv { font-size: .68rem; font-weight: 700; color: var(--muted); direction: ltr; }

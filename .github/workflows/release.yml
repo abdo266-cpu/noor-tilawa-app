@@ -1,0 +1,82 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      # مفاتيح التوقيع تُخزَّن في GitHub Secrets ولا تُرفع للمستودع أبدًا:
+      #   ANDROID_KEYSTORE_BASE64  = ملف الـ keystore بصيغة base64
+      #   ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD
+      - name: Check signing secrets
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in KS KSP KA KP; do
+            if [ -z "${!v}" ]; then echo "::error::Missing signing secret: $v — configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD"; exit 1; fi
+          done
+
+      - name: Decode keystore
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/noor-release.keystore"
+          ls -l "$RUNNER_TEMP/noor-release.keystore"
+
+      - name: Build signed AAB
+        env:
+          KS_PATH: ${{ runner.temp }}/noor-release.keystore
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          npm install --no-audit --no-fund
+          node tools/update-csp.js --check
+          npx cordova prepare android
+          npx cordova build android --release -- --packageType=bundle \
+            --keystore="$KS_PATH" --keystoreType=pkcs12 \
+            --storePassword="$KSP" --alias="$KA" --password="$KP"
+
+      - name: Build signed APK
+        env:
+          KS_PATH: ${{ runner.temp }}/noor-release.keystore
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          npx cordova build android --release -- --packageType=apk \
+            --keystore="$KS_PATH" --keystoreType=pkcs12 \
+            --storePassword="$KSP" --alias="$KA" --password="$KP"
+
+      - name: Verify signature (apksigner)
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          AAB=$(ls platforms/android/app/build/outputs/bundle/release/*.aab)
+          APK=$(ls platforms/android/app/build/outputs/apk/release/*-release.apk | head -1)
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          jarsigner -verify -strict "$AAB" | tail -2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: platforms/android/app/build/outputs/bundle/release/*.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: platforms/android/app/build/outputs/apk/release/*-release.apk

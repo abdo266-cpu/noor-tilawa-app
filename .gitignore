@@ -1,0 +1,25 @@
+# تبعيات ومخرجات البناء
+node_modules/
+platforms/
+plugins/
+.gradle/
+local.properties
+
+# مفاتيح التوقيع — لا تُرفع للمستودع أبدًا
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.b64
+keystore.properties
+release-signing.properties
+debug-signing.properties
+build.json
+signing.properties
+keystore-password.txt
+*.apk
+*.aab
+
+# نظام التشغيل
+Thumbs.db
+.DS_Store

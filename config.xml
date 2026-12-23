@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="com.noor.tilawa" version="4.1.0" android-versionCode="40100" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>نور التلاوة</name>
+  <content src="index.html"/>
+  <!-- الشبكة: نطاقات المحتوى والصوت فقط (HTTPS). لا يوجد أي نطاق آخر مسموح -->
+  <access origin="https://*.mp3quran.net"/>
+  <access origin="https://*.qurango.net"/>
+  <access origin="https://*.kwikmotion.com"/>
+  <access origin="https://*.webvideocore.net"/>
+  <access origin="https://cdn.mp3quran.net"/>
+  <!-- الروابط الخارجية تُفتح في المتصفح/التطبيق الخارجي فقط عبر allow-intent، وليست تنقّلًا داخل WebView -->
+  <allow-intent href="https://*/*"/>
+  <allow-intent href="tel:*"/>
+  <allow-navigation href="about:blank"/>
+  <preference name="android-minSdkVersion" value="24"/>
+  <preference name="AllowMixedContent" value="false"/>
+  <!-- ملاحظة: allowBackup/usesCleartextTraffic يُضافان من plugin.xml الخاص بـ cordova-plugin-noor-athan.
+       لا تستخدم edit-config هنا على /manifest/application لأنه يتعارض مع config-file الخاص بالإضافة
+       ويستبدل مستقبلات الأذان (AthanReceiver/BootReceiver) عند prepare. -->
+</widget>

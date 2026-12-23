@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin id="cordova-plugin-noor-athan" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+<js-module src="athan.js" name="Athan"><clobbers target="Athan"/></js-module>
+<platform name="android">
+<!-- تقوية بيان أندرويد: منع النسخ الاحتياطي التلقائي ومنع أي اتصال HTTP صريح (موضوعة هنا بدل config.xml لتفادي تعارض cordova-common مع config-file أدناه) -->
+<edit-config file="AndroidManifest.xml" target="/manifest/application" mode="merge">
+<application android:allowBackup="false" android:usesCleartextTraffic="false"/>
+</edit-config>
+<config-file target="res/xml/config.xml" parent="/*"><feature name="Athan"><param name="android-package" value="com.noor.athan.AthanPlugin"/></feature></config-file>
+<config-file target="AndroidManifest.xml" parent="/manifest">
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<!-- SCHEDULE_EXACT_ALARM (قابل للمنح من المستخدم) بدل USE_EXACT_ALARM المقيّد بسياسة Google Play لتطبيقات المنبه/التقويم فقط -->
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+</config-file>
+<config-file target="AndroidManifest.xml" parent="/manifest/application">
+<receiver android:name="com.noor.athan.AthanReceiver" android:exported="false"/>
+<receiver android:name="com.noor.athan.BootReceiver" android:exported="false"><intent-filter>
+<action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+<action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter></receiver>
+<service android:name="com.noor.athan.AthanService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+</config-file>
+<source-file src="src/AthanPlugin.java" target-dir="src/com/noor/athan"/>
+<source-file src="src/Alarms.java" target-dir="src/com/noor/athan"/>
+<source-file src="src/AthanReceiver.java" target-dir="src/com/noor/athan"/>
+<source-file src="src/BootReceiver.java" target-dir="src/com/noor/athan"/>
+<source-file src="src/AthanService.java" target-dir="src/com/noor/athan"/>
+<resource-file src="sounds/adhan_abdulbasit.mp3" target="app/src/main/res/raw/adhan_abdulbasit.mp3"/>
+<resource-file src="sounds/adhan_madina.mp3" target="app/src/main/res/raw/adhan_madina.mp3"/>
+<resource-file src="sounds/adhan_makka.mp3" target="app/src/main/res/raw/adhan_makka.mp3"/>
+<resource-file src="sounds/adhan_refaat.mp3" target="app/src/main/res/raw/adhan_refaat.mp3"/>
+</platform></plugin>

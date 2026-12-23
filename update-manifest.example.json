@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-23T06:05:24.428Z",
+  "content": {
+    "version": "2026.12.24",
+    "baseUrl": "https://example.com/noor/www/",
+    "notes": [
+      "تحديث بيانات المحتوى"
+    ],
+    "files": [
+      {
+        "path": "data/quran.json",
+        "sha256": "8c3bbc553624ab9ba9edad3f78392512ebfbdb36a25089c34c4c40abb49c27e0",
+        "size": 1851291
+      },
+      {
+        "path": "data/adhkar.json",
+        "sha256": "ee0df147cc9fdcbc8bed542703ba2d43f70329baa4d8ee7a99adf7929112a65f",
+        "size": 148985
+      },
+      {
+        "path": "data/tafsir.json",
+        "sha256": "0488fc9cbd86e0f01be7e858e703179d95df11b1cd5b63c5c5d413779562a722",
+        "size": 2513981
+      }
+    ]
+  },
+  "app": {
+    "version": "4.2.0",
+    "apkUrl": "https://example.com/noor/noor-4.2.0.apk",
+    "notes": [
+      "تحسينات في الأداء",
+      "إصلاحات عامة"
+    ]
+  }
+}
