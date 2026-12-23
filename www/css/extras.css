@@ -1,7 +1,7 @@
 /* ==========================================================================
    نور التلاوة — حزمة الإضافات (Extras)
    لغة الواجهة • الإذاعة • بوصلة القبلة • خطة الختمة • المحفوظات
-   الإحصائيات • التلاوات أوفلاين • بطاقات المشاركة
+   الإحصائيات • استماع بدون إنترنت • بطاقات المشاركة
    هوية «أُرجوان ملكي | Royal Orchid» — تعمل مع الوضع الفاتح والداكن
    ========================================================================== */
 
@@ -525,7 +525,7 @@
 .stats-bar-day { font-size: .62rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .stats-bar-col.is-today .stats-bar-day { color: var(--acc-600); }
 
-/* ============================ التلاوات أوفلاين ============================ */
+/* ============================ استماع بدون إنترنت ============================ */
 .dl-panel { padding: 18px; margin-bottom: 16px; }
 .dl-pickers {
   display: grid;
@@ -685,4 +685,39 @@ html[dir="ltr"] .saved-ayah-text, html[dir="ltr"] .ayah-sheet-text { direction: 
   .qibla-panel { padding: 18px 14px; }
   .saved-add-grid, .dl-pickers { grid-template-columns: 1fr; }
   .saved-add-grid .btn, .dl-pickers .btn { width: 100%; justify-content: center; }
+}
+
+/* ============================ نافذة «ادعم التطبيق» ============================ */
+.support-panel { max-width: 600px; }
+.support-intro { color: var(--muted); font-size: .92rem; margin: 0 0 14px; line-height: 1.8; }
+.support-list { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding-inline-end: 2px; }
+.support-option {
+  display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  border-radius: 18px; padding: 14px;
+}
+.support-icon {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center;
+  color: var(--rose, #ff70a6); background: rgba(167, 139, 250, .14);
+}
+.support-body { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.support-body strong { font-size: .98rem; }
+.support-body span { color: var(--muted); font-size: .84rem; line-height: 1.7; }
+.support-option > .btn { flex: 0 0 auto; }
+.support-donate { flex-direction: column; }
+.support-donate-head { display: flex; gap: 12px; align-items: flex-start; width: 100%; }
+.wallet-box {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: rgba(167, 139, 250, .12);
+  border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px;
+}
+.wallet-box small { display: block; color: var(--muted); font-size: .76rem; margin-bottom: 2px; }
+.wallet-box strong { font-size: 1.2rem; letter-spacing: .06em; }
+.support-empty { margin: 0; color: var(--muted); font-size: .85rem; }
+html[dir="ltr"] #open-support-btn, html[dir="ltr"] #open-support-btn + button { text-align: left !important; }
+html[dir="ltr"] .support-option > .btn { margin-inline-start: auto; }
+@media (max-width: 640px) {
+  .support-option > .btn { width: 100%; justify-content: center; }
 }

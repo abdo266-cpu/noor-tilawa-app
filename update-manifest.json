@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T15:32:25.752Z",
+  "generatedAt": "2026-12-23T17:07:44.894Z",
   "content": {
-    "version": "2026.12.23",
+    "version": "2026.12.23.2",
     "baseUrl": "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/",
     "notes": [
-      "النسخة الأساسية الحالية من بيانات المحتوى"
+      "تحديث بيانات الأذكار: ضبط عناوين الأبواب وتحسين عرضها"
     ],
     "files": [
       {
@@ -15,8 +15,8 @@
       },
       {
         "path": "data/adhkar.json",
-        "sha256": "aa172e41446396632af80b805a4aa0b8b947f68c69e385e653bba643073b2ce9",
-        "size": 148985
+        "sha256": "8124f1b313458071882c52281547925583db2b1ec81959b12de01ff4aeefecd6",
+        "size": 148974
       },
       {
         "path": "data/tafsir.json",

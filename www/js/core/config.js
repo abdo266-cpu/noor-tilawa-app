@@ -34,6 +34,14 @@
       errorLog: 'noor_error_log_v1'
     }),
 
+    // معلومات الدعم: تُعدّل من هنا فقط. لا تضع روابط دفع وهمية؛ اترك paymentUrl فارغًا إن لم يوجد رابط رسمي.
+    support: Object.freeze({
+      walletProvider: 'اتصالات كاش',
+      walletNumber: '01104832177',
+      paymentUrl: '',
+      rateUrl: 'https://play.google.com/store/apps/details?id=com.noor.tilawa'
+    }),
+
     // الميزات القابلة للتفعيل/التعطيل من مركز النظام (الأقسام الأساسية: الرئيسية، المصحف، الإعدادات غير قابلة للتعطيل)
     features: Object.freeze({
       adhkar: true,

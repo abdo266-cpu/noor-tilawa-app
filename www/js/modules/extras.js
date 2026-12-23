@@ -1,5 +1,5 @@
 /* نور التلاوة — حزمة الخدمات الإضافية (NoorExtras)
- * خطة الختمة • محفوظاتي والملاحظات • بطاقات المشاركة (Canvas) • الإحصائيات • التلاوات أوفلاين (IndexedDB)
+ * خطة الختمة • محفوظاتي والملاحظات • بطاقات المشاركة (Canvas) • الإحصائيات • استماع بدون إنترنت (IndexedDB)
  * - لا تعتمد على أي مكتبة خارجية، وتعمل من file:// ومن الخادم.
  * - تُعرّض: NoorExtras.{ onTab, onPageShown, render, onLanguageChange, saveAyah }
  */
@@ -841,7 +841,7 @@
     }
   }
 
-  /* ============================ التلاوات أوفلاين ============================ */
+  /* ============================ استماع بدون إنترنت ============================ */
   const RECITERS = [
     { id: 'afs', ar: 'مشاري راشد العفاسي', en: 'Mishary Rashid Alafasy', base: 'https://server8.mp3quran.net/afs/' },
     { id: 'basit', ar: 'عبد الباسط عبد الصمد', en: 'Abdul Basit Abdul Samad', base: 'https://server7.mp3quran.net/basit/' },
@@ -1277,7 +1277,7 @@
     const cSh = $('card-share-btn');
     if (cSh) cSh.addEventListener('click', shareCard);
 
-    // التلاوات أوفلاين
+    // استماع بدون إنترنت
     const dlBtn = $('dl-start-btn');
     if (dlBtn) dlBtn.addEventListener('click', startDownload);
     const dlList = $('dl-list');

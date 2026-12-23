@@ -10,7 +10,7 @@
 - `www/css/noor-pro.css` + `www/css/core-ui.css` + `www/css/extras.css` — نظام التصميم، أنماط مركز النظام، وأنماط الإضافات (إذاعة/قبلة/ختمة/محفوظات/بطاقات/إحصائيات/تحميلات + اتجاه LTR).
 - `www/js/core/` — نواة `Noor`: `config`, `bus`, `errors`, `storage`, `features`, `content`, `updater`.
 - `www/js/modules/system-center.js` — مركز النظام (التحديثات، النسخ الاحتياطي، التشخيص، الميزات).
-- `www/js/modules/i18n.js` — الترجمة عربي/إنجليزي (`Noor.i18n`). `www/js/modules/radio.js` — الإذاعات المباشرة (21 محطة). `www/js/modules/qibla.js` — بوصلة القبلة. `www/js/modules/extras.js` — خطة الختمة، المحفوظات والملاحظات، بطاقات المشاركة، الإحصائيات، التلاوات أوفلاين.
+- `www/js/modules/i18n.js` — الترجمة عربي/إنجليزي (`Noor.i18n`). `www/js/modules/radio.js` — الإذاعات المباشرة (21 محطة). `www/js/modules/qibla.js` — بوصلة القبلة. `www/js/modules/extras.js` — خطة الختمة، المحفوظات والملاحظات، بطاقات المشاركة، الإحصائيات، استماع بدون إنترنت.
 - `www/js/athan.js` + `www/js/adhan.umd.min.js` — مواقيت الصلاة والأذان.
 - `www/data/` — `quran.json`، `adhkar.json`، `tafsir.json`، `tafsir_en.json` (Al-Mukhtasar in English)، ونسخها المضمّنة `*.data.js` (تعمل عند الفتح من `file://` بدون خادم).
 - `www/assets/` — أصوات الأذان الأربعة `adhan_{madina,makka,abdulbasit,refaat}.mp3`.

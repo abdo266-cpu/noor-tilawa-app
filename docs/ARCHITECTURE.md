@@ -36,7 +36,7 @@ noor/
    ├─ js/core/updater.js       Noor.Updater — فحص/تثبيت/تراجع تحديثات المحتوى والتطبيق
    ├─ js/modules/system-center.js  Noor.SystemCenter — واجهة «مركز النظام» في الإعدادات
    ├─ js/modules/i18n.js      Noor.i18n — التبديل عربي/إنجليزي (ترجمة النصوص الديناميكية، لا تُترجم نصوص القرآن)
-   ├─ js/modules/extras.js    المحفوظات والملاحظات، بطاقات المشاركة (Canvas)، الإحصائيات، خطة الختمة، تذكيرات الأذكار، التلاوات أوفلاين
+   ├─ js/modules/extras.js    المحفوظات والملاحظات، بطاقات المشاركة (Canvas)، الإحصائيات، خطة الختمة، تذكيرات الأذكار، استماع بدون إنترنت
    ├─ js/modules/radio.js     Noor.Radio — قائمة محطات الإذاعة (21 محطة، 4 مجموعات) والتشغيل عبر عنصر audio واحد
    ├─ js/modules/qibla.js     Noor.Qibla — بوصلة القبلة مع GPS/اختيار مدينة ومعالجة أخطاء الصلاحية
    ├─ data/quran.json          المصحف (114 سورة / 6236 آية / 604 صفحات)
@@ -82,7 +82,7 @@ noor/
 - المفتاح: `noor_tilawa_state_v7` (لم يتغيّر حفاظًا على بيانات المستخدمين الحاليين).
 - الحقول الأساسية: `theme`، `activeTab`، `settings` (بما فيها `settings.features` و`settings.lang`)، `quran` (`lastRead`، `bookmark`، `fontSizeRem`)، `adhkar` (`chapterId`، `counts`)، `tasbih`، `prayer`، `featuredIndex`، `update`، و`_schema`.
 - حقول الإضافات (تُضاف تدريجيًا بواسطة التطبيع في `loadState` دون رفع `SCHEMA_VERSION`): `savedAyahs` (الآيات المحفوظة والملاحظات)، `khatma` (`active`، `days`، `startDate`، `startPage`، `completedAt`)، `stats` (`pages`، `days`، `daily`، `khatmas`، `lastKhatmaAt`)، ومفاتيح التذكير في `settings`: `quranReminderEnabled/Time`، `adhkarReminderEnabled/Time`، `khatmaReminderEnabled/Time`، و`settings.lang` (`ar`/`en`).
-- التلاوات أوفلاين تُخزَّن في IndexedDB `noor_offline_audio_v1` (مخزن `files`، مفتاح `key`) وتُشغَّل عبر `blob:` URL.
+- استماع بدون إنترنت تُخزَّن في IndexedDB `noor_offline_audio_v1` (مخزن `files`، مفتاح `key`) وتُشغَّل عبر `blob:` URL.
 - `SCHEMA_VERSION = 2` في `www/js/core/storage.js`:
   - `m0to1`: إضافة `settings.features` مع دمج الافتراضي من `Noor.Config.features`.
   - `m1to2`: إضافة `update {autoCheck:true, lastCheck:0}`، تصحيح `prayer.cityIdx` السالب، وضبط `fontSizeRem` الشاذ.

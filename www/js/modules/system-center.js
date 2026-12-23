@@ -20,6 +20,17 @@
     try { return new Date(ts).toLocaleString(isEnLocale() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
     catch { return ''; }
   };
+  // رسائل أخطاء مفهومة للمستخدم بدل النصوص التقنية الخام
+  function friendlyError(err) {
+    const raw = String((err && (err.message || err)) || '');
+    if (/network|fetch|failed|timeout|internet|offline|connect|ECONN|ENOTFOUND/i.test(raw)) return 'تعذر الاتصال بالإنترنت. تحقق من اتصالك ثم حاول مرة أخرى.';
+    if (/manifest|json|parse|unexpected token|syntax/i.test(raw)) return 'تعذر قراءة بيانات التحديث. حاول مرة أخرى لاحقًا.';
+    if (/hash|integrity|checksum|verify|signature|size|limit|large/i.test(raw)) return 'تعذر التحقق من سلامة الملفات، ولم يُطبَّق أي تغيير.';
+    if (/storage|quota|localStorage/i.test(raw)) return 'مساحة التخزين على الجهاز غير كافية لإتمام العملية.';
+    if (/permission|denied|forbidden/i.test(raw)) return 'تعذر الوصول إلى الملف أو الخدمة المطلوبة.';
+    return 'حدث خطأ غير متوقع. حاول مرة أخرى.';
+  }
+  const UPDATES_DISABLED_MSG = 'فحص التحديثات غير متاح حاليًا في هذا الإصدار';
 
   // تسجيل الأقسام القابلة للتفعيل/التعطيل (الأقسام الأساسية: الرئيسية/المصحف/الإعدادات غير قابلة للتعطيل)
   [
@@ -77,10 +88,6 @@
       <div class="srow">
         <div class="srow-title">استهلاك التخزين المحلي</div>
         <span class="sys-kv" id="sys-storage">—</span>
-      </div>
-      <div class="srow">
-        <div class="srow-title">قاعدة البيانات المحلية (الحالة)</div>
-        <span class="sys-kv" id="sys-schema">—</span>
       </div>
       <div class="srow">
         <div><div class="srow-title">آخر الأخطاء المسجلة</div><div class="srow-sub">تُحفظ محليًا فقط ولا تُرسل لأي جهة</div></div>
@@ -161,9 +168,6 @@
   function renderDiag() {
     const bytes = storageBytes();
     $('#sys-storage').textContent = bytes > 1048576 ? `${arNum((bytes / 1048576).toFixed(1))} م.ب` : `${arNum(Math.round(bytes / 1024))} ك.ب`;
-    const st = Noor.App.getState();
-    const backups = Noor.Storage.backups().length;
-    $('#sys-schema').textContent = `schema v${Noor.Storage.schemaVersion} • ${arNum(backups)} نسخة`;
     const latest = Noor.Storage.latestBackup();
     const restoreBtn = $('#sys-restore-btn');
     restoreBtn.hidden = !latest;
@@ -172,7 +176,7 @@
     const log = Noor.Errors.list();
     const logEl = $('#sys-log');
     logEl.innerHTML = log.length
-      ? log.slice().reverse().map((it) => `<div class="sys-log-item"><span class="sys-log-scope">${esc(it.scope)}</span><span class="sys-log-time">${esc(fmtTime(it.t))}</span><span class="sys-log-msg" dir="auto">${esc(it.message)}</span></div>`).join('')
+      ? log.slice().reverse().map((it) => `<div class="sys-log-item"><span class="sys-log-scope">${esc(/updater/i.test(it.scope || '') ? 'التحديثات' : 'التطبيق')}</span><span class="sys-log-time">${esc(fmtTime(it.t))}</span><span class="sys-log-msg" dir="auto">${esc(friendlyError(it.message))}</span></div>`).join('')
       : '<div class="sys-empty">لا توجد أخطاء مسجلة — كل شيء يعمل بشكل طبيعي</div>';
   }
 
@@ -185,8 +189,8 @@
       $('#sys-ver-badge').textContent = Noor.App.version;
       const status = $('#sys-upd-status');
       status.classList.remove('ok', 'err');
-      if (s.lastError) { status.textContent = 'تعذر الفحص: ' + s.lastError; status.classList.add('err'); }
-      else if (!s.configured) { status.textContent = 'فحص التحديثات غير مفعّل (لم يُضبط خادم التحديثات بعد)'; }
+      if (s.lastError) { status.textContent = 'تعذر البحث عن تحديثات: ' + friendlyError(s.lastError); status.classList.add('err'); }
+      else if (!s.configured) { status.textContent = UPDATES_DISABLED_MSG; }
       else if (s.appUpdate || s.contentUpdate) { status.textContent = 'توجد تحديثات متاحة'; status.classList.add('ok'); }
       else if (s.lastCheck) { status.textContent = 'أنت على أحدث إصدار • آخر فحص: ' + fmtTime(s.lastCheck); status.classList.add('ok'); }
       else { status.textContent = 'لم يتم الفحص بعد'; }
@@ -216,7 +220,7 @@
     btn.disabled = true;
     status.classList.remove('ok', 'err');
     if (!Noor.Updater.manifestUrl()) {
-      status.textContent = 'فحص التحديثات غير مفعّل (لم يُضبط خادم التحديثات بعد)';
+      status.textContent = UPDATES_DISABLED_MSG;
       btn.disabled = false;
       return;
     }
@@ -248,7 +252,7 @@
     } catch (err) {
       try { Noor.Errors.log('updater.install', err); } catch {}
       const inst = $('#sys-install-status');
-      if (inst) { inst.classList.add('err'); inst.textContent = (err && err.message) || 'تعذر تثبيت التحديث'; btn.disabled = false; }
+      if (inst) { inst.classList.add('err'); inst.textContent = friendlyError(err); btn.disabled = false; }
       T('تعذر تثبيت تحديث المحتوى', 3200);
     }
   }
@@ -332,7 +336,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       try { applyImported(String(reader.result || '')); }
-      catch (err) { showBkStatus((err && err.message) || 'ملف غير صالح', true); T('ملف النسخة الاحتياطية غير صالح', 3000); }
+      catch { showBkStatus('ملف النسخة الاحتياطية غير صالح', true); T('ملف النسخة الاحتياطية غير صالح', 3000); }
     };
     reader.onerror = () => showBkStatus('تعذر قراءة الملف', true);
     reader.readAsText(file);
@@ -341,7 +345,7 @@
     const latest = Noor.Storage.latestBackup();
     if (!latest) { showBkStatus('لا توجد نسخة محلية للاستعادة', true); return; }
     try { applyImported(latest.data); }
-    catch (err) { showBkStatus('تعذرت استعادة النسخة: ' + ((err && err.message) || ''), true); }
+    catch { showBkStatus('تعذرت استعادة النسخة الاحتياطية. جرّب نسخة أخرى.', true); }
   });
   $('#sys-log-clear').addEventListener('click', () => { Noor.Errors.clear(); renderDiag(); T('تم مسح سجل الأخطاء'); });
 
