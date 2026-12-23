@@ -121,15 +121,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .65; }
 .w-5 { width: 1.25rem; }
 .h-5 { height: 1.25rem; }
 .w-8 { width: 2rem; }
-.leading-5 { line-height: 1.25rem; }
 .text-xs { font-size: .75rem; line-height: 1rem; }
 .text-sm { font-size: .875rem; line-height: 1.25rem; }
 .mt-1 { margin-top: .25rem; }
-.px-3 { padding-left: .75rem; padding-right: .75rem; }
-.py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
-.py-2 { padding-top: .5rem; padding-bottom: .5rem; }
 .pt-1 { padding-top: .25rem; }
-.rounded-xl { border-radius: 1rem; }
 .fixed { position: fixed; }
 .top-20 { top: 5rem; }
 .left-1\/2 { left: 50%; }
@@ -140,7 +135,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .65; }
 .pointer-events-none { pointer-events: none; }
 .transition-all { transition: all .25s ease; }
 .duration-300 { transition-duration: .3s; }
-.text-white { color: #fff; }
 .min-h-screen { min-height: 100vh; }
 .hidden { display: none !important; }
 
@@ -276,7 +270,7 @@ html.dark .icon-btn { color: var(--acc-300); background: var(--paper); border-co
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
 }
 html.dark .bottom-nav { background: rgba(18, 11, 32, .95); border-top-color: var(--line); }
-.bottom-nav-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.bottom-nav-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
 .nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   min-height: 56px; padding: 6px 1px; border-radius: 18px; color: var(--muted);
@@ -317,7 +311,6 @@ html.dark .nav-item.is-active::after { background: var(--pri-800); }
 html.dark .section-eyebrow { color: var(--acc-400); }
 .section-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .section-row h3 { margin: 2px 0 0; font-size: 1.08rem; font-weight: 800; color: var(--text); }
-.section-title { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--text); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -331,8 +324,8 @@ html.dark .section-eyebrow { color: var(--acc-400); }
 .btn .icon { width: 18px; height: 18px; }
 .btn-primary { color: #fff; background: linear-gradient(135deg, var(--pri-500), var(--pri-900)); box-shadow: 0 10px 22px rgba(36, 16, 77, .28); }
 .btn-primary:hover { box-shadow: 0 14px 28px rgba(36, 16, 77, .36); }
-.btn-rose, .btn-gold { color: #fff; background: linear-gradient(135deg, #f06f9f, #e24a80 48%, #c22c64); border-color: rgba(255, 255, 255, .3); box-shadow: 0 10px 24px rgba(226, 74, 128, .36); }
-.btn-rose:hover, .btn-gold:hover { box-shadow: 0 14px 28px rgba(226, 74, 128, .44); }
+.btn-rose { color: #fff; background: linear-gradient(135deg, #f06f9f, #e24a80 48%, #c22c64); border-color: rgba(255, 255, 255, .3); box-shadow: 0 10px 24px rgba(226, 74, 128, .36); }
+.btn-rose:hover { box-shadow: 0 14px 28px rgba(226, 74, 128, .44); }
 .btn-ghost-light { color: #fff; background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
 .btn-ghost-light:hover { background: rgba(255, 255, 255, .18); }
 .btn-soft { color: var(--pri-700); background: rgba(102, 51, 196, .08); border-color: rgba(102, 51, 196, .16); }
@@ -484,15 +477,6 @@ html.dark .quick-nav-btn .q-icon { color: var(--acc-300); background: rgba(240, 
 .quick-nav-btn .q-icon .icon { width: 22px; height: 22px; }
 .quick-nav-btn strong { display: block; font-size: .9rem; font-weight: 800; color: var(--text); line-height: 1.4; }
 .quick-nav-btn small { display: block; margin-top: 2px; font-size: .66rem; font-weight: 500; color: var(--muted); }
-.share-strip {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 14px; padding: 14px 18px;
-  border-radius: 999px; color: #fff; background: linear-gradient(120deg, #3d1b82, #6a2a92 60%, #9c2f6f); border: 1px solid rgba(247, 172, 200, .3);
-  box-shadow: 0 12px 26px rgba(23, 10, 48, .24); text-align: right; transition: transform .18s ease, box-shadow .18s ease; cursor: pointer;
-}
-.share-strip:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(23, 10, 48, .32); }
-.share-strip .share-strip-text { display: flex; align-items: center; gap: 10px; font-size: .84rem; font-weight: 800; }
-.share-strip .icon { color: var(--acc-300); }
-.share-strip small { font-size: .66rem; color: rgba(244, 239, 252, .68); font-weight: 500; }
 .home-tasbih-note { margin-top: 12px; text-align: center; font-size: .7rem; color: var(--muted); font-weight: 600; }
 .home-tasbih-note span { color: var(--pri-700); font-weight: 800; }
 html.dark .home-tasbih-note span { color: var(--acc-300); }
@@ -609,7 +593,6 @@ html.dark .surah-num { color: var(--acc-300); }
 .surah-card-body small { display: block; margin-top: 1px; font-size: .64rem; font-weight: 600; color: var(--muted); }
 .surah-card-go { color: var(--acc-500); flex: 0 0 auto; }
 .surah-card-go .icon { width: 16px; height: 16px; }
-.surah-grid-empty { grid-column: 1 / -1; padding: 20px; text-align: center; font-size: .82rem; font-weight: 600; color: var(--muted); }
 
 /* ============================ Mushaf reader ============================ */
 
@@ -886,25 +869,11 @@ html.dark .tafsir-source-note { background: rgba(255, 255, 255, .04); }
   .tafsir-body { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* ============================ Tafsir hub panel ============================ */
-.tafsir-panel { padding: 22px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 84px; transition: box-shadow .3s ease, border-color .3s ease; }
-.tafsir-panel.is-flash { border-color: rgba(240, 111, 159, .8); box-shadow: 0 0 0 4px rgba(240, 111, 159, .22), var(--shadow-md); }
-.tafsir-picker { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 560px) { .tafsir-picker { grid-template-columns: 1.5fr 1fr; } }
-.tafsir-picker .field-group { margin: 0; }
-.tafsir-view {
-  display: flex; flex-direction: column; gap: 12px; padding: 16px;
-  border-radius: 22px; background: var(--paper); border: 1px solid var(--line);
-}
-.tafsir-view-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.tafsir-nav { display: flex; align-items: center; gap: 6px; }
-.tafsir-nav .btn { min-height: 34px; padding: 0 11px; font-size: .7rem; }
-.tafsir-nav .btn:disabled { opacity: .4; pointer-events: none; }
+/* ============================ Tafsir typography & actions ============================ */
 .tafsir-ayah-lg { font-size: 1.22rem; line-height: 2.15; margin: 2px 0 0; }
 .tafsir-text-lg { font-size: .9rem; line-height: 2.15; color: var(--text); font-weight: 500; margin: 0; }
 html.dark .tafsir-text-lg { color: #e9e2f6; }
 .tafsir-view-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.tafsir-view .tafsir-source-note { margin-top: 2px; }
 
 /* ============================ Index modal ============================ */
 
@@ -1144,11 +1113,6 @@ html.dark .tj-quiz-result strong { color: var(--acc-300); }
 .dua-item { padding: 16px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); font-family: var(--font-quran); font-size: 1.08rem; line-height: 2.1; color: var(--text); }
 .dua-item strong { color: var(--pri-700); font-weight: 700; }
 html.dark .dua-item strong { color: var(--acc-300); }
-.credit-card { padding: 24px; text-align: center; border-radius: var(--radius-xl); background: linear-gradient(165deg, var(--paper), var(--surface)); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
-.credit-card .credit-kicker { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(240, 111, 159, .18); color: var(--acc-700); font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
-html.dark .credit-card .credit-kicker { color: var(--acc-300); }
-.credit-card h3 { margin: 10px 0 2px; font-size: 1.12rem; font-weight: 800; color: var(--text); }
-.credit-card p { margin: 0; font-size: .78rem; font-weight: 600; color: var(--muted); }
 .credit-footer { text-align: center; padding: 2px 0 6px; font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
 .credit-footer.settings-credit { margin-top: 4px; padding: 14px 10px 4px; border-top: 1px solid var(--line); font-size: .72rem; font-weight: 700; color: var(--pri-700); }
 html.dark .credit-footer.settings-credit { color: var(--acc-300); border-top-color: rgba(247, 172, 200, .18); }
@@ -1246,8 +1210,8 @@ html.dark .srow select option { color: #f3eefb; background: #1a1129; }
   .srow { padding: 12px 14px; gap: 10px; }
   .stitle { padding: 13px 15px; }
   .settings-note { padding: 2px 15px 12px; }
-  .srow select, .srow input[type="time"] { max-width: 140px; }
   .athan-box { margin: 4px 14px 14px; }
+  .srow select, .srow input[type="time"] { max-width: 140px; }
   .dhikr-card { padding: 18px; border-radius: 24px; }
   .dhikr-text { font-size: 1.22rem; }
   .tasbih-stage { min-height: 400px; padding: 22px 16px 20px; border-radius: 26px; }
@@ -1262,3 +1226,51 @@ html.dark .srow select option { color: #f3eefb; background: #1a1129; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* ============================ حقول الوقت 12 ساعة ============================ */
+.time12-native { display: none !important; }
+.time12 { display: inline-flex; align-items: center; gap: 4px; direction: ltr; flex: 0 0 auto; }
+.srow .time12 select, .srow .time12 .time12-part {
+  height: 36px; min-height: 36px; max-width: none; padding: 0 6px; border-radius: 11px;
+  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--line) !important;
+  font-size: .72rem; font-weight: 800; text-align: center; cursor: pointer;
+}
+.srow .time12 select:focus-visible { outline: 2px solid var(--acc-500, #a061ef); outline-offset: 2px; }
+.srow .time12 .time12-hour { width: 52px; }
+.srow .time12 .time12-minute { width: 56px; }
+.srow .time12 .time12-period { width: 70px; }
+@media (max-width: 420px) {
+  .srow .time12 select, .srow .time12 .time12-part { padding: 0 3px; font-size: .68rem; }
+  .srow .time12 .time12-hour { width: 44px; }
+  .srow .time12 .time12-minute { width: 48px; }
+  .srow .time12 .time12-period { width: 64px; }
+}
+
+/* ============================ ملاحظات حالة الموقع ============================ */
+#prayer-gps-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#prayer-gps-status.err { color: #b3261e; }
+html.dark #prayer-gps-status.err { color: #ff9b93; }
+#prayer-gps-status.ok { color: #157347; }
+html.dark #prayer-gps-status.ok { color: #71d6a0; }
+
+/* ============================ التفسير المركز (الآية المختارة) ============================ */
+.tafsir-item-focused { cursor: default; }
+.tafsir-item-focused:hover { border-color: var(--line); box-shadow: var(--shadow-sm); }
+.tafsir-item-focused .tafsir-view-actions { margin-top: 12px; }
+
+/* ============================ خيارات متقدمة (قابلة للطي) ============================ */
+.sys-advanced { display: block; }
+.sys-advanced-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 15px 20px; cursor: pointer; list-style: none; user-select: none;
+  background: rgba(102, 51, 196, .05);
+}
+html.dark .sys-advanced-summary { background: rgba(240, 111, 159, .06); }
+.sys-advanced-summary::-webkit-details-marker { display: none; }
+.sys-advanced-summary .stitle { padding: 0; border: 0; background: transparent; }
+.sys-advanced-chevron { width: 18px; height: 18px; color: var(--muted); transition: transform .2s ease; flex: 0 0 auto; }
+.sys-advanced[open] .sys-advanced-summary { border-bottom: 1px solid var(--line); }
+.sys-advanced[open] .sys-advanced-chevron { transform: rotate(-90deg); }
+.sys-advanced-body { border-top: 0; }
+.sys-advanced-body .srow:first-child { border-top: 0; }
+@media (max-width: 640px) { .sys-advanced-summary { padding: 13px 15px; } }

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xG0nAHKXXN/6cjzdQXhb0ZIMNc5mMKLznO/vSTRx57k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7VMW2O32pNjmOiSh6Qw02ei2KO39NkrmB4It/3yfRpY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24104d" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -124,7 +124,6 @@
     <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
     <symbol id="ic-tafsir" viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 8.2 4.5 5 4.5v13c3.2 0 5.3.7 7 2 1.7-1.3 3.8-2 7-2v-13c-3.2 0-5.3.7-7 2Z"/><path d="M12 6.5v13"/><path d="M7 9h3M7 12h3M7 15h2M14 9h3M14 12h3M14 15h2"/></symbol>
     <symbol id="ic-tajweed" viewBox="0 0 24 24"><path d="m3 9 9-4.5L21 9l-9 4.5L3 9Z"/><path d="M7 11.2V16c1.5 1.6 3.2 2.4 5 2.4s3.5-.8 5-2.4v-4.8"/><path d="M21 9v5.5"/></symbol>
-    <symbol id="ic-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.6 2.6 0 1 1 3.9 2.2c-.9.5-1.5 1-1.5 2"/><path d="M12 16.8h.01"/></symbol>
     <symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
     <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 16-4.5-4.5L7 20"/></symbol>
     <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 19v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1"/></symbol>
@@ -148,16 +147,13 @@
       <button type="button" data-nav="quran" class="side-item"><svg class="icon"><use href="#ic-book"/></svg><span>المصحف الشريف</span></button>
       <button type="button" data-nav="adhkar" class="side-item"><svg class="icon"><use href="#ic-sparkle"/></svg><span>الأذكار</span></button>
       <button type="button" data-nav="tasbih" class="side-item"><svg class="icon"><use href="#ic-tasbih"/></svg><span>المسبحة</span></button>
-      <button type="button" data-nav="tajweed" class="side-item"><svg class="icon"><use href="#ic-tajweed"/></svg><span>تعلم التجويد</span></button>
-      <button type="button" data-nav="sadaqa" class="side-item"><svg class="icon"><use href="#ic-heart"/></svg><span>صدقة جارية</span></button>
       <button type="button" data-nav="more" class="side-item"><svg class="icon"><use href="#ic-more"/></svg><span>المزيد</span></button>
       <div class="sidebar-divider"></div>
-      <button type="button" data-nav="share" class="side-item"><svg class="icon"><use href="#ic-share"/></svg><span>شارك التطبيق</span></button>
       <button type="button" data-nav="settings" class="side-item"><svg class="icon"><use href="#ic-settings"/></svg><span>الإعدادات</span></button>
     </nav>
     <div class="sidebar-foot">
       <div class="sidebar-ayah">﴿ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</div>
-      <div class="sidebar-version">نور التلاوة • الإصدار 4.1.0</div>
+      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.0</div>
     </div>
   </aside>
 
@@ -205,10 +201,6 @@
             <span class="hero-kicker"><svg class="icon"><use href="#ic-heart"/></svg> صدقة جارية عن روح والدي ياسر خليل الخولي</span>
             <h2 class="hero-title">نور التلاوة</h2>
             <p class="hero-text">اللهم اغفر له وارحمه وعافه واعف عنه، واجعل كل حرف يُتلى وكل ذكر يُقال نورًا ورحمة في قبره.</p>
-            <div class="hero-actions">
-              <button type="button" class="btn btn-rose" data-open-quran><svg class="icon"><use href="#ic-book"/></svg> افتح المصحف</button>
-              <button type="button" class="btn btn-ghost-light" data-goto="adhkar"><svg class="icon"><use href="#ic-sparkle"/></svg> أذكار اليوم</button>
-            </div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 220 160" fill="currentColor"><path d="M65 154V98a45 45 0 0 1 90 0v56h-16v-50a29 29 0 0 0-58 0v50Z"/><path d="M103 28l7 16h-14Z"/><rect x="103" y="40" width="14" height="18" rx="4"/><rect x="22" y="72" width="13" height="82" rx="3"/><path d="M28.5 46l9 22h-18Z"/><rect x="185" y="72" width="13" height="82" rx="3"/><path d="M191.5 46l9 22h-18Z"/><rect x="8" y="148" width="204" height="7" rx="3.5"/><path d="M66 118c0-10 6-19 14-24v52H66Zm74-24c8 5 14 14 14 24v28h-14Z" opacity=".65"/></svg>
@@ -260,51 +252,23 @@
               <div><span class="section-eyebrow">اختصارات</span><h3>عباداتك في مكان واحد</h3></div>
             </div>
             <div class="quick-grid">
-              <button type="button" data-goto="quran" class="quick-nav-btn">
+              <button type="button" data-nav="quran" class="quick-nav-btn">
                 <span class="q-icon"><svg class="icon"><use href="#ic-book"/></svg></span>
                 <span><strong>المصحف</strong><small>٦٠٤ صفحات مرقّمة</small></span>
               </button>
-              <button type="button" data-goto="quran" data-focus-tafsir="1" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-tafsir"/></svg></span>
-                <span><strong>التفسير الميسّر</strong><small>معنى كل آية بسهولة</small></span>
-              </button>
-              <button type="button" data-goto="adhkar" class="quick-nav-btn">
+              <button type="button" data-nav="adhkar" class="quick-nav-btn">
                 <span class="q-icon"><svg class="icon"><use href="#ic-sparkle"/></svg></span>
                 <span><strong>الأذكار</strong><small>حصن المسلم اليومي</small></span>
               </button>
-              <button type="button" data-goto="tasbih" class="quick-nav-btn">
+              <button type="button" data-nav="tasbih" class="quick-nav-btn">
                 <span class="q-icon"><svg class="icon"><use href="#ic-tasbih"/></svg></span>
                 <span><strong>المسبحة</strong><small>عداد ذكي بهدف</small></span>
               </button>
-              <button type="button" data-goto="tajweed" class="quick-nav-btn">
+              <button type="button" data-nav="tajweed" class="quick-nav-btn">
                 <span class="q-icon"><svg class="icon"><use href="#ic-tajweed"/></svg></span>
                 <span><strong>تعلم التجويد</strong><small>دروس واختبار تفاعلي</small></span>
               </button>
-              <button type="button" data-goto="sadaqa" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-heart"/></svg></span>
-                <span><strong>صدقة جارية</strong><small>دعاء لوالدي رحمه الله</small></span>
-              </button>
-              <button type="button" data-goto="radio" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-audio"/></svg></span>
-                <span><strong>الإذاعة القرآنية</strong><small>بث مباشر على مدار الساعة</small></span>
-              </button>
-              <button type="button" data-goto="qibla" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-compass"/></svg></span>
-                <span><strong>بوصلة القبلة</strong><small>اتجاه الكعبة من مكانك</small></span>
-              </button>
-              <button type="button" data-goto="khatma" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-bookmark"/></svg></span>
-                <span><strong>خطة الختمة</strong><small>ورد يومي وتذكير وتقدّم</small></span>
-              </button>
-              <button type="button" data-goto="more" class="quick-nav-btn">
-                <span class="q-icon"><svg class="icon"><use href="#ic-more"/></svg></span>
-                <span><strong>المزيد</strong><small>محفوظاتي، إحصائياتي، بطاقات، وتحميلات</small></span>
-              </button>
             </div>
-            <button type="button" data-goto="share" class="share-strip">
-              <span class="share-strip-text"><svg class="icon"><use href="#ic-share"/></svg><span>شارك التطبيق وانشر الخير<br><small>من دلّ على خير فله مثل أجر فاعله</small></span></span>
-              <svg class="icon"><use href="#ic-arrow-left"/></svg>
-            </button>
             <div class="home-tasbih-note">إجمالي التسبيح المحفوظ: <span id="home-tasbih-today">0 تسبيحة</span></div>
           </div>
 
@@ -351,9 +315,6 @@
                 </button>
                 <button id="goto-bookmark-btn" type="button" class="btn btn-ghost-light hidden">
                   <svg class="icon"><use href="#ic-bookmark"/></svg> الانتقال إلى العلامة
-                </button>
-                <button id="open-tafsir-hub-btn" type="button" class="btn btn-ghost-light">
-                  <svg class="icon"><use href="#ic-tafsir"/></svg> التفسير الميسّر
                 </button>
               </div>
             </div>
@@ -403,27 +364,6 @@
               <div class="bookmark-actions">
                 <button id="clear-bookmark-btn" type="button" class="hidden btn btn-danger-soft btn-sm"><svg class="icon icon-sm"><use href="#ic-trash"/></svg> إزالة العلامة</button>
               </div>
-            </div>
-          </div>
-
-          <div id="tafsir-panel" class="panel tafsir-panel">
-            <div class="section-row">
-              <div><span class="section-eyebrow">تفسير</span><h3>التفسير الميسّر</h3></div>
-              <span class="status-pill">١١٤ سورة</span>
-            </div>
-            <p class="panel-hint">اختر السورة ثم الآية ليظهر نص الآية ومعناها الميسّر، ويمكنك الانتقال إلى الآية داخل المصحف مباشرة.</p>
-            <div class="tafsir-picker">
-              <div class="field-group">
-                <label for="tafsir-surah-select">السورة</label>
-                <select id="tafsir-surah-select" class="field-select"></select>
-              </div>
-              <div class="field-group">
-                <label for="tafsir-ayah-select">الآية</label>
-                <select id="tafsir-ayah-select" class="field-select"></select>
-              </div>
-            </div>
-            <div id="tafsir-view" class="tafsir-view" aria-live="polite">
-              <div class="tafsir-empty">جاري تحميل التفسير...</div>
             </div>
           </div>
 
@@ -713,10 +653,12 @@
           <div class="hero-content">
             <span class="hero-kicker"><svg class="icon"><use href="#ic-more"/></svg> خدمات إضافية</span>
             <h2>المزيد</h2>
-            <p>الإذاعة القرآنية، بوصلة القبلة، خطة الختمة، المحفوظات والملاحظات، الإحصائيات، الاستماع بدون إنترنت، وبطاقات المشاركة.</p>
+            <p>كل الخدمات في مكان واحد: تعلم التجويد، الصدقة الجارية، الإذاعة، القبلة، الختمة، المحفوظات، الإحصائيات، الاستماع بدون إنترنت، المشاركة، التواصل، وعن التطبيق.</p>
           </div>
         </div>
         <div class="hub-grid" id="more-hub-grid">
+          <button type="button" class="hub-card" data-nav="tajweed"><span class="hub-icon"><svg class="icon"><use href="#ic-tajweed"/></svg></span><span class="hub-text"><strong>تعلم التجويد</strong><small>دروس واختبار تفاعلي</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="hub-card" data-nav="sadaqa"><span class="hub-icon"><svg class="icon"><use href="#ic-heart"/></svg></span><span class="hub-text"><strong>صدقة جارية</strong><small>دعاء وذكر لوالدي رحمه الله</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="radio"><span class="hub-icon"><svg class="icon"><use href="#ic-audio"/></svg></span><span class="hub-text"><strong>الإذاعة القرآنية</strong><small>بث مباشر للقرآن والتلاوات</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="qibla"><span class="hub-icon"><svg class="icon"><use href="#ic-compass"/></svg></span><span class="hub-text"><strong>بوصلة القبلة</strong><small>اتجاه الكعبة من مكانك</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="khatma"><span class="hub-icon"><svg class="icon"><use href="#ic-bookmark"/></svg></span><span class="hub-text"><strong>خطة الختمة</strong><small>ورد يومي وتذكير وتقدّم</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
@@ -724,7 +666,10 @@
           <button type="button" class="hub-card" data-goto="stats"><span class="hub-icon"><svg class="icon"><use href="#ic-sparkle"/></svg></span><span class="hub-text"><strong>إحصائياتي</strong><small>آياتك وأيامك وختماتك</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="downloads"><span class="hub-icon"><svg class="icon"><use href="#ic-download"/></svg></span><span class="hub-text"><strong>استماع بدون إنترنت</strong><small>تحميل السور والاستماع بدون نت</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="cards"><span class="hub-icon"><svg class="icon"><use href="#ic-image"/></svg></span><span class="hub-text"><strong>بطاقات المشاركة</strong><small>صورة أنيقة لآية أو ذكر</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
-          <button type="button" class="hub-card" data-goto="settings"><span class="hub-icon"><svg class="icon"><use href="#ic-settings"/></svg></span><span class="hub-text"><strong>الإعدادات واللغة</strong><small>عربي / English وإشعارات</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="hub-card" data-nav="share"><span class="hub-icon"><svg class="icon"><use href="#ic-share"/></svg></span><span class="hub-text"><strong>مشاركة التطبيق</strong><small>واتساب وتيليجرام وفيسبوك ونسخ الرسالة</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="hub-card" data-goto="contact"><span class="hub-icon"><svg class="icon"><use href="#ic-phone"/></svg></span><span class="hub-text"><strong>تواصل معنا</strong><small>اتصال وواتساب</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="hub-card" data-goto="about"><span class="hub-icon"><svg class="icon"><use href="#ic-heart"/></svg></span><span class="hub-text"><strong>عن التطبيق</strong><small>ادعم التطبيق ومن نحن</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="hub-card" data-goto="data"><span class="hub-icon"><svg class="icon"><use href="#ic-list"/></svg></span><span class="hub-text"><strong>البيانات ومركز النظام</strong><small>تحديث البيانات، النسخ الاحتياطي، التحديثات والتشخيص</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
         </div>
       </section>
 
@@ -940,7 +885,7 @@
         <div class="scard">
           <div class="stitle"><svg class="icon"><use href="#ic-sun"/></svg> إعدادات التطبيق</div>
           <div class="srow">
-            <div><div class="font-bold srow-title">لغة التطبيق</div><div class="srow-sub">واجهة عربية أو إنجليزية — نص القرآن يبقى عربيًا</div></div>
+            <div><div class="font-bold srow-title">لغة التطبيق</div></div>
             <div class="lang-options" id="lang-options" role="group" aria-label="لغة التطبيق">
               <button type="button" data-lang-opt="ar" class="lang-opt is-active">العربية</button>
               <button type="button" data-lang-opt="en" class="lang-opt" dir="ltr">English</button>
@@ -981,6 +926,7 @@
           <div class="srow">
             <button id="prayer-gps-btn" type="button" class="btn btn-soft btn-sm" style="width:100%">استخدم موقعي</button>
           </div>
+          <p id="prayer-gps-status" class="settings-note" role="status" aria-live="polite" hidden></p>
           <div class="srow">
             <div class="font-bold srow-title">طريقة الحساب</div>
             <select id="prayer-method">
@@ -1049,21 +995,18 @@
           <p class="settings-note">تظهر الإشعارات حتى عند إغلاق التطبيق بعد السماح بها من أندرويد. قد يتطلب ضبط وقتها السماح بالمنبهات الدقيقة في إعدادات الجهاز.</p>
         </div>
 
-        <div class="scard">
-          <div class="stitle"><svg class="icon"><use href="#ic-list"/></svg> البيانات</div>
-          <div class="srow">
-            <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار المحفوظة على جهازك من مصدرها — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
-            <button id="refresh-sources-btn" type="button" class="btn btn-soft btn-sm">تحديث</button>
-          </div>
-          <div class="srow">
-            <div><div class="font-bold srow-title">إعادة ضبط الإعدادات والعدادات</div><div class="srow-sub">يرجّع كل شيء كما كان</div></div>
-            <button id="reset-all-data-btn" type="button" class="btn btn-danger-soft btn-sm">إعادة ضبط</button>
+        <footer class="credit-footer settings-credit dev-credit" dir="auto">Developed by Eng. Abdulrahman Yasser Al-Khouly</footer>
+      </section>
+
+      <!-- ==================== تواصل معنا ==================== -->
+      <section id="view-contact" class="hidden view-section animate-view" style="max-width:780px;margin-inline:auto;width:100%">
+        <div class="page-hero">
+          <div class="hero-content">
+            <span class="hero-kicker"><svg class="icon"><use href="#ic-phone"/></svg> تواصل معنا</span>
+            <h2>تواصل معنا</h2>
+            <p>يسعدنا استقبال اقتراحاتكم وملاحظاتكم عبر الاتصال أو واتساب.</p>
           </div>
         </div>
-
-        <!-- نهاية أقسام الإعدادات الأساسية: «مركز النظام» يُدرج قبل هذا الموضع لتبقى بطاقات التواصل/من نحن/المشاركة وسطر النسب في آخر الشاشة -->
-        <div id="settings-tail-start" class="hidden" aria-hidden="true"></div>
-
         <div class="scard">
           <div class="stitle"><svg class="icon"><use href="#ic-phone"/></svg> تواصل معنا</div>
           <a class="contact-action" href="tel:+201273507741" aria-label="اتصل بنا على 01273507741">
@@ -1075,15 +1018,17 @@
             <span aria-hidden="true"><svg class="icon"><use href="#ic-message"/></svg></span>
           </a>
         </div>
+      </section>
 
-        <div class="scard">
-          <div class="stitle"><svg class="icon"><use href="#ic-share"/></svg> شارك التطبيق</div>
-          <button type="button" data-nav="share" class="srow" style="width:100%;text-align:right">
-            <div><div class="font-bold srow-title">شارك التطبيق مع أحبابك</div><div class="srow-sub">واتساب، تيليجرام، فيسبوك أو نسخ الرسالة</div></div>
-            <svg class="icon" style="transform:rotate(180deg);color:var(--muted)"><use href="#ic-chevron-left"/></svg>
-          </button>
+      <!-- ==================== عن التطبيق ==================== -->
+      <section id="view-about" class="hidden view-section animate-view" style="max-width:780px;margin-inline:auto;width:100%">
+        <div class="page-hero">
+          <div class="hero-content">
+            <span class="hero-kicker"><svg class="icon"><use href="#ic-heart"/></svg> عن التطبيق</span>
+            <h2>عن التطبيق</h2>
+            <p>نور التلاوة — رفيقك اليومي للقرآن والذكر والدعاء.</p>
+          </div>
         </div>
-
         <div class="scard">
           <div class="stitle"><svg class="icon"><use href="#ic-heart"/></svg> عن التطبيق</div>
           <button type="button" id="open-support-btn" class="srow" style="width:100%;text-align:right">
@@ -1095,8 +1040,31 @@
             <svg class="icon" style="transform:rotate(180deg);color:var(--muted)"><use href="#ic-chevron-left"/></svg>
           </button>
         </div>
-
         <footer class="credit-footer settings-credit dev-credit" dir="auto">Developed by Eng. Abdulrahman Yasser Al-Khouly</footer>
+      </section>
+
+      <!-- ==================== البيانات ومركز النظام ==================== -->
+      <section id="view-data" class="hidden view-section animate-view" style="max-width:880px;margin-inline:auto;width:100%">
+        <div class="page-hero">
+          <div class="hero-content">
+            <span class="hero-kicker"><svg class="icon"><use href="#ic-list"/></svg> البيانات ومركز النظام</span>
+            <h2>البيانات ومركز النظام</h2>
+            <p>تحديث بيانات المصحف والأذكار، النسخ الاحتياطي والاستعادة، التحديثات، التشخيص، وإعدادات الأقسام.</p>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="stitle"><svg class="icon"><use href="#ic-list"/></svg> البيانات</div>
+          <div class="srow">
+            <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار المحفوظة على جهازك من مصدرها — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
+            <button id="refresh-sources-btn" type="button" class="btn btn-soft btn-sm">تحديث</button>
+          </div>
+          <div class="srow">
+            <div><div class="font-bold srow-title">إعادة ضبط الإعدادات والعدادات</div><div class="srow-sub">يرجّع كل شيء كما كان</div></div>
+            <button id="reset-all-data-btn" type="button" class="btn btn-danger-soft btn-sm">إعادة ضبط</button>
+          </div>
+        </div>
+        <!-- يُدرج «مركز النظام» قبل هذا الموضع -->
+        <div id="settings-tail-start" class="hidden" aria-hidden="true"></div>
       </section>
 
     </main>
@@ -1116,9 +1084,9 @@
           <div class="support-icon"><svg class="icon"><use href="#ic-share"/></svg></div>
           <div class="support-body">
             <strong>مشاركة التطبيق</strong>
-            <span>شارك التطبيق مع أحبابك من قسم «مشاركة التطبيق» الموجود في الإعدادات — نفس القسم يُفتح من هنا.</span>
+            <span>شارك التطبيق مع أحبابك عبر واتساب أو تيليجرام أو فيسبوك أو بنسخ الرسالة — يفتح قسم المشاركة مباشرة.</span>
           </div>
-          <button type="button" id="support-open-share" class="btn btn-soft btn-sm">فتح قسم المشاركة</button>
+          <button type="button" id="support-open-share" class="btn btn-soft btn-sm">مشاركة</button>
         </div>
         <div class="support-option">
           <div class="support-icon"><svg class="icon"><use href="#ic-sparkle"/></svg></div>
@@ -1191,8 +1159,7 @@
       <button type="button" data-nav="quran" class="nav-item"><svg class="icon"><use href="#ic-book"/></svg><span>المصحف</span></button>
       <button type="button" data-nav="adhkar" class="nav-item"><svg class="icon"><use href="#ic-sparkle"/></svg><span>الأذكار</span></button>
       <button type="button" data-nav="tasbih" class="nav-item"><svg class="icon"><use href="#ic-tasbih"/></svg><span>المسبحة</span></button>
-      <button type="button" data-nav="tajweed" class="nav-item"><svg class="icon"><use href="#ic-tajweed"/></svg><span>التجويد</span></button>
-      <button type="button" data-nav="sadaqa" class="nav-item"><svg class="icon"><use href="#ic-heart"/></svg><span>صدقة</span></button>
+      <button type="button" data-nav="more" class="nav-item"><svg class="icon"><use href="#ic-more"/></svg><span>المزيد</span></button>
     </div>
   </nav>
 
@@ -2272,6 +2239,9 @@
       stats: ['إحصائياتي', 'تقدّمك في القراءة والذكر والختمات'],
       downloads: ['استماع بدون إنترنت', 'حمّل السور واستمع بدون إنترنت'],
       cards: ['بطاقات المشاركة', 'أنشئ بطاقة أنيقة لآية أو ذكر وشاركها'],
+      contact: ['تواصل معنا', 'يسعدنا استقبال اقتراحاتكم وملاحظاتكم'],
+      about: ['عن التطبيق', 'نور التلاوة — رفيقك اليومي للقرآن والذكر والدعاء'],
+      data: ['البيانات ومركز النظام', 'التحديثات والنسخ الاحتياطي والتشخيص'],
       settings: ['الإعدادات', 'خصّص تجربتك في نور التلاوة']
     };
 
@@ -2283,7 +2253,7 @@
       document.body.classList.toggle('settings-theme', tabName === 'settings');
       saveState();
 
-      ['home', 'quran', 'adhkar', 'tasbih', 'tajweed', 'sadaqa', 'share', 'more', 'radio', 'qibla', 'khatma', 'saved', 'stats', 'downloads', 'cards', 'settings'].forEach((name) => {
+      ['home', 'quran', 'adhkar', 'tasbih', 'tajweed', 'sadaqa', 'share', 'more', 'radio', 'qibla', 'khatma', 'saved', 'stats', 'downloads', 'cards', 'contact', 'about', 'data', 'settings'].forEach((name) => {
         const view = document.getElementById(`view-${name}`);
         if (view) view.classList.toggle('hidden', name !== tabName);
       });
@@ -2832,7 +2802,6 @@
       }
 
       if (isReaderOpen()) updateReaderUI();
-      try { syncHubTafsir(); } catch (err) { try { console.warn('[Noor] syncHubTafsir:', err); } catch {} }
     }
 
     function renderAdhkar() {
@@ -2950,6 +2919,8 @@
     let TAFSIR_DATA = null;
     let tafsirLoadPromise = null;
     let tafsirOpen = false;
+    let tafsirFocus = null;
+    let tafsirToken = 0;
 
     function loadTafsir() {
       if (TAFSIR_DATA) return Promise.resolve(TAFSIR_DATA);
@@ -2963,7 +2934,10 @@
       return tafsirLoadPromise;
     }
 
-    function openTafsirDrawer() {
+    function openTafsirDrawer(focus) {
+      tafsirFocus = focus && Number(focus.surahId)
+        ? { surahId: Number(focus.surahId), ayahNum: Math.max(1, Number(focus.ayahNum) || 1) }
+        : null;
       tafsirOpen = true;
       document.getElementById('tafsir-backdrop')?.classList.remove('hidden');
       document.getElementById('tafsir-drawer')?.classList.remove('hidden');
@@ -2972,8 +2946,13 @@
       renderTafsirPanel();
     }
 
+    function openTafsirForAyah(surahId, ayahNum) {
+      openTafsirDrawer({ surahId, ayahNum });
+    }
+
     function closeTafsirDrawer() {
       tafsirOpen = false;
+      tafsirFocus = null;
       document.getElementById('tafsir-backdrop')?.classList.add('hidden');
       document.getElementById('tafsir-drawer')?.classList.add('hidden');
       const btn = document.getElementById('reader-tafsir-btn');
@@ -2981,8 +2960,9 @@
     }
 
     function toggleTafsirDrawer() {
-      if (tafsirOpen) closeTafsirDrawer(); else openTafsirDrawer();
+      if (tafsirOpen) closeTafsirDrawer(); else openTafsirDrawer(null);
     }
+    window.openTafsirForAyah = openTafsirForAyah;
 
     function pageTitleText(pg) {
       const names = [];
@@ -2996,12 +2976,24 @@
 
     async function renderTafsirPanel() {
       const body = document.getElementById('tafsir-body');
-      const pageNum = clampPage(state.quran.page);
-      const pg = MUSHAF_PAGES[pageNum - 1];
       const sub = document.getElementById('tafsir-subtitle');
-      if (sub) sub.textContent = `صفحة ${arDigits(pageNum)} • ${pageTitleText(pg)}`;
       if (!body) return;
-      if (!pg || !pg.ayahCount) {
+      const token = ++tafsirToken;
+      const focus = tafsirFocus;
+      const isEn = window.NoorI18n && NoorI18n.lang() === 'en';
+      let pageNum = clampPage(state.quran.page);
+      let pg = null;
+      let su = null;
+      let ayNum = 1;
+      if (focus) {
+        su = SURAHS.find((s) => Number(s.id) === Number(focus.surahId)) || SURAHS[0];
+        ayNum = Math.min(Math.max(1, Number(focus.ayahNum) || 1), Math.max(1, su?.ayahs?.length || Number(su?.versesCount) || 1));
+        if (sub) sub.textContent = `سورة ${su?.name || ''} — الآية ${arDigits(ayNum)}`;
+      } else {
+        pg = MUSHAF_PAGES[pageNum - 1];
+        if (sub) sub.textContent = `صفحة ${arDigits(pageNum)} • ${pageTitleText(pg)}`;
+      }
+      if (!focus && (!pg || !pg.ayahCount)) {
         body.innerHTML = '<div class="tafsir-empty">جاري تجهيز صفحة المصحف...</div>';
         return;
       }
@@ -3010,26 +3002,51 @@
       try {
         data = await loadTafsir();
       } catch {
+        if (token !== tafsirToken) return;
         body.innerHTML = '<div class="tafsir-empty">تعذّر تحميل التفسير. تأكد من توفر الملف ثم أعد المحاولة.<br><button type="button" class="btn btn-soft btn-sm" id="tafsir-retry-btn" style="margin-top:10px">إعادة المحاولة</button></div>';
         return;
       }
       let tafsirEn = null;
-      if (window.NoorI18n && NoorI18n.lang() === 'en') {
+      if (isEn) {
         try { tafsirEn = await NoorI18n.loadTafsirEn(); } catch (err) { try { console.warn('[Noor] tafsir_en:', err); } catch {} }
       }
-      if (!tafsirOpen) return;
-      if (clampPage(state.quran.page) !== pageNum) { renderTafsirPanel(); return; }
+      if (!tafsirOpen || token !== tafsirToken) return;
 
+      if (focus) {
+        const ayText = su?.ayahs?.[ayNum - 1] || '';
+        const enText = tafsirEn?.[String(focus.surahId)]?.[ayNum - 1];
+        const tafsir = enText || data?.[String(focus.surahId)]?.[ayNum - 1] || '';
+        const dir = enText ? 'ltr' : 'rtl';
+        const note = enText ? 'Al-Mukhtasar in English — King Fahd Complex for the Printing of the Holy Quran' : 'التفسير الميسر — إصدار مجمع الملك فهد لطباعة المصحف الشريف';
+        body.innerHTML = `
+          <article class="tafsir-item tafsir-item-focused" data-tafsir-surah="${focus.surahId}" data-tafsir-ayah="${ayNum}">
+            <div class="tafsir-item-head">
+              <span class="tafsir-item-title"><span class="ayah-chip">${arDigits(ayNum)}</span> سورة ${escapeHtml(su?.name || '')} — الآية ${arDigits(ayNum)}</span>
+            </div>
+            ${ayText ? `<p class="tafsir-ayah tafsir-ayah-lg" dir="rtl" lang="ar" data-no-i18n>${escapeHtml(ayText)}</p>` : ''}
+            ${tafsir ? `<p class="tafsir-text tafsir-text-lg" dir="${dir}" data-no-i18n>${escapeHtml(tafsir)}</p>` : '<div class="tafsir-empty">لا يتوفر تفسير لهذه الآية.</div>'}
+            <div class="tafsir-view-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-tafsir-action="save"><svg class="icon icon-sm"><use href="#ic-bookmark"/></svg> احفظ الآية</button>
+              <button type="button" class="btn btn-rose btn-sm" data-tafsir-action="sheet"><svg class="icon icon-sm"><use href="#ic-image"/></svg> بطاقة وإجراءات</button>
+              <button type="button" class="btn btn-soft btn-sm" data-tafsir-action="back"><svg class="icon icon-sm"><use href="#ic-arrow-right"/></svg> رجوع للقراءة</button>
+            </div>
+            <div class="tafsir-source-note${enText ? ' is-en' : ''}">${escapeHtml(note)}</div>
+          </article>`;
+        body.scrollTop = 0;
+        return;
+      }
+
+      if (clampPage(state.quran.page) !== pageNum) { renderTafsirPanel(); return; }
       const items = [];
       pg.surahs.forEach((block) => {
-        const su = block.surah;
+        const s = block.surah;
         block.ayahs.forEach((ayah) => {
           const tafsir = (tafsirEn && tafsirEn?.[String(ayah.surahId)]?.[ayah.ayahNum - 1]) || data?.[String(ayah.surahId)]?.[ayah.ayahNum - 1];
           if (!tafsir) return;
           items.push(`
             <article class="tafsir-item" data-tafsir-surah="${ayah.surahId}" data-tafsir-ayah="${ayah.ayahNum}" role="button" tabindex="0">
               <div class="tafsir-item-head">
-                <span class="tafsir-item-title"><span class="ayah-chip">${arDigits(ayah.ayahNum)}</span> سورة ${escapeHtml(su.name)} — الآية ${arDigits(ayah.ayahNum)}</span>
+                <span class="tafsir-item-title"><span class="ayah-chip">${arDigits(ayah.ayahNum)}</span> سورة ${escapeHtml(s.name)} — الآية ${arDigits(ayah.ayahNum)}</span>
                 <span class="tafsir-item-go">اذهب للآية <svg class="icon"><use href="#ic-chevron-left"/></svg></span>
               </div>
               <p class="tafsir-ayah" dir="rtl" lang="ar" data-no-i18n>${escapeHtml(ayah.text)}</p>
@@ -3051,139 +3068,6 @@
       el.classList.add('ayah-focus');
       const suName = SURAHS.find((s) => Number(s.id) === Number(surahId))?.name || '';
       showToast(`سورة ${suName} — الآية ${arDigits(ayahNum)}`);
-    }
-
-    // ===== لوحة التفسير الميسّر داخل صفحة المصحف (وصول مباشر بدون فتح القارئ) =====
-    const HUB_TAFSIR_KEY = 'noor_tafsir_pos_v1';
-    let hubTafsirPos = (() => {
-      try {
-        const s = JSON.parse(localStorage.getItem(HUB_TAFSIR_KEY) || '{}');
-        return { surahId: Math.min(114, Math.max(1, Number(s.surahId) || 1)), ayahNum: Math.max(1, Number(s.ayahNum) || 1) };
-      } catch { return { surahId: 1, ayahNum: 1 }; }
-    })();
-    let hubTafsirToken = 0;
-
-    function saveHubTafsirPos() {
-      try { localStorage.setItem(HUB_TAFSIR_KEY, JSON.stringify(hubTafsirPos)); } catch {}
-    }
-
-    function hubTafsirSurah() {
-      return SURAHS.find((s) => Number(s.id) === Number(hubTafsirPos.surahId)) || SURAHS[0] || { id: 1, name: 'الفاتحة', ayahs: [] };
-    }
-
-    function renderHubTafsirAyahs() {
-      const aySel = document.getElementById('tafsir-ayah-select');
-      if (!aySel) return;
-      const su = hubTafsirSurah();
-      const total = Math.max(1, su.ayahs?.length || Number(su.versesCount) || 1);
-      aySel.innerHTML = Array.from({ length: total }, (_, i) => `<option value="${i + 1}">الآية ${arDigits(i + 1)}</option>`).join('');
-      aySel.value = String(Math.min(total, Math.max(1, Number(hubTafsirPos.ayahNum) || 1)));
-    }
-
-    function renderHubTafsirSurahs() {
-      const sSel = document.getElementById('tafsir-surah-select');
-      if (!sSel) return;
-      sSel.innerHTML = SURAHS.map((s) => `<option value="${s.id}">${arDigits(s.id)}. سورة ${escapeHtml(s.name)} (${arDigits(s.versesCount || s.ayahs?.length || 1)} آية)</option>`).join('');
-      sSel.value = String(hubTafsirSurah().id);
-      renderHubTafsirAyahs();
-    }
-
-    async function renderHubTafsir() {
-      const view = document.getElementById('tafsir-view');
-      if (!view) return;
-      const su = hubTafsirSurah();
-      const total = Math.max(1, su.ayahs?.length || Number(su.versesCount) || 1);
-      const ayNum = Math.min(total, Math.max(1, Number(hubTafsirPos.ayahNum) || 1));
-      const token = ++hubTafsirToken;
-      view.dataset.key = `${su.id}:${ayNum}`;
-      view.innerHTML = '<div class="tafsir-empty">جاري تحميل التفسير...</div>';
-      let data;
-      try {
-        data = await loadTafsir();
-      } catch {
-        if (token !== hubTafsirToken) return;
-        view.dataset.key = '';
-        view.innerHTML = '<div class="tafsir-empty">تعذّر تحميل التفسير. تأكد من توفر الملف ثم أعد المحاولة.<br><button type="button" class="btn btn-soft btn-sm" id="hub-tafsir-retry-btn" style="margin-top:10px">إعادة المحاولة</button></div>';
-        return;
-      }
-      if (token !== hubTafsirToken) return;
-      const ayText = su.ayahs?.[ayNum - 1] || '';
-      let tafsir = data?.[String(su.id)]?.[ayNum - 1] || '';
-      let tafsirNote = 'التفسير الميسر — إصدار مجمع الملك فهد لطباعة المصحف الشريف';
-      let tafsirDir = 'rtl';
-      let tafsirIsEn = false;
-      if (window.NoorI18n && NoorI18n.lang() === 'en') {
-        try {
-          const en = await NoorI18n.loadTafsirEn();
-          const enText = en?.[String(su.id)]?.[ayNum - 1];
-          if (token !== hubTafsirToken) return;
-          if (enText) { tafsir = enText; tafsirNote = 'Al-Mukhtasar in English — King Fahd Complex for the Printing of the Holy Quran'; tafsirDir = 'ltr'; tafsirIsEn = true; }
-        } catch (err) { try { console.warn('[Noor] tafsir_en:', err); } catch {} }
-      }
-      const atFirst = su.id <= 1 && ayNum <= 1;
-      const atLast = su.id >= 114 && ayNum >= total;
-      view.innerHTML = `
-        <div class="tafsir-view-head">
-          <span class="tafsir-item-title"><span class="ayah-chip">${arDigits(ayNum)}</span> سورة ${escapeHtml(su.name)} — الآية ${arDigits(ayNum)}</span>
-          <div class="tafsir-nav">
-            <button type="button" class="btn btn-soft btn-sm" data-hub-tafsir-step="-1"${atFirst ? ' disabled' : ''} aria-label="الآية السابقة"><svg class="icon icon-sm"><use href="#ic-chevron-right"/></svg> السابقة</button>
-            <button type="button" class="btn btn-soft btn-sm" data-hub-tafsir-step="1"${atLast ? ' disabled' : ''} aria-label="الآية التالية">التالية <svg class="icon icon-sm"><use href="#ic-chevron-left"/></svg></button>
-          </div>
-        </div>
-        ${ayText ? `<p class="tafsir-ayah tafsir-ayah-lg" dir="rtl" lang="ar" data-no-i18n>${escapeHtml(ayText)}</p>` : ''}
-        ${tafsir ? `<p class="tafsir-text tafsir-text-lg" dir="${tafsirDir}" data-no-i18n>${escapeHtml(tafsir)}</p>` : '<div class="tafsir-empty">لا يتوفر تفسير لهذه الآية.</div>'}
-        <div class="tafsir-view-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-hub-tafsir-goto><svg class="icon icon-sm"><use href="#ic-book"/></svg> اقرأ في المصحف</button>
-          <button type="button" class="btn btn-soft btn-sm" data-hub-tafsir-save><svg class="icon icon-sm"><use href="#ic-bookmark"/></svg> احفظ الآية</button>
-        </div>
-        <div class="tafsir-source-note${tafsirIsEn ? ' is-en' : ''}">${escapeHtml(tafsirNote)}</div>`;
-    }
-
-    function setHubTafsir(surahId, ayahNum) {
-      const su = SURAHS.find((s) => Number(s.id) === Number(surahId)) || SURAHS[0];
-      const total = Math.max(1, su?.ayahs?.length || Number(su?.versesCount) || 1);
-      hubTafsirPos = { surahId: Number(su?.id) || 1, ayahNum: Math.min(total, Math.max(1, Number(ayahNum) || 1)) };
-      saveHubTafsirPos();
-      const sSel = document.getElementById('tafsir-surah-select');
-      if (sSel) sSel.value = String(hubTafsirPos.surahId);
-      renderHubTafsirAyahs();
-      renderHubTafsir();
-    }
-
-    function stepHubTafsir(delta) {
-      let sid = Number(hubTafsirPos.surahId) || 1;
-      let ay = (Number(hubTafsirPos.ayahNum) || 1) + Number(delta || 0);
-      const su = SURAHS.find((s) => Number(s.id) === sid);
-      const total = Math.max(1, su?.ayahs?.length || Number(su?.versesCount) || 1);
-      if (ay < 1) {
-        if (sid > 1) { sid -= 1; const prev = SURAHS.find((s) => Number(s.id) === sid); ay = Math.max(1, prev?.ayahs?.length || Number(prev?.versesCount) || 1); } else ay = 1;
-      } else if (ay > total) {
-        if (sid < 114) { sid += 1; ay = 1; } else ay = total;
-      }
-      if (sid === hubTafsirPos.surahId && ay === hubTafsirPos.ayahNum) return;
-      setHubTafsir(sid, ay);
-    }
-
-    // مزامنة اللوحة مع البيانات المحمّلة دون إعادة رسمها بلا داعٍ (تُستدعى من renderQuran)
-    function syncHubTafsir() {
-      const sSel = document.getElementById('tafsir-surah-select');
-      const view = document.getElementById('tafsir-view');
-      if (!sSel || !view) return;
-      if (sSel.options.length !== SURAHS.length) {
-        renderHubTafsirSurahs();
-      } else {
-        const su = hubTafsirSurah();
-        const total = Math.max(1, su.ayahs?.length || Number(su.versesCount) || 1);
-        const aySel = document.getElementById('tafsir-ayah-select');
-        if (aySel && aySel.options.length !== total) renderHubTafsirAyahs();
-        if (sSel.value !== String(su.id)) sSel.value = String(su.id);
-        if (aySel && aySel.value !== String(Math.min(total, Math.max(1, Number(hubTafsirPos.ayahNum) || 1)))) aySel.value = String(Math.min(total, Math.max(1, Number(hubTafsirPos.ayahNum) || 1)));
-      }
-      const su = hubTafsirSurah();
-      const total = Math.max(1, su.ayahs?.length || Number(su.versesCount) || 1);
-      const ayNum = Math.min(total, Math.max(1, Number(hubTafsirPos.ayahNum) || 1));
-      const key = `${su.id}:${ayNum}`;
-      if (view.dataset.key !== key) renderHubTafsir();
     }
 
     // ===== تعلم التجويد =====
@@ -3554,7 +3438,17 @@
       });
       const pr = state.prayer;
       document.getElementById('prayer-city').value = String(pr.cityIdx);
-      document.getElementById('prayer-gps-btn').textContent = pr.useGps ? trI18n('موقعك الحالي مفعّل — اضغط للتحديث', 'Current location enabled — tap to refresh') : trI18n('استخدم موقعي', 'Use my location');
+      const gpsBtn = document.getElementById('prayer-gps-btn');
+      if (gpsBtn && !gpsBusy) {
+        gpsBtn.disabled = false;
+        gpsBtn.textContent = pr.useGps && pr.lat != null
+          ? `${gpsPlaceLabel()} — ${trI18n('اضغط للتحديث', 'tap to refresh')}`
+          : trI18n('استخدم موقعي', 'Use my location');
+      }
+      const gpsStatusEl = document.getElementById('prayer-gps-status');
+      if (gpsStatusEl && !gpsBusy && !gpsStatusEl.hidden && gpsStatusEl.classList.contains('ok') && pr.useGps && pr.lat != null) {
+        gpsStatusEl.textContent = trI18n(`تم تحديد موقعك: ${gpsPlaceLabel()}`, `Location set: ${gpsPlaceLabel()}`);
+      }
       document.getElementById('prayer-method').value = String(pr.method);
       document.getElementById('setting-prayer-alert').checked = Boolean(pr.alert);
       document.getElementById('prayer-lead').value = String(pr.lead);
@@ -3663,50 +3557,8 @@
 
     document.querySelectorAll('[data-goto]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tab = btn.dataset.goto;
-        const focusTafsir = btn.dataset.focusTafsir === '1';
-        switchTab(tab);
-        if (focusTafsir) {
-          setTimeout(() => {
-            const panel = document.getElementById('tafsir-panel');
-            if (!panel) return;
-            try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { try { panel.scrollIntoView(); } catch {} }
-            panel.classList.add('is-flash');
-            setTimeout(() => panel.classList.remove('is-flash'), 1500);
-          }, 80);
-        }
+        switchTab(btn.dataset.goto);
       });
-    });
-
-    // أحداث لوحة التفسير الميسّر في صفحة المصحف
-    document.getElementById('tafsir-surah-select').addEventListener('change', (e) => {
-      setHubTafsir(Number(e.target.value) || 1, 1);
-    });
-    document.getElementById('tafsir-ayah-select').addEventListener('change', (e) => {
-      setHubTafsir(hubTafsirPos.surahId, Number(e.target.value) || 1);
-    });
-    document.getElementById('tafsir-view').addEventListener('click', (e) => {
-      const step = e.target.closest('[data-hub-tafsir-step]');
-      if (step) { stepHubTafsir(Number(step.dataset.hubTafsirStep) || 0); return; }
-      if (e.target.closest('[data-hub-tafsir-goto]')) {
-        openQuranReader({ surahId: hubTafsirPos.surahId, ayahNum: hubTafsirPos.ayahNum, focusAyah: true });
-        return;
-      }
-      if (e.target.closest('[data-hub-tafsir-save]')) {
-        try {
-          const su = hubTafsirSurah();
-          if (window.NoorExtras) NoorExtras.saveAyah(hubTafsirPos.surahId, hubTafsirPos.ayahNum, su?.name || '');
-        } catch (err) { try { console.warn('[Noor] saveAyah:', err); } catch {} }
-        return;
-      }
-      if (e.target.closest('#hub-tafsir-retry-btn')) renderHubTafsir();
-    });
-    document.getElementById('open-tafsir-hub-btn').addEventListener('click', () => {
-      const panel = document.getElementById('tafsir-panel');
-      if (!panel) return;
-      try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { try { panel.scrollIntoView(); } catch {} }
-      panel.classList.add('is-flash');
-      setTimeout(() => panel.classList.remove('is-flash'), 1500);
     });
 
     document.getElementById('shuffle-featured-btn').addEventListener('click', () => {
@@ -3777,19 +3629,46 @@
     document.getElementById('tafsir-close-btn').addEventListener('click', closeTafsirDrawer);
     document.getElementById('tafsir-backdrop').addEventListener('click', closeTafsirDrawer);
     const tafsirBodyEl = document.getElementById('tafsir-body');
-    tafsirBodyEl.addEventListener('click', (e) => {
-      if (e.target.closest('#tafsir-retry-btn')) { renderTafsirPanel(); return; }
-      const item = e.target.closest('[data-tafsir-surah]');
-      if (item) focusAyahFromTafsir(Number(item.dataset.tafsirSurah), Number(item.dataset.tafsirAyah));
-    });
-    tafsirBodyEl.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const item = e.target.closest('[data-tafsir-surah]');
-      if (item) {
-        e.preventDefault();
-        focusAyahFromTafsir(Number(item.dataset.tafsirSurah), Number(item.dataset.tafsirAyah));
+    function handleTafsirAction(action, article) {
+      if (!article) return;
+      const surahId = Number(article.dataset.tafsirSurah) || 1;
+      const ayahNum = Number(article.dataset.tafsirAyah) || 1;
+      if (action === 'back') { closeTafsirDrawer(); return; }
+      if (action === 'save') {
+        try {
+          const su = SURAHS.find((s) => Number(s.id) === surahId);
+          if (window.NoorExtras && NoorExtras.saveAyah) NoorExtras.saveAyah(surahId, ayahNum, su?.name || '');
+        } catch (err) { try { console.warn('[Noor] saveAyah:', err); } catch {} }
+        return;
       }
-    });
+      if (action === 'sheet') {
+        try {
+          if (window.NoorExtras && NoorExtras.openAyahSheet) NoorExtras.openAyahSheet(surahId, ayahNum);
+        } catch (err) { try { console.warn('[Noor] openAyahSheet:', err); } catch {} }
+      }
+    }
+    if (tafsirBodyEl) {
+      tafsirBodyEl.addEventListener('click', (e) => {
+        if (e.target.closest('#tafsir-retry-btn')) { renderTafsirPanel(); return; }
+        const actionBtn = e.target.closest('[data-tafsir-action]');
+        if (actionBtn) {
+          handleTafsirAction(actionBtn.dataset.tafsirAction, actionBtn.closest('[data-tafsir-surah]'));
+          return;
+        }
+        const item = e.target.closest('[data-tafsir-surah]');
+        if (item && !item.classList.contains('tafsir-item-focused')) {
+          focusAyahFromTafsir(Number(item.dataset.tafsirSurah), Number(item.dataset.tafsirAyah));
+        }
+      });
+      tafsirBodyEl.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const item = e.target.closest('[data-tafsir-surah]');
+        if (item && !item.classList.contains('tafsir-item-focused')) {
+          e.preventDefault();
+          focusAyahFromTafsir(Number(item.dataset.tafsirSurah), Number(item.dataset.tafsirAyah));
+        }
+      });
+    }
 
     document.querySelectorAll('[data-close-index]').forEach((el) => {
       el.addEventListener('click', closeIndexModal);
@@ -4062,6 +3941,53 @@
       ['الأقصر', 25.6872, 32.6396, 'Luxor'],
       ['أسوان', 24.0889, 32.8998, 'Aswan']
     ];
+    // مدن إضافية لتسمية الموقع الجغرافي دون إنترنت (لا تظهر في قائمة اختيار المدينة)
+    const GPS_PLACES = [
+      ...CITIES,
+      ['الرياض', 24.7136, 46.6753, 'Riyadh'], ['جدة', 21.4858, 39.1925, 'Jeddah'],
+      ['مكة المكرمة', 21.3891, 39.8579, 'Makkah'], ['المدينة المنورة', 24.5247, 39.5692, 'Madinah'],
+      ['الدمام', 26.4207, 50.0888, 'Dammam'], ['أبها', 18.2164, 42.5053, 'Abha'], ['تبوك', 28.3835, 36.5662, 'Tabuk'],
+      ['الكويت', 29.3759, 47.9774, 'Kuwait City'], ['الدوحة', 25.2854, 51.5310, 'Doha'],
+      ['دبي', 25.2048, 55.2708, 'Dubai'], ['أبوظبي', 24.4539, 54.3773, 'Abu Dhabi'],
+      ['المنامة', 26.2285, 50.5860, 'Manama'], ['مسقط', 23.5880, 58.3829, 'Muscat'],
+      ['صنعاء', 15.3694, 44.1910, 'Sanaa'], ['عدن', 12.7855, 45.0187, 'Aden'],
+      ['عمّان', 31.9454, 35.9284, 'Amman'], ['القدس', 31.7683, 35.2137, 'Jerusalem'],
+      ['غزة', 31.5017, 34.4668, 'Gaza'], ['بيروت', 33.8938, 35.5018, 'Beirut'],
+      ['دمشق', 33.5138, 36.2765, 'Damascus'], ['بغداد', 33.3152, 44.3661, 'Baghdad'],
+      ['الخرطوم', 15.5007, 32.5599, 'Khartoum'], ['طرابلس', 32.8872, 13.1913, 'Tripoli'],
+      ['تونس', 36.8065, 10.1815, 'Tunis'], ['الجزائر', 36.7538, 3.0588, 'Algiers'],
+      ['الرباط', 34.0209, -6.8416, 'Rabat'], ['الدار البيضاء', 33.5731, -7.5898, 'Casablanca'],
+      ['نواكشوط', 18.0735, -15.9582, 'Nouakchott'], ['مقديشو', 2.0469, 45.3182, 'Mogadishu'],
+      ['جيبوتي', 11.5721, 43.1456, 'Djibouti'], ['إستانبول', 41.0082, 28.9784, 'Istanbul'],
+      ['أنقرة', 39.9334, 32.8597, 'Ankara'], ['لندن', 51.5074, -0.1278, 'London'],
+      ['باريس', 48.8566, 2.3522, 'Paris'], ['برلين', 52.5200, 13.4050, 'Berlin'],
+      ['مدريد', 40.4168, -3.7038, 'Madrid'], ['روما', 41.9028, 12.4964, 'Rome'],
+      ['نيويورك', 40.7128, -74.0060, 'New York'], ['واشنطن', 38.9072, -77.0369, 'Washington'],
+      ['شيكاغو', 41.8781, -87.6298, 'Chicago'], ['هيوستن', 29.7604, -95.3698, 'Houston'],
+      ['لوس أنجلوس', 34.0522, -118.2437, 'Los Angeles'], ['تورونتو', 43.6532, -79.3832, 'Toronto'],
+      ['سيدني', -33.8688, 151.2093, 'Sydney'], ['كوالالمبور', 3.1390, 101.6869, 'Kuala Lumpur'],
+      ['جاكرتا', -6.2088, 106.8456, 'Jakarta'], ['إسلام آباد', 33.6844, 73.0479, 'Islamabad'],
+      ['كراتشي', 24.8607, 67.0011, 'Karachi'], ['دلهي', 28.6139, 77.2090, 'Delhi'],
+      ['لاغوس', 6.5244, 3.3792, 'Lagos'], ['نيروبي', -1.2921, 36.8219, 'Nairobi'],
+      ['أديس أبابا', 9.0300, 38.7400, 'Addis Ababa'], ['داكار', 14.7167, -17.4677, 'Dakar']
+    ];
+    function nearestPlace(lat, lon) {
+      let best = null;
+      let bestDist = Infinity;
+      for (const c of GPS_PLACES) {
+        const d = haversineKm(lat, lon, c[1], c[2]);
+        if (d < bestDist) { bestDist = d; best = c; }
+      }
+      return best && bestDist <= 450 ? { ar: best[0], en: best[3] || best[0], distanceKm: bestDist } : null;
+    }
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (v) => (v * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
     let prayerCache = {};
     try { prayerCache = JSON.parse(localStorage.getItem(PRAYER_KEY) || '{}'); } catch {}
     const prayerFetching = {};
@@ -4069,9 +3995,15 @@
     const leadFired = {};
     let prayerWatch = null;
 
+    function gpsPlaceLabel() {
+      const p = state.prayer;
+      if (p.lat == null || p.lon == null) return trI18n('موقعي الحالي', 'My current location');
+      const place = nearestPlace(Number(p.lat), Number(p.lon));
+      return place ? trI18n(place.ar, place.en) : trI18n('موقعي الحالي', 'My current location');
+    }
     function prayerLoc() {
       const p = state.prayer;
-      if (p.useGps && p.lat != null) return { lat: p.lat, lon: p.lon, label: trI18n('موقعي الحالي', 'My current location') };
+      if (p.useGps && p.lat != null) return { lat: Number(p.lat), lon: Number(p.lon), label: gpsPlaceLabel() };
       const c = CITIES[p.cityIdx] || CITIES[0];
       return { lat: c[1], lon: c[2], label: trI18n(c[0], c[3] || c[0]) };
     }
@@ -4480,24 +4412,108 @@
     }
 
     document.getElementById('prayer-city').innerHTML = CITIES.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
+    let gpsBusy = false;
+    let gpsDeniedCount = 0;
+    function setGpsStatus(msg, kind, allowRetry) {
+      const el = document.getElementById('prayer-gps-status');
+      if (!el) return;
+      el.hidden = !msg;
+      el.classList.remove('err', 'ok');
+      if (kind) el.classList.add(kind);
+      el.textContent = msg || '';
+      if (msg && allowRetry) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.id = 'prayer-gps-retry';
+        retry.className = 'btn btn-soft btn-sm';
+        retry.style.marginInlineStart = '8px';
+        retry.textContent = trI18n('السماح بالموقع', 'Allow location');
+        retry.addEventListener('click', (ev) => { ev.preventDefault(); requestGpsLocation(); });
+        el.appendChild(retry);
+      }
+    }
+    function gpsErrorText(err) {
+      const code = err && Number(err.code);
+      const raw = String((err && err.message) || '');
+      const offline = (typeof navigator !== 'undefined' && navigator.onLine === false) || /network|internet|offline/i.test(raw);
+      if (code === 1) {
+        gpsDeniedCount += 1;
+        if (gpsDeniedCount <= 1) {
+          return { msg: trI18n('لم يُسمح بالوصول إلى الموقع. نحتاج الموقع فقط لحساب مواقيت الصلاة واتجاه القبلة، ولا نرسله لأي جهة. اضغط «السماح بالموقع» ثم اختر السماح.', 'Location access was not allowed. We only need it to calculate prayer times and the Qibla direction, and never send it anywhere. Tap “Allow location”, then choose Allow.'), retry: true };
+        }
+        return { msg: trI18n('الإذن بالموقع مرفوض. افتح إعدادات الهاتف ← التطبيقات ← نور التلاوة ← الأذونات ← الموقع واختر «السماح»، ثم أعد المحاولة أو اختر مدينتك من القائمة.', 'Location permission is denied. Open Phone Settings → Apps → Noor Tilawa → Permissions → Location, choose Allow, then try again or pick your city from the list.'), retry: true };
+      }
+      if (code === 3) {
+        return { msg: trI18n('انتهت مهلة تحديد الموقع. تأكد من تشغيل خدمة الموقع (GPS) ووجود إشارة جيدة ثم حاول مرة أخرى، أو اختر مدينتك من القائمة.', 'Locating timed out. Make sure location (GPS) is on and you have a good signal, then try again or pick your city from the list.'), retry: true };
+      }
+      if (code === 2) {
+        if (/disabled|location services|providers?/i.test(raw) && !offline) {
+          return { msg: trI18n('خدمة الموقع (GPS) مغلقة على الجهاز. شغّلها من إعدادات الهاتف ثم حاول مرة أخرى، أو اختر مدينتك من القائمة.', 'Location services (GPS) are turned off. Turn them on from phone settings and try again, or pick your city from the list.'), retry: true };
+        }
+        if (offline) {
+          return { msg: trI18n('تعذر تحديد الموقع الآن لعدم توفر اتصال بالإنترنت أو إشارة GPS. يمكنك اختيار مدينتك من القائمة، والمواقيت تُحسب محليًا بدون إنترنت.', 'Could not get your location right now because there is no internet or GPS signal. You can pick your city from the list; prayer times are calculated locally offline.'), retry: true };
+        }
+        return { msg: trI18n('تعذر تحديد موقعك الآن. تأكد من تشغيل خدمة الموقع (GPS) وسماح التطبيق بالموقع ثم حاول مرة أخرى، أو اختر مدينتك من القائمة.', 'Could not determine your location right now. Make sure location (GPS) is on and the app is allowed to use it, then try again or pick your city from the list.'), retry: true };
+      }
+      return { msg: trI18n('تعذر تحديد موقعك الآن. تأكد من تشغيل خدمة الموقع (GPS) ثم حاول مرة أخرى، أو اختر مدينتك من القائمة.', 'Could not determine your location right now. Make sure location (GPS) is on, then try again or pick your city from the list.'), retry: true };
+    }
+    function requestGpsLocation() {
+      if (gpsBusy) return;
+      const supported = typeof navigator !== 'undefined' && !!navigator.geolocation;
+      if (!supported) {
+        const msg = trI18n('جهازك لا يدعم تحديد الموقع، اختر مدينتك من القائمة.', 'Your device does not support location; pick your city from the list.');
+        setGpsStatus(msg, 'err');
+        showToast(msg, 4000);
+        return;
+      }
+      const btn = document.getElementById('prayer-gps-btn');
+      gpsBusy = true;
+      if (btn) { btn.disabled = true; btn.textContent = trI18n('جاري تحديد موقعك...', 'Locating...'); }
+      setGpsStatus(trI18n('جاري تحديد موقعك... قد يطلب النظام إذن الموقع.', 'Locating... The system may ask for location permission.'), '', false);
+      showToast(trI18n('جاري تحديد موقعك...', 'Locating...'));
+      const finish = () => { gpsBusy = false; if (btn) btn.disabled = false; syncSettingsUI(); };
+      const onSuccess = (pos) => {
+        try {
+          if (!pos || !pos.coords || !Number.isFinite(Number(pos.coords.latitude)) || !Number.isFinite(Number(pos.coords.longitude))) throw new Error('bad coordinates');
+          state.prayer.useGps = true;
+          state.prayer.lat = Number(pos.coords.latitude);
+          state.prayer.lon = Number(pos.coords.longitude);
+          gpsDeniedCount = 0;
+          saveState();
+          const label = gpsPlaceLabel();
+          const msg = trI18n(`تم تحديد موقعك: ${label}`, `Location set: ${label}`);
+          finish();
+          renderPrayer();
+          queueNativeNotificationRefresh();
+          setGpsStatus(msg, 'ok', false);
+          showToast(msg);
+        } catch (err) {
+          const info = gpsErrorText({ code: 2, message: String(err && err.message || '') });
+          finish();
+          setGpsStatus(info.msg, 'err', info.retry);
+        }
+      };
+      const onError = (err) => {
+        const info = gpsErrorText(err);
+        finish();
+        setGpsStatus(info.msg, 'err', info.retry);
+        showToast(info.msg, 5000);
+      };
+      try {
+        navigator.geolocation.getCurrentPosition(onSuccess, onError, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      } catch (err) {
+        onError({ code: 2, message: String(err && err.message || '') });
+      }
+    }
     document.getElementById('prayer-city').addEventListener('change', (e) => {
       state.prayer.cityIdx = Number(e.target.value);
       state.prayer.useGps = false;
+      gpsDeniedCount = 0;
+      setGpsStatus('', '', false);
       saveState(); syncSettingsUI(); renderPrayer();
       queueNativeNotificationRefresh();
     });
-    document.getElementById('prayer-gps-btn').addEventListener('click', () => {
-      if (!navigator.geolocation) { showToast('جهازك لا يدعم تحديد الموقع'); return; }
-      showToast('جاري تحديد موقعك...');
-      navigator.geolocation.getCurrentPosition((pos) => {
-        state.prayer.useGps = true;
-        state.prayer.lat = pos.coords.latitude;
-        state.prayer.lon = pos.coords.longitude;
-        saveState(); syncSettingsUI(); renderPrayer();
-        queueNativeNotificationRefresh();
-        showToast('تم تحديد موقعك');
-      }, () => showToast('تعذر تحديد الموقع، اختر مدينتك من القائمة'), { timeout: 10000 });
-    });
+    document.getElementById('prayer-gps-btn').addEventListener('click', requestGpsLocation);
     document.getElementById('prayer-method').addEventListener('change', (e) => {
       state.prayer.method = Number(e.target.value);
       saveState(); renderPrayer();
@@ -4781,6 +4797,7 @@
   </script>
   <script src="js/modules/system-center.js"></script>
   <script src="js/modules/i18n.js"></script>
+  <script src="js/modules/time12.js"></script>
   <script src="js/modules/extras.js"></script>
   <script src="js/vendor/hls.min.js"></script>
   <script src="js/modules/radio.js"></script>

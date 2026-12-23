@@ -1240,7 +1240,10 @@
           const sel = window.getSelection && window.getSelection();
           if (sel && String(sel).trim()) return;
         } catch {}
-        openAyahSheet(Number(a.dataset.surahId), Number(a.dataset.ayahNum));
+        const sid = Number(a.dataset.surahId);
+        const ay = Number(a.dataset.ayahNum);
+        if (typeof window.openTafsirForAyah === 'function') window.openTafsirForAyah(sid, ay);
+        else openAyahSheet(sid, ay);
       });
     }
 
@@ -1315,6 +1318,7 @@
     render,
     onLanguageChange,
     saveAyah,
+    openAyahSheet,
     stopOfflineAudio,
     // للاختبارات والاستخدام الداخلي
     _startKhatma: startKhatma,

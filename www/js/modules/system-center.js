@@ -1,6 +1,6 @@
 /*
  * Noor Tilawa — Module: System Center (مركز النظام)
- * وحدة مستقلة تُضيف إلى شاشة الإعدادات: التحديثات، التشخيص وسجل الأخطاء، النسخ الاحتياطي والاستعادة،
+ * وحدة مستقلة تُضيف إلى شاشة «البيانات ومركز النظام»: التحديثات، التشخيص وسجل الأخطاء، النسخ الاحتياطي والاستعادة،
  * ومفاتيح تفعيل/تعطيل الميزات. تتواصل مع التطبيق فقط عبر الواجهة الرسمية Noor.App / Noor.Updater / Noor.Storage.
  * لإضافة وحدة مشابهة: انسخ هذا الملف، سجّل ميزاتك عبر Noor.Features.register، وأضف وسم <script> في index.html.
  */
@@ -9,7 +9,7 @@
   const Noor = global.Noor;
   if (!Noor || !Noor.App || !Noor.Updater || !Noor.Features) return;
   const doc = global.document;
-  const view = doc.getElementById('view-settings');
+  const view = doc.getElementById('view-data');
   if (!view || doc.getElementById('system-center')) return;
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -47,7 +47,7 @@
     <div class="scard" id="sys-updates-card">
       <div class="stitle"><svg class="icon"><use href="#ic-refresh"/></svg> التحديثات والنظام</div>
       <div class="srow">
-        <div><div class="srow-title">إصدار التطبيق الحالي</div><div class="srow-sub">نور التلاوة • تحديثات المحتوى لا تحتاج إعادة تثبيت</div></div>
+        <div><div class="srow-title">إصدار التطبيق الحالي</div></div>
         <span class="sys-badge" id="sys-ver-badge" dir="ltr"></span>
       </div>
       <div class="srow">
@@ -96,11 +96,11 @@
       <div class="sys-log" id="sys-log"></div>
     </div>
 
-    <div class="scard">
-      <div class="stitle"><svg class="icon"><use href="#ic-settings"/></svg> الميزات والأقسام</div>
-      <div id="sys-features"></div>
-    </div>`;
-  // يُدرج «مركز النظام» قبل بطاقات التواصل/من نحن/المشاركة حتى يبقى سطر النسب آخر شيء في شاشة الإعدادات
+    <details class="scard sys-advanced" id="sys-features-card">
+      <summary class="sys-advanced-summary"><span class="stitle" style="margin:0"><svg class="icon"><use href="#ic-settings"/></svg> خيارات متقدمة — الميزات والأقسام</span><svg class="icon sys-advanced-chevron"><use href="#ic-chevron-left"/></svg></summary>
+      <div id="sys-features" class="sys-advanced-body"></div>
+    </details>`;
+  // يُدرج «مركز النظام» داخل شاشة «البيانات ومركز النظام» قبل العنصر الفاصل في نهايتها
   const tailAnchor = view.querySelector('#settings-tail-start');
   if (tailAnchor) view.insertBefore(wrap, tailAnchor); else view.appendChild(wrap);
 
@@ -189,7 +189,12 @@
       $('#sys-ver-badge').textContent = Noor.App.version;
       const status = $('#sys-upd-status');
       status.classList.remove('ok', 'err');
-      if (s.lastError) { status.textContent = 'تعذر البحث عن تحديثات: ' + friendlyError(s.lastError); status.classList.add('err'); }
+      if (s.offline) {
+        status.textContent = isEnLocale()
+          ? 'Last check: no internet — will retry automatically when connected'
+          : 'آخر فحص: لا يوجد إنترنت — سيُعاد الفحص تلقائيًا عند توفره';
+      }
+      else if (s.lastError) { status.textContent = (isEnLocale() ? 'Could not check for updates: ' : 'تعذر البحث عن تحديثات: ') + (isEnLocale() ? 'check your connection and try again.' : friendlyError(s.lastError)); status.classList.add('err'); }
       else if (!s.configured) { status.textContent = UPDATES_DISABLED_MSG; }
       else if (s.appUpdate || s.contentUpdate) { status.textContent = 'توجد تحديثات متاحة'; status.classList.add('ok'); }
       else if (s.lastCheck) { status.textContent = 'أنت على أحدث إصدار • آخر فحص: ' + fmtTime(s.lastCheck); status.classList.add('ok'); }
@@ -228,8 +233,9 @@
     try {
       const res = await Noor.Updater.check({ force: true });
       if (res.status === 'ok') T(res.appUpdate || res.contentUpdate ? 'توجد تحديثات متاحة' : 'أنت على أحدث إصدار');
-      else if (res.status === 'error') T('تعذر فحص التحديثات');
-    } catch { T('تعذر فحص التحديثات'); }
+      else if (res.status === 'offline') T(isEnLocale() ? 'No internet right now — updates will be checked automatically later' : 'لا يوجد إنترنت حاليًا — سيُعاد فحص التحديثات تلقائيًا لاحقًا');
+      else if (res.status === 'error') T(isEnLocale() ? 'Could not check for updates' : 'تعذر فحص التحديثات');
+    } catch { T(isEnLocale() ? 'Could not check for updates' : 'تعذر فحص التحديثات'); }
     btn.disabled = false;
     refresh();
   }

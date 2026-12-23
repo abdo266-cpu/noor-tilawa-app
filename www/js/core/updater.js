@@ -63,6 +63,22 @@
   }
 
   function errMsg(err) { return String((err && err.message) || err || 'خطأ غير معروف').slice(0, 300); }
+  function looksNetworkMessage(msg) {
+    return /failed to fetch|networkerror|network request failed|network|fetch|offline|internet|load failed|ENOTFOUND|ECONN|ERR_INTERNET|net::|abort|timeout|الاتصال بالإنترنت|تعذر الاتصال|الإنترنت|الشبكة|انقطع الاتصال/i.test(String(msg || ''));
+  }
+  /** فشل الفحص بسبب انقطاع الإنترنت/الشبكة: ليس عطلًا يستحق التسجيل في سجل الأخطاء. */
+  function isOfflineFailure(err) {
+    try { if (typeof navigator !== 'undefined' && navigator.onLine === false) return true; } catch {}
+    return looksNetworkMessage(errMsg(err));
+  }
+  /** تنظيف أي سطر قديم في «الأخطاء المسجلة» يخص فشل فحص التحديثات بسبب الشبكة. */
+  function clearOfflineCheckLogs() {
+    try {
+      if (Noor.Errors && typeof Noor.Errors.removeWhere === 'function') {
+        Noor.Errors.removeWhere((it) => it && it.scope === 'updater.check' && looksNetworkMessage(it.message));
+      }
+    } catch {}
+  }
   function loadJson(key, fallback) {
     try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch { return fallback; }
   }
@@ -130,7 +146,8 @@
     return {
       lastCheck: Number(st.lastCheck) || 0,
       manifest: st.manifest || null,
-      lastError: typeof st.lastError === 'string' ? st.lastError : ''
+      lastError: typeof st.lastError === 'string' ? st.lastError : '',
+      offline: Boolean(st.offline)
     };
   }
   function saveSt(st) { saveJson(K.updateState, st); }
@@ -172,12 +189,12 @@
           };
         }
       }
-      return { configured: Boolean(this.manifestUrl()), lastCheck: st.lastCheck, lastError: st.lastError, appUpdate, contentUpdate, installed };
+      return { configured: Boolean(this.manifestUrl()), lastCheck: st.lastCheck, lastError: st.lastError, offline: Boolean(st.offline), appUpdate, contentUpdate, installed };
     },
 
     /**
      * فحص التحديثات. opts: { force?: boolean }
-     * يعيد { status: 'ok'|'disabled'|'throttled'|'error', ...summary, error? }
+     * يعيد { status: 'ok'|'disabled'|'throttled'|'offline'|'error', ...summary, error? }
      */
     async check(opts) {
       const force = Boolean(opts && opts.force);
@@ -196,16 +213,21 @@
         st.manifest = manifest;
         st.lastCheck = now;
         st.lastError = '';
+        st.offline = false;
         saveSt(st);
+        clearOfflineCheckLogs();
         const out = Object.assign({ status: 'ok' }, this.summarize());
         Noor.Bus.emit('updater:checked', out);
         return out;
       } catch (err) {
+        const offline = isOfflineFailure(err);
         st.lastCheck = now;
-        st.lastError = errMsg(err);
+        st.lastError = offline ? '' : errMsg(err);
+        st.offline = offline;
         saveSt(st);
-        try { Noor.Errors && Noor.Errors.log('updater.check', err); } catch {}
-        const out = Object.assign({ status: 'error', error: st.lastError }, this.summarize());
+        // فشل بسبب عدم وجود إنترنت ليس عطلًا: لا يُسجَّل في «الأخطاء المسجلة».
+        if (!offline) { try { Noor.Errors && Noor.Errors.log('updater.check', err); } catch {} }
+        const out = Object.assign({ status: offline ? 'offline' : 'error', error: st.lastError }, this.summarize());
         Noor.Bus.emit('updater:checked', out);
         return out;
       }

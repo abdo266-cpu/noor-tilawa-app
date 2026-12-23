@@ -31,6 +31,17 @@
     clear() {
       try { localStorage.removeItem(KEY); } catch {}
     },
+    /** يحذف السجلات التي يحقق فيها الشرط ويعيد عدد المحذوف. */
+    removeWhere(pred) {
+      try {
+        const items = Noor.Errors.list();
+        const kept = [];
+        let removed = 0;
+        items.forEach((it) => { if (typeof pred === 'function' && pred(it)) removed++; else kept.push(it); });
+        if (removed) localStorage.setItem(KEY, JSON.stringify(kept));
+        return removed;
+      } catch { return 0; }
+    },
     install() {
       try {
         global.addEventListener('error', (e) => Noor.Errors.log('window.error', (e && (e.message || e.error)) || 'error'));
