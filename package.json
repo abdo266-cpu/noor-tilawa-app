@@ -2,7 +2,7 @@
   "name": "noor-tilawa",
   "version": "4.2.1",
   "devDependencies": {
-    "cordova": "^12.0.0",
+    "cordova": "^13.0.0",
     "cordova-android": "^13.0.0",
     "cordova-plugin-geolocation": "^5.0.0",
     "cordova-plugin-noor-athan": "file:plugins-local/athan",
