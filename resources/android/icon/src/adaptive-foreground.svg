@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <defs>
+    
+    <radialGradient id="ng" cx="50%" cy="34%" r="80%">
+      <stop offset="0" stop-color="#8a45e0"/>
+      <stop offset=".55" stop-color="#4c2499"/>
+      <stop offset="1" stop-color="#170a30"/>
+    </radialGradient>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe0ec"/>
+      <stop offset="1" stop-color="#f06f9f"/>
+    </linearGradient>
+    <clipPath id="tileClip"><rect x="21.692" y="21.692" width="64.615" height="64.615" rx="20.308"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileClip)">
+    <g transform="translate(21.692 21.692) scale(0.126202)">
+      <rect width="512" height="512" fill="url(#ng)"/>
+      
+      <g transform="translate(256 256) scale(0.95) translate(-256 -256)">
+        <path d="M128 410V262C128 190 210 160 256 78C302 160 384 190 384 262V410" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M150 410V266C150 204 220 176 256 112C292 176 362 204 362 266V410" fill="none" stroke="#f7acc8" stroke-width="3" opacity=".55"/>
+        <g transform="translate(256 198)" fill="url(#gg)"><rect x="-27" y="-27" width="54" height="54"/><rect x="-27" y="-27" width="54" height="54" transform="rotate(45)"/></g>
+        <circle cx="256" cy="198" r="9" fill="#2a1157"/>
+        <path d="M146 296V388C190 378 232 384 256 404C280 384 322 378 366 388V296Z" fill="url(#gg)"/>
+        <path d="M256 312C232 294 196 290 160 300V374C196 366 232 370 256 388Z" fill="#fff3f8"/>
+        <path d="M256 312C280 294 316 290 352 300V374C316 366 280 370 256 388Z" fill="#fff3f8"/>
+        <path d="M256 312V388" stroke="#c22c64" stroke-width="3"/>
+        <g stroke="#c22c64" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7">
+          <path d="M178 322C200 318 224 320 240 328"/><path d="M178 340C200 336 224 338 240 346"/><path d="M178 358C200 354 224 356 240 364"/>
+          <path d="M334 322C312 318 288 320 272 328"/><path d="M334 340C312 336 288 338 272 346"/><path d="M334 358C312 354 288 356 272 364"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

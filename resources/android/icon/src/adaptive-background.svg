@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <defs><linearGradient id="frame" gradientUnits="userSpaceOnUse" x1="17.12" y1="-9.88" x2="90.88" y2="117.88">
+      <stop offset="0" stop-color="#ffe0ec"/>
+      <stop offset=".44" stop-color="#f06f9f"/>
+      <stop offset="1" stop-color="#7d4ddb"/>
+    </linearGradient></defs>
+  <rect width="108" height="108" fill="url(#frame)"/>
+</svg>

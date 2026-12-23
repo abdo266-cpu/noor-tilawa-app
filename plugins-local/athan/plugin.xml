@@ -28,8 +28,8 @@
 <source-file src="src/AthanReceiver.java" target-dir="src/com/noor/athan"/>
 <source-file src="src/BootReceiver.java" target-dir="src/com/noor/athan"/>
 <source-file src="src/AthanService.java" target-dir="src/com/noor/athan"/>
-<resource-file src="sounds/adhan_abdulbasit.mp3" target="app/src/main/res/raw/adhan_abdulbasit.mp3"/>
-<resource-file src="sounds/adhan_madina.mp3" target="app/src/main/res/raw/adhan_madina.mp3"/>
-<resource-file src="sounds/adhan_makka.mp3" target="app/src/main/res/raw/adhan_makka.mp3"/>
-<resource-file src="sounds/adhan_refaat.mp3" target="app/src/main/res/raw/adhan_refaat.mp3"/>
+<resource-file src="sounds/adhan_abdulbasit.mp3" target="res/raw/adhan_abdulbasit.mp3"/>
+<resource-file src="sounds/adhan_madina.mp3" target="res/raw/adhan_madina.mp3"/>
+<resource-file src="sounds/adhan_makka.mp3" target="res/raw/adhan_makka.mp3"/>
+<resource-file src="sounds/adhan_refaat.mp3" target="res/raw/adhan_refaat.mp3"/>
 </platform></plugin>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin id="cordova-plugin-noor-media" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>Noor Media Notification</name>
+  <js-module src="www/media.js" name="NoorMediaNative">
+    <clobbers target="NoorMediaNative"/>
+  </js-module>
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="NoorMedia">
+        <param name="android-package" value="com.noor.media.MediaPlugin"/>
+      </feature>
+    </config-file>
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+      <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+      <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    </config-file>
+    <config-file target="AndroidManifest.xml" parent="/manifest/application">
+      <service android:name="com.noor.media.MediaNotificationService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+    </config-file>
+    <source-file src="src/MediaPlugin.java" target-dir="src/com/noor/media"/>
+    <source-file src="src/MediaNotificationService.java" target-dir="src/com/noor/media"/>
+    <resource-file src="res/ic_stat_noor.xml" target="res/drawable/ic_stat_noor.xml"/>
+    <resource-file src="res/ic_notif_play.xml" target="res/drawable/ic_notif_play.xml"/>
+    <resource-file src="res/ic_notif_pause.xml" target="res/drawable/ic_notif_pause.xml"/>
+    <resource-file src="res/ic_notif_next.xml" target="res/drawable/ic_notif_next.xml"/>
+    <resource-file src="res/ic_notif_prev.xml" target="res/drawable/ic_notif_prev.xml"/>
+    <resource-file src="res/ic_notif_stop.xml" target="res/drawable/ic_notif_stop.xml"/>
+  </platform>
+</plugin>

@@ -16,6 +16,18 @@
   <allow-navigation href="about:blank"/>
   <preference name="android-minSdkVersion" value="24"/>
   <preference name="AllowMixedContent" value="false"/>
+  <!-- شاشة البداية: خلفية بلون اللوجو الداخلي وأيقونة اللوجو نفسها -->
+  <preference name="AndroidWindowSplashScreenBackground" value="#170a30"/>
+  <preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/android/icon/splash/splash-icon.png"/>
+  <!-- أيقونة التطبيق (legacy + adaptive + monochrome) مطابقة للوجو الداخلي في www/index.html -->
+  <platform name="android">
+    <icon density="ldpi" src="resources/android/icon/legacy/ldpi.png" background="resources/android/icon/adaptive/ldpi_background.png" foreground="resources/android/icon/adaptive/ldpi_foreground.png" monochrome="resources/android/icon/adaptive/ldpi_monochrome.png" />
+    <icon density="mdpi" src="resources/android/icon/legacy/mdpi.png" background="resources/android/icon/adaptive/mdpi_background.png" foreground="resources/android/icon/adaptive/mdpi_foreground.png" monochrome="resources/android/icon/adaptive/mdpi_monochrome.png" />
+    <icon density="hdpi" src="resources/android/icon/legacy/hdpi.png" background="resources/android/icon/adaptive/hdpi_background.png" foreground="resources/android/icon/adaptive/hdpi_foreground.png" monochrome="resources/android/icon/adaptive/hdpi_monochrome.png" />
+    <icon density="xhdpi" src="resources/android/icon/legacy/xhdpi.png" background="resources/android/icon/adaptive/xhdpi_background.png" foreground="resources/android/icon/adaptive/xhdpi_foreground.png" monochrome="resources/android/icon/adaptive/xhdpi_monochrome.png" />
+    <icon density="xxhdpi" src="resources/android/icon/legacy/xxhdpi.png" background="resources/android/icon/adaptive/xxhdpi_background.png" foreground="resources/android/icon/adaptive/xxhdpi_foreground.png" monochrome="resources/android/icon/adaptive/xxhdpi_monochrome.png" />
+    <icon density="xxxhdpi" src="resources/android/icon/legacy/xxxhdpi.png" background="resources/android/icon/adaptive/xxxhdpi_background.png" foreground="resources/android/icon/adaptive/xxxhdpi_foreground.png" monochrome="resources/android/icon/adaptive/xxxhdpi_monochrome.png" />
+  </platform>
   <!-- ملاحظة: allowBackup/usesCleartextTraffic يُضافان من plugin.xml الخاص بـ cordova-plugin-noor-athan.
        لا تستخدم edit-config هنا على /manifest/application لأنه يتعارض مع config-file الخاص بالإضافة
        ويستبدل مستقبلات الأذان (AthanReceiver/BootReceiver) عند prepare. -->

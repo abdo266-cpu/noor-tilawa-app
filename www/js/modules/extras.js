@@ -1046,6 +1046,12 @@
     if (offlineUrl) { try { URL.revokeObjectURL(offlineUrl); } catch {} }
     offlineUrl = URL.createObjectURL(rec.blob);
     offlinePlayingKey = key;
+    // اسم التلاوة والقارئ لإشعار الميديا في شريط الإشعارات
+    try {
+      const meta = dlItemName(rec);
+      audio.dataset.mediaTitle = meta.title;
+      audio.dataset.mediaSubtitle = meta.sub;
+    } catch (_) {}
     audio.src = offlineUrl;
     try { audio.volume = 1; await audio.play(); }
     catch (err) { toast(L('تعذر تشغيل التلاوة', 'Could not play the recitation')); offlinePlayingKey = null; }
@@ -1309,6 +1315,7 @@
     render,
     onLanguageChange,
     saveAyah,
+    stopOfflineAudio,
     // للاختبارات والاستخدام الداخلي
     _startKhatma: startKhatma,
     _cancelKhatma: cancelKhatma,

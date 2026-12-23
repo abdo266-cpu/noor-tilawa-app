@@ -5,7 +5,8 @@
     "cordova": "^12.0.0",
     "cordova-android": "^13.0.0",
     "cordova-plugin-geolocation": "^5.0.0",
-    "cordova-plugin-noor-athan": "file:plugins-local/athan"
+    "cordova-plugin-noor-athan": "file:plugins-local/athan",
+    "cordova-plugin-noor-media": "file:plugins-local/media"
   },
   "cordova": {
     "platforms": [
@@ -15,7 +16,8 @@
       "cordova-plugin-geolocation": {
         "GPS_REQUIRED": "true"
       },
-      "cordova-plugin-noor-athan": {}
+      "cordova-plugin-noor-athan": {},
+      "cordova-plugin-noor-media": {}
     }
   }
 }

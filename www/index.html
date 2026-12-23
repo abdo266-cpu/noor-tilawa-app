@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W+mn3Efuk38rgAZY/Q88rkmHAsfqT1RYITH4uu95je0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wy40ENTnK0KkDF6v8NSRTExfGHJFJbqZLiAMRc2upTc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24104d" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -2563,16 +2563,17 @@
       }
 
       const currentSurah = SURAHS.find((s) => Number(s.id) === Number(state.quran.lastRead?.surahId || state.quran.surahId)) || SURAHS[0];
-      const audioName = document.getElementById('audio-surah-name');
-      if (audioName && currentSurah) audioName.textContent = currentSurah.name;
       const audioEl = document.getElementById('surah-audio-player');
-      if (audioEl && currentSurah) {
+      // نحافظ على السورة المحمّلة حاليًا في المشغّل (مثلاً بعد الانتقال بالسابق/التالي من إشعار الميديا)
+      const audioPad = audioEl ? audioEl.getAttribute('data-surah') : '';
+      const audioSurah = audioPad ? SURAHS.find((s) => String(s.id).padStart(3, '0') === audioPad) : null;
+      const shownSurah = audioSurah || currentSurah;
+      const audioName = document.getElementById('audio-surah-name');
+      if (audioName && shownSurah) audioName.textContent = shownSurah.name;
+      if (audioEl && currentSurah && !audioPad) {
         const paddedId = String(currentSurah.id).padStart(3, '0');
-        const expectedSrc = `https://server8.mp3quran.net/afs/${paddedId}.mp3`;
-        if (audioEl.getAttribute('data-surah') !== paddedId) {
-          audioEl.setAttribute('data-surah', paddedId);
-          audioEl.src = expectedSrc;
-        }
+        audioEl.setAttribute('data-surah', paddedId);
+        audioEl.src = `https://server8.mp3quran.net/afs/${paddedId}.mp3`;
       }
 
       const openLabel = document.getElementById('open-quran-reader-label');
@@ -4481,5 +4482,6 @@
   <script src="js/vendor/hls.min.js"></script>
   <script src="js/modules/radio.js"></script>
   <script src="js/modules/qibla.js"></script>
+  <script src="js/modules/media.js"></script>
 </body>
 </html>

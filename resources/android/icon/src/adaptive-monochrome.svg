@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <defs>
+    <mask id="glyph" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+      <rect width="108" height="108" fill="#000"/>
+      <g transform="translate(54 54) scale(0.16383) translate(-256 -243.60)">
+        <g transform="translate(256 256) scale(0.95) translate(-256 -256)">
+          <path d="M128 410V262C128 190 210 160 256 78C302 160 384 190 384 262V410" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M150 410V266C150 204 220 176 256 112C292 176 362 204 362 266V410" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+          <g transform="translate(256 198)" fill="#fff"><rect x="-27" y="-27" width="54" height="54"/><rect x="-27" y="-27" width="54" height="54" transform="rotate(45)"/></g>
+          <circle cx="256" cy="198" r="9" fill="#000"/>
+          <path d="M146 296V388C190 378 232 384 256 404C280 384 322 378 366 388V296Z" fill="#fff"/>
+          <path d="M256 312V388" stroke="#000" stroke-width="4"/>
+          <g stroke="#000" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M178 322C200 318 224 320 240 328"/><path d="M178 340C200 336 224 338 240 346"/><path d="M178 358C200 354 224 356 240 364"/>
+            <path d="M334 322C312 318 288 320 272 328"/><path d="M334 340C312 336 288 338 272 346"/><path d="M334 358C312 354 288 356 272 364"/>
+          </g>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <rect width="108" height="108" fill="#fff" mask="url(#glyph)"/>
+</svg>
