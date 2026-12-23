@@ -10,8 +10,8 @@
   Noor.Config = Object.freeze({
     appName: 'نور التلاوة',
     // يجب أن يوازي version في config.xml و package.json
-    version: '4.2.0',
-    build: 40200,
+    version: '4.2.1',
+    build: 40201,
     widgetId: 'com.noor.tilawa',
 
     // رابط ملف التحديثات (update-manifest.json) المستضاف على الفرع main من مستودع GitHub الرسمي.
@@ -40,6 +40,13 @@
       walletNumber: '01104832177',
       paymentUrl: '',
       rateUrl: 'https://play.google.com/store/apps/details?id=com.noor.tilawa'
+    }),
+
+    // روابط مشاركة التطبيق: رابط تحميل مباشر لأحدث إصدار + صفحة الإصدار على GitHub.
+    // عند إطلاق إصدار جديد حدّث الرابطين هنا.
+    share: Object.freeze({
+      downloadUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.1/noor-tilawa-4.2.1.apk',
+      releaseUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/tag/4.2.1'
     }),
 
     // الميزات القابلة للتفعيل/التعطيل من مركز النظام (الأقسام الأساسية: الرئيسية، المصحف، الإعدادات غير قابلة للتعطيل)

@@ -234,7 +234,22 @@ html.dark .mobile-brand h1 { color: var(--acc-300); }
 .desktop-page-head h2 { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--pri-800); line-height: 1.35; }
 html.dark .desktop-page-head h2 { color: var(--acc-300); }
 .desktop-page-head p { margin: 1px 0 0; font-size: .76rem; color: var(--muted); font-weight: 500; }
+.header-leading { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .header-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.icon-btn.header-back-btn { width: auto; height: 42px; padding: 0 14px; border-radius: 999px; gap: 7px; flex: 0 0 auto; color: var(--pri-700); }
+.icon-btn.header-back-btn .icon { width: 19px; height: 19px; }
+html[dir="ltr"] .icon-btn.header-back-btn .icon { transform: scaleX(-1); }
+.icon-btn.header-back-btn span { font-size: .8rem; font-weight: 800; line-height: 1; }
+@media (max-width: 640px) {
+  .icon-btn.header-back-btn { width: 40px; height: 40px; padding: 0; }
+  .icon-btn.header-back-btn span { display: none; }
+  .header-leading { gap: 8px; }
+  .mobile-brand { gap: 8px; }
+  .mobile-brand .brand-emblem { width: 40px; height: 40px; }
+  .mobile-brand > div:last-child { min-width: 0; }
+  .mobile-brand h1 { overflow: hidden; text-overflow: ellipsis; font-size: 1.26rem; }
+  .mobile-brand p { max-width: 150px; }
+}
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
   color: var(--pri-700); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: all .18s ease;
@@ -659,8 +674,8 @@ body.reader-mode-active #toast-banner { top: calc(70px + env(safe-area-inset-top
   border: 1px solid rgba(102, 51, 196, .14); box-shadow: 0 10px 24px rgba(36, 16, 77, .16);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: all .16s ease; cursor: pointer;
 }
-.page-side-btn[data-mushaf-prev] { right: max(14px, calc(50% - 400px)); }
-.page-side-btn[data-mushaf-next] { left: max(14px, calc(50% - 400px)); }
+.page-side-btn[data-mushaf-prev] { left: max(14px, calc(50% - 400px)); }
+.page-side-btn[data-mushaf-next] { right: max(14px, calc(50% - 400px)); }
 .page-side-btn:hover { background: #fff; transform: translateY(-50%) scale(1.06); border-color: rgba(240, 111, 159, .6); }
 .page-side-btn:disabled { opacity: .28; pointer-events: none; }
 html.dark .page-side-btn { color: var(--acc-300); background: rgba(34, 20, 58, .88); border-color: rgba(240, 111, 159, .24); }
@@ -682,7 +697,15 @@ html.dark .mushaf-page {
   border-color: rgba(240, 111, 159, .38);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 70px rgba(0, 0, 0, .55);
 }
-.mushaf-page.is-turning { opacity: .3; transform: scale(.985); }
+/* تقليب المصحف: التالية من اليمين إلى اليسار في العربي، ومعكوسة مرآة في الإنجليزي */
+@keyframes mushafTurnNextRtl { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnPrevRtl { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnNextLtr { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnPrevLtr { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+.mushaf-page.is-turn-next { animation: mushafTurnNextRtl .2s ease-out; }
+.mushaf-page.is-turn-prev { animation: mushafTurnPrevRtl .2s ease-out; }
+html[dir="ltr"] .mushaf-page.is-turn-next { animation-name: mushafTurnNextLtr; }
+html[dir="ltr"] .mushaf-page.is-turn-prev { animation-name: mushafTurnPrevLtr; }
 .mushaf-frame { position: absolute; inset: 9px; border: 1.5px solid rgba(125, 77, 219, .55); border-radius: 8px; pointer-events: none; }
 .mushaf-frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(226, 74, 128, .28); border-radius: 5px; }
 .mushaf-frame::after {
@@ -784,6 +807,10 @@ html.dark .pager-progress { background: rgba(255, 255, 255, .12); }
   display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 15px; border-radius: 999px;
   color: #f4effc; font-size: .78rem; font-weight: 700; border: 1px solid transparent; background: transparent; transition: all .16s ease; cursor: pointer;
 }
+/* زر «التالية» على اليمين في العربي (وعلى اليسار في الإنجليزي بالمرآة) */
+.pager-inner #mushaf-next-btn { order: 1; }
+.pager-inner #mushaf-page-indicator { order: 2; }
+.pager-inner #mushaf-prev-btn { order: 3; }
 .pager-btn:hover { background: rgba(255, 255, 255, .09); }
 .pager-btn:disabled { opacity: .32; pointer-events: none; }
 .pager-btn .icon { width: 18px; height: 18px; }

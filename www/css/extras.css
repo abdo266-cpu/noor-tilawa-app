@@ -657,8 +657,10 @@ html[dir="ltr"] .featured-card::before { right: 28px; left: auto; }
 html[dir="ltr"] .featured-card::after { left: 22px; right: auto; }
 html[dir="ltr"] .quran-hero-art { left: auto; right: 34px; }
 html[dir="ltr"] .search-results, html[dir="ltr"] .index-list { padding-left: 0; padding-right: 2px; }
-html[dir="ltr"] .page-side-btn[data-mushaf-prev] { right: auto; left: max(14px, calc(50% - 400px)); }
-html[dir="ltr"] .page-side-btn[data-mushaf-next] { left: auto; right: max(14px, calc(50% - 400px)); }
+html[dir="ltr"] .page-side-btn[data-mushaf-prev] { right: max(14px, calc(50% - 400px)); left: auto; }
+html[dir="ltr"] .page-side-btn[data-mushaf-next] { left: max(14px, calc(50% - 400px)); right: auto; }
+html[dir="ltr"] .page-side-btn .icon,
+html[dir="ltr"] .pager-btn .icon { transform: scaleX(-1); }
 html[dir="ltr"] .mushaf-foot-right { text-align: left; align-items: flex-start; }
 html[dir="ltr"] .mushaf-foot-left { text-align: right; align-items: flex-end; }
 html[dir="ltr"] .tafsir-drawer {

@@ -9,7 +9,7 @@
   const Noor = global.Noor;
   if (!Noor || !Noor.App || !Noor.Updater || !Noor.Features) return;
   const doc = global.document;
-  const view = doc.getElementById('view-data');
+  const view = doc.getElementById('view-settings');
   if (!view || doc.getElementById('system-center')) return;
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -100,9 +100,9 @@
       <summary class="sys-advanced-summary"><span class="stitle" style="margin:0"><svg class="icon"><use href="#ic-settings"/></svg> خيارات متقدمة — الميزات والأقسام</span><svg class="icon sys-advanced-chevron"><use href="#ic-chevron-left"/></svg></summary>
       <div id="sys-features" class="sys-advanced-body"></div>
     </details>`;
-  // يُدرج «مركز النظام» داخل شاشة «البيانات ومركز النظام» قبل العنصر الفاصل في نهايتها
+  // يُدرج «مركز النظام» داخل شاشة «الإعدادات» ضمن قسم البيانات قبل العنصر الفاصل في نهايته
   const tailAnchor = view.querySelector('#settings-tail-start');
-  if (tailAnchor) view.insertBefore(wrap, tailAnchor); else view.appendChild(wrap);
+  if (tailAnchor && tailAnchor.parentNode) tailAnchor.parentNode.insertBefore(wrap, tailAnchor); else view.appendChild(wrap);
 
   const $ = (sel) => wrap.querySelector(sel);
 

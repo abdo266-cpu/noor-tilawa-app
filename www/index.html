@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7VMW2O32pNjmOiSh6Qw02ei2KO39NkrmB4It/3yfRpY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9a5a33r8tbxVgzugLRi8+xis6x77wnTHVxLqKAUiz94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24104d" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -153,7 +153,7 @@
     </nav>
     <div class="sidebar-foot">
       <div class="sidebar-ayah">﴿ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</div>
-      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.0</div>
+      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.1</div>
     </div>
   </aside>
 
@@ -161,16 +161,21 @@
     <!-- الشريط العلوي -->
     <header class="app-header safe-top">
       <div class="app-header-inner">
-        <div class="mobile-brand">
-          <div class="brand-emblem"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#noor-logo"/></svg></div>
-          <div>
-            <h1>نور التلاوة</h1>
-            <p>صدقة جارية عن روح والدي ياسر خليل الخولي</p>
+        <div class="header-leading">
+          <button id="header-back-btn" type="button" class="icon-btn header-back-btn hidden" aria-label="رجوع" data-no-i18n>
+            <svg class="icon"><use href="#ic-arrow-right"/></svg><span id="header-back-label">رجوع</span>
+          </button>
+          <div class="mobile-brand">
+            <div class="brand-emblem"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#noor-logo"/></svg></div>
+            <div>
+              <h1>نور التلاوة</h1>
+              <p>صدقة جارية عن روح والدي ياسر خليل الخولي</p>
+            </div>
           </div>
-        </div>
-        <div class="desktop-page-head">
-          <h2 id="page-title">الرئيسية</h2>
-          <p id="page-subtitle">أذكارك ووردك وتلاوتك في مكان واحد</p>
+          <div class="desktop-page-head">
+            <h2 id="page-title">الرئيسية</h2>
+            <p id="page-subtitle">أذكارك ووردك وتلاوتك في مكان واحد</p>
+          </div>
         </div>
         <div class="header-actions">
           <button id="header-open-quran-btn" type="button" class="header-quran-btn" data-open-quran>
@@ -669,7 +674,6 @@
           <button type="button" class="hub-card" data-nav="share"><span class="hub-icon"><svg class="icon"><use href="#ic-share"/></svg></span><span class="hub-text"><strong>مشاركة التطبيق</strong><small>واتساب وتيليجرام وفيسبوك ونسخ الرسالة</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="contact"><span class="hub-icon"><svg class="icon"><use href="#ic-phone"/></svg></span><span class="hub-text"><strong>تواصل معنا</strong><small>اتصال وواتساب</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
           <button type="button" class="hub-card" data-goto="about"><span class="hub-icon"><svg class="icon"><use href="#ic-heart"/></svg></span><span class="hub-text"><strong>عن التطبيق</strong><small>ادعم التطبيق ومن نحن</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
-          <button type="button" class="hub-card" data-goto="data"><span class="hub-icon"><svg class="icon"><use href="#ic-list"/></svg></span><span class="hub-text"><strong>البيانات ومركز النظام</strong><small>تحديث البيانات، النسخ الاحتياطي، التحديثات والتشخيص</small></span><svg class="icon hub-go"><use href="#ic-chevron-left"/></svg></button>
         </div>
       </section>
 
@@ -872,13 +876,10 @@
       <!-- ==================== 6) الإعدادات ==================== -->
       <section id="view-settings" class="hidden view-section animate-view">
         <div class="page-hero settings-hero">
-          <div class="hero-content" style="display:flex;align-items:center;gap:14px;max-width:none">
-            <button id="settings-back-btn" type="button" aria-label="رجوع" class="reader-btn" style="flex:0 0 auto"><svg class="icon"><use href="#ic-arrow-right"/></svg><span>رجوع</span></button>
-            <div>
-              <span class="hero-kicker"><svg class="icon"><use href="#ic-settings"/></svg> التفضيلات</span>
-              <h2 style="margin-top:8px">الإعدادات</h2>
-              <p style="margin-top:4px">خصّص تجربتك كما تريد</p>
-            </div>
+          <div class="hero-content">
+            <span class="hero-kicker"><svg class="icon"><use href="#ic-settings"/></svg> التفضيلات</span>
+            <h2 style="margin-top:8px">الإعدادات</h2>
+            <p style="margin-top:4px">خصّص تجربتك كما تريد</p>
           </div>
         </div>
 
@@ -995,6 +996,30 @@
           <p class="settings-note">تظهر الإشعارات حتى عند إغلاق التطبيق بعد السماح بها من أندرويد. قد يتطلب ضبط وقتها السماح بالمنبهات الدقيقة في إعدادات الجهاز.</p>
         </div>
 
+        <!-- ==================== البيانات ومركز النظام ==================== -->
+        <div id="settings-data-section">
+          <div class="page-hero" style="margin-top:22px">
+            <div class="hero-content">
+              <span class="hero-kicker"><svg class="icon"><use href="#ic-list"/></svg> البيانات ومركز النظام</span>
+              <h2>البيانات ومركز النظام</h2>
+              <p>تحديث بيانات المصحف والأذكار، النسخ الاحتياطي والاستعادة، التحديثات، التشخيص، وإعدادات الأقسام.</p>
+            </div>
+          </div>
+          <div class="scard">
+            <div class="stitle"><svg class="icon"><use href="#ic-list"/></svg> البيانات</div>
+            <div class="srow">
+              <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار المحفوظة على جهازك من مصدرها — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
+              <button id="refresh-sources-btn" type="button" class="btn btn-soft btn-sm">تحديث</button>
+            </div>
+            <div class="srow">
+              <div><div class="font-bold srow-title">إعادة ضبط الإعدادات والعدادات</div><div class="srow-sub">يرجّع كل شيء كما كان</div></div>
+              <button id="reset-all-data-btn" type="button" class="btn btn-danger-soft btn-sm">إعادة ضبط</button>
+            </div>
+          </div>
+          <!-- يُدرج «مركز النظام» قبل هذا الموضع -->
+          <div id="settings-tail-start" class="hidden" aria-hidden="true"></div>
+        </div>
+
         <footer class="credit-footer settings-credit dev-credit" dir="auto">Developed by Eng. Abdulrahman Yasser Al-Khouly</footer>
       </section>
 
@@ -1044,28 +1069,7 @@
       </section>
 
       <!-- ==================== البيانات ومركز النظام ==================== -->
-      <section id="view-data" class="hidden view-section animate-view" style="max-width:880px;margin-inline:auto;width:100%">
-        <div class="page-hero">
-          <div class="hero-content">
-            <span class="hero-kicker"><svg class="icon"><use href="#ic-list"/></svg> البيانات ومركز النظام</span>
-            <h2>البيانات ومركز النظام</h2>
-            <p>تحديث بيانات المصحف والأذكار، النسخ الاحتياطي والاستعادة، التحديثات، التشخيص، وإعدادات الأقسام.</p>
-          </div>
-        </div>
-        <div class="scard">
-          <div class="stitle"><svg class="icon"><use href="#ic-list"/></svg> البيانات</div>
-          <div class="srow">
-            <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار المحفوظة على جهازك من مصدرها — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
-            <button id="refresh-sources-btn" type="button" class="btn btn-soft btn-sm">تحديث</button>
-          </div>
-          <div class="srow">
-            <div><div class="font-bold srow-title">إعادة ضبط الإعدادات والعدادات</div><div class="srow-sub">يرجّع كل شيء كما كان</div></div>
-            <button id="reset-all-data-btn" type="button" class="btn btn-danger-soft btn-sm">إعادة ضبط</button>
-          </div>
-        </div>
-        <!-- يُدرج «مركز النظام» قبل هذا الموضع -->
-        <div id="settings-tail-start" class="hidden" aria-hidden="true"></div>
-      </section>
+      <!-- تم نقل «البيانات ومركز النظام» بالكامل داخل شاشة الإعدادات #view-settings -->
 
     </main>
   </div>
@@ -1795,6 +1799,7 @@
     let MUSHAF_PAGES = [];
     let mushafFitRaf = 0;
     let mushafSwipeStart = null;
+    let mushafTurnTimer = null;
     let mushafFitEpoch = 0;
     let mushafFontReady = false;
     const mushafFitCache = new Map();
@@ -2241,19 +2246,53 @@
       cards: ['بطاقات المشاركة', 'أنشئ بطاقة أنيقة لآية أو ذكر وشاركها'],
       contact: ['تواصل معنا', 'يسعدنا استقبال اقتراحاتكم وملاحظاتكم'],
       about: ['عن التطبيق', 'نور التلاوة — رفيقك اليومي للقرآن والذكر والدعاء'],
-      data: ['البيانات ومركز النظام', 'التحديثات والنسخ الاحتياطي والتشخيص'],
       settings: ['الإعدادات', 'خصّص تجربتك في نور التلاوة']
     };
 
-    function switchTab(tabName) {
+    const MAIN_TABS = ['home', 'quran', 'adhkar', 'tasbih', 'more'];
+    let tabHistory = [];
+    let readerReturnTab = 'quran';
+
+    function isMainTab(name) { return MAIN_TABS.includes(name); }
+
+    function isEnglishUi() {
+      try {
+        if (window.Noor && Noor.i18n && typeof Noor.i18n.lang === 'function') return Noor.i18n.lang() === 'en';
+      } catch {}
+      return document.documentElement.getAttribute('dir') === 'ltr';
+    }
+
+    function isLtrUi() { return document.documentElement.getAttribute('dir') === 'ltr'; }
+
+    function refreshHeaderBack() {
+      const btn = document.getElementById('header-back-btn');
+      if (!btn) return;
+      const show = !isMainTab(state.activeTab);
+      btn.classList.toggle('hidden', !show);
+      const text = isEnglishUi() ? 'Back' : 'رجوع';
+      const label = document.getElementById('header-back-label');
+      if (label) label.textContent = text;
+      btn.setAttribute('aria-label', text);
+    }
+
+    function switchTab(tabName, opts = {}) {
       if (window.Noor && Noor.Features && !Noor.Features.isTabEnabled(tabName)) tabName = 'home';
+      const fromBack = Boolean(opts && opts.fromBack);
+      const prevTabName = state.activeTab;
+      if (!fromBack && tabName !== prevTabName) {
+        if (isMainTab(tabName)) tabHistory = [];
+        else if (prevTabName) {
+          tabHistory.push(prevTabName);
+          if (tabHistory.length > 20) tabHistory.shift();
+        }
+      }
       closeSupportModal();
       closeQuranReader(false);
       state.activeTab = tabName;
       document.body.classList.toggle('settings-theme', tabName === 'settings');
       saveState();
 
-      ['home', 'quran', 'adhkar', 'tasbih', 'tajweed', 'sadaqa', 'share', 'more', 'radio', 'qibla', 'khatma', 'saved', 'stats', 'downloads', 'cards', 'contact', 'about', 'data', 'settings'].forEach((name) => {
+      ['home', 'quran', 'adhkar', 'tasbih', 'tajweed', 'sadaqa', 'share', 'more', 'radio', 'qibla', 'khatma', 'saved', 'stats', 'downloads', 'cards', 'contact', 'about', 'settings'].forEach((name) => {
         const view = document.getElementById(`view-${name}`);
         if (view) view.classList.toggle('hidden', name !== tabName);
       });
@@ -2272,13 +2311,29 @@
 
       document.querySelectorAll('.side-item').forEach((b) => b.classList.toggle('side-active', b.dataset.nav === tabName));
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshHeaderBack();
       renderAll();
       if (tabName === 'share') renderShare();
       try { if (window.NoorExtras) NoorExtras.onTab(tabName); } catch (err) { try { console.warn('[Noor] extras.onTab:', err); } catch {} }
     }
 
+    function goBackFromScreen() {
+      if (isReaderOpen()) { closeReaderToOrigin(); return true; }
+      if (tafsirOpen) { closeTafsirDrawer(); return true; }
+      while (tabHistory.length) {
+        const prev = tabHistory.pop();
+        if (!prev || prev === state.activeTab) continue;
+        if (!isMainTab(prev) && window.Noor && Noor.Features && !Noor.Features.isTabEnabled(prev)) continue;
+        switchTab(prev, { fromBack: true });
+        return true;
+      }
+      if (!isMainTab(state.activeTab)) { switchTab('home', { fromBack: true }); return true; }
+      return false;
+    }
+
     function openQuranReader(target = null) {
       if (!MUSHAF_PAGES.length) { buildQuranPages(); resolveQuranPositions(); }
+      if (!isReaderOpen()) readerReturnTab = state.activeTab || 'quran';
       const q = state.quran;
       let focus = null;
 
@@ -2342,6 +2397,14 @@
       if (view) view.classList.remove('reader-mode');
       document.body.classList.remove('reader-mode-active');
       if (returnHome) switchTab('home');
+    }
+
+    function closeReaderToOrigin() {
+      if (!isReaderOpen()) return false;
+      const target = readerReturnTab || 'quran';
+      closeQuranReader(false);
+      switchTab(target, { fromBack: true });
+      return true;
     }
 
     function renderMushafPage(focus = null) {
@@ -2517,10 +2580,12 @@
         if (opts.animate && prev !== next) {
           const pageEl = document.getElementById('mushaf-page');
           if (pageEl) {
-            pageEl.classList.remove('is-turning');
+            const turnClass = next > prev ? 'is-turn-next' : 'is-turn-prev';
+            pageEl.classList.remove('is-turn-next', 'is-turn-prev');
             void pageEl.offsetWidth;
-            pageEl.classList.add('is-turning');
-            setTimeout(() => pageEl.classList.remove('is-turning'), 180);
+            pageEl.classList.add(turnClass);
+            clearTimeout(mushafTurnTimer);
+            mushafTurnTimer = setTimeout(() => pageEl.classList.remove('is-turn-next', 'is-turn-prev'), 220);
           }
         }
       } else {
@@ -3485,20 +3550,12 @@
       applyTheme();
     });
 
-    let prevTab = 'home';
-    document.getElementById('open-settings-btn').addEventListener('click', () => {
-      if (state.activeTab !== 'settings') prevTab = state.activeTab;
-      switchTab('settings');
-    });
-
-    document.getElementById('settings-back-btn').addEventListener('click', () => switchTab(prevTab));
+    document.getElementById('header-back-btn')?.addEventListener('click', () => goBackFromScreen());
+    document.getElementById('open-settings-btn').addEventListener('click', () => switchTab('settings'));
     document.querySelectorAll('[data-open-quran]').forEach((btn) => {
       btn.addEventListener('click', () => openQuranReader());
     });
-    document.getElementById('quran-reader-back').addEventListener('click', () => {
-      closeQuranReader(false);
-      switchTab('quran');
-    });
+    document.getElementById('quran-reader-back').addEventListener('click', () => closeReaderToOrigin());
     document.getElementById('resume-last-btn').addEventListener('click', () => openQuranReader());
 
     document.querySelectorAll('.theme-opt').forEach((b) => b.addEventListener('click', () => {
@@ -3712,15 +3769,16 @@
         if (supportModal && !supportModal.classList.contains('hidden')) { closeSupportModal(); return; }
         if (modal && !modal.classList.contains('hidden')) { closeIndexModal(); return; }
         if (tafsirOpen) { closeTafsirDrawer(); return; }
-        if (isReaderOpen()) { closeQuranReader(false); switchTab('quran'); }
+        if (isReaderOpen()) { closeReaderToOrigin(); return; }
+        if (!isMainTab(state.activeTab)) { goBackFromScreen(); return; }
         return;
       }
       if (!isReaderOpen()) return;
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
       if (modal && !modal.classList.contains('hidden')) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); changeMushafPage(1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); changeMushafPage(-1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); changeMushafPage(isLtrUi() ? -1 : 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); changeMushafPage(isLtrUi() ? 1 : -1); }
     });
 
     const mushafStageEl = document.getElementById('mushaf-stage');
@@ -3736,7 +3794,9 @@
         const dy = e.clientY - mushafSwipeStart.y;
         mushafSwipeStart = null;
         if (Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx) * 0.75) return;
-        if (dx < 0) changeMushafPage(1); else changeMushafPage(-1);
+        // العربي (RTL): التقدّم من اليمين إلى اليسار؛ الإنجليزي (LTR): الاتجاه المعاكس المرآة
+        const forward = isLtrUi() ? dx > 0 : dx < 0;
+        changeMushafPage(forward ? 1 : -1);
       });
       mushafStageEl.addEventListener('pointercancel', () => { mushafSwipeStart = null; });
     }
@@ -4587,17 +4647,15 @@
     });
 
     // ===== مشاركة التطبيق =====
-    // ضع هنا رابط التطبيق/الموقع الحقيقي (رابط التحميل أو صفحة الموقع). لو تُرك فارغاً يُستخدم رابط الصفحة الحالية إن كانت على الإنترنت.
-    const APP_SHARE_URL = '';
+    // الروابط تُدار من Noor.Config.share (رابط تحميل مباشر لأحدث إصدار + صفحة الإصدار).
+    function shareLinks() {
+      const cfg = (window.Noor && Noor.Config && Noor.Config.share) || {};
+      const clean = (v) => (/^https:\/\/\S+$/i.test(String(v || '').trim()) ? String(v).trim() : '');
+      return { downloadUrl: clean(cfg.downloadUrl), releaseUrl: clean(cfg.releaseUrl) };
+    }
 
     function getShareUrl() {
-      if (APP_SHARE_URL) return APP_SHARE_URL;
-      try {
-        if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-          return location.href.split('#')[0];
-        }
-      } catch {}
-      return '';
+      return shareLinks().downloadUrl;
     }
 
     function getShareBody() {
@@ -4610,9 +4668,19 @@
       return trI18n(ar, en);
     }
 
+    function getShareReleaseLines() {
+      const { downloadUrl, releaseUrl } = shareLinks();
+      const lines = [];
+      if (downloadUrl) lines.push(trI18n('تحميل التطبيق (أحدث إصدار):', 'Download the app (latest version):') + '\n' + downloadUrl);
+      if (releaseUrl) lines.push(trI18n('صفحة الإصدار:', 'Release page:') + '\n' + releaseUrl);
+      return lines;
+    }
+
     function getShareText() {
-      const url = getShareUrl();
-      return getShareBody() + (url ? '\n\n' + url : '');
+      const parts = [getShareBody()];
+      const links = getShareReleaseLines();
+      if (links.length) parts.push(links.join('\n\n'));
+      return parts.join('\n\n');
     }
 
     async function copyTextValue(text, okMsg, failMsg) {
@@ -4718,10 +4786,10 @@
     });
 
     async function shareAppNative() {
-      const url = getShareUrl();
       if (navigator.share) {
         try {
-          await navigator.share(url ? { title: 'نور التلاوة', text: getShareBody(), url } : { title: 'نور التلاوة', text: getShareBody() });
+          // النص يحتوي الرابطين بالفعل؛ لا نمرر url منفصلًا حتى لا يتكرر رابط التحميل.
+          await navigator.share({ title: trI18n('نور التلاوة', 'Noor Tilawa'), text: getShareText() });
           return;
         } catch (e) {
           if (e && e.name === 'AbortError') return;
@@ -4733,12 +4801,15 @@
     function renderShare() {
       const text = getShareText();
       const url = getShareUrl();
+      const releaseUrl = shareLinks().releaseUrl;
       const enc = encodeURIComponent(text);
       document.getElementById('share-preview').textContent = text;
       document.getElementById('share-whatsapp-btn').href = `https://wa.me/?text=${enc}`;
-      document.getElementById('share-telegram-btn').href = url
-        ? `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(getShareBody())}`
-        : `https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${enc}`;
+      const tgParts = [getShareBody()];
+      if (url && releaseUrl) tgParts.push(trI18n('صفحة الإصدار:', 'Release page:') + '\n' + releaseUrl);
+      const tgUrl = url || releaseUrl || ' ';
+      document.getElementById('share-telegram-btn').href =
+        `https://t.me/share/url?url=${encodeURIComponent(tgUrl)}&text=${encodeURIComponent(tgParts.join('\n\n'))}`;
       const fb = document.getElementById('share-facebook-btn');
       fb.classList.toggle('hidden', !url);
       if (url) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
@@ -4775,8 +4846,26 @@
         });
         Noor.Features.applyNav();
         Noor.Updater.init();
+        try { Noor.Bus.on('i18n:changed', () => refreshHeaderBack()); } catch {}
       } catch (e) { try { Noor.Errors.log('core.init', e); } catch {} }
     }
+
+    // زر الرجوع الخلفي في أندرويد: يغلق النوافذ ثم يرجع للشاشة السابقة، ثم للرئيسية، ثم يخرج من التطبيق.
+    function handleHardwareBack() {
+      const supportModal = document.getElementById('support-modal');
+      if (supportModal && !supportModal.classList.contains('hidden')) { closeSupportModal(); return; }
+      const indexModal = document.getElementById('mushaf-index-modal');
+      if (indexModal && !indexModal.classList.contains('hidden')) { closeIndexModal(); return; }
+      if (tafsirOpen) { closeTafsirDrawer(); return; }
+      if (isReaderOpen()) { closeReaderToOrigin(); return; }
+      if (goBackFromScreen()) return;
+      if (state.activeTab !== 'home') { switchTab('home'); return; }
+      try { if (navigator.app && typeof navigator.app.exitApp === 'function') navigator.app.exitApp(); } catch {}
+    }
+    document.addEventListener('backbutton', (e) => {
+      try { if (e && typeof e.preventDefault === 'function') e.preventDefault(); } catch {}
+      handleHardwareBack();
+    }, false);
 
     // التشغيل الأولي
     buildQuranPages();
