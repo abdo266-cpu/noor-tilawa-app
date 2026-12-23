@@ -8,6 +8,8 @@
   <access origin="https://*.kwikmotion.com"/>
   <access origin="https://*.webvideocore.net"/>
   <access origin="https://cdn.mp3quran.net"/>
+  <!-- استضافة ملف تحديثات المحتوى (update-manifest.json) وملفات JSON على الفرع main -->
+  <access origin="https://raw.githubusercontent.com"/>
   <!-- الروابط الخارجية تُفتح في المتصفح/التطبيق الخارجي فقط عبر allow-intent، وليست تنقّلًا داخل WebView -->
   <allow-intent href="https://*/*"/>
   <allow-intent href="tel:*"/>

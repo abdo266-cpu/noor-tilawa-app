@@ -14,10 +14,10 @@
     build: 40100,
     widgetId: 'com.noor.tilawa',
 
-    // رابط ملف التحديثات (update-manifest.json). اتركه فارغًا لتعطيل فحص التحديثات عن بُعد.
-    // مثال: 'https://raw.githubusercontent.com/<user>/<repo>/main/update-manifest.json'
-    // يجب أن يكون https (يُسمح بـ http محليًا على localhost فقط لأغراض الاختبار).
-    updateManifestUrl: '',
+    // رابط ملف التحديثات (update-manifest.json) المستضاف على الفرع main من مستودع GitHub الرسمي.
+    // ملاحظة: لتحديث المحتوى مستقبلًا عدّل www/data/*.json ثم أعد توليد update-manifest.json
+    // عبر tools/build-update-manifest.js وادفعهما معًا على main.
+    updateManifestUrl: 'https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/update-manifest.json',
     // أقل مدة بين فحصين تلقائيين (6 ساعات)
     updateCheckIntervalMs: 6 * 60 * 60 * 1000,
     // الملفات التي يُسمح بتحديثها عن بُعد (محتوى JSON فقط — لا كود ولا HTML ولا JS)

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-23T15:32:25.752Z",
+  "content": {
+    "version": "2026.12.23",
+    "baseUrl": "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/",
+    "notes": [
+      "النسخة الأساسية الحالية من بيانات المحتوى"
+    ],
+    "files": [
+      {
+        "path": "data/quran.json",
+        "sha256": "8c3bbc553624ab9ba9edad3f78392512ebfbdb36a25089c34c4c40abb49c27e0",
+        "size": 1851291
+      },
+      {
+        "path": "data/adhkar.json",
+        "sha256": "aa172e41446396632af80b805a4aa0b8b947f68c69e385e653bba643073b2ce9",
+        "size": 148985
+      },
+      {
+        "path": "data/tafsir.json",
+        "sha256": "0488fc9cbd86e0f01be7e858e703179d95df11b1cd5b63c5c5d413779562a722",
+        "size": 2513981
+      }
+    ]
+  }
+}

@@ -52,7 +52,12 @@ worker-src 'none'; form-action 'none'
 2. **Google Play Console:** حساب المطور (25$ لمرة واحدة)، بطاقة Play App Signing (يُفضَّل)، سياسة الخصوصية (إلزامية لأن التطبيق يطلب الموقع للإذن/القبلة) وبيان Data safety (الموقع يُستخدم محليًا ولا يُرسل لخادم المالك؛ الطلبات تذهب لـ aladhan.com ومصادر الصوت).
 3. **تصنيف المحتوى والاستبيان:** تطبيق قرآن/أذكار → تعبئة استبيان المحتوى والسعر مجانًا.
 4. **إشعارات دقيقة:** `SCHEDULE_EXACT_ALARM` يتطلب منح المستخدم إذن «المنبهات والتذكيرات» (الإضافة تفتح الإعداد المناسب)؛ بدونه تُجدول التذكيرات تقريبًا.
-5. **الرابط الحقيقي لتحديثات المحتوى:** `updateManifestUrl` فارغ افتراضيًا. ارفع `update-manifest.json` + ملفات JSON على استضافة HTTPS ثابتة (GitHub Releases/Pages أو نطاقك) واضبط الرابط في `www/js/core/config.js` قبل بناء الإصدار.
+5. **تحديثات المحتوى الذاتية (مفعّلة):** `updateManifestUrl` مضبوط على `https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/update-manifest.json`، والملف `update-manifest.json` في جذر المستودع يشير إلى ملفات `www/data/*.json` على نفس الفرع. التحديث يعتمد على HTTPS + مطابقة الحجم وSHA-256 وJSON صالح ثم كتابة ذرية في IndexedDB مع إمكانية التراجع. **عند إصدار تحديث محتوى مستقبلًا:** عدّل `www/data/*.json` (وحدّث `*.data.js` إن لزم للنسخة المضمّنة) ثم شغّل:
+   ```bash
+   node tools/build-update-manifest.js --base "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/" \
+     --version "YYYY.MM.DD" --out update-manifest.json --content-notes "وصف التحديث"
+   ```
+   ثم ادفع ملفات `www/data/*.json` و`update-manifest.json` معًا على `main`. لتحديث التطبيق نفسه أضف `--app-version x.y.z --apk-url https://github.com/.../releases/download/...apk --notes "..."` وأعد توليد المانيفست بعد نشر الإصدار الجديد.
 6. **توصية مستقبلية (غير حاجزة):** توقيع `update-manifest.json` بمفتاح عام/خاص (Ed25519) وتضمين المفتاح العام في التطبيق، لأن التحقق الحالي يعتمد على HTTPS + بصمة SHA-256 داخل البيان نفسه.
 
 ## 5) ما تم التحقق منه عمليًا
