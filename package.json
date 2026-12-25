@@ -1,6 +1,6 @@
 {
   "name": "noor-tilawa",
-  "version": "4.2.2",
+  "version": "4.2.3",
   "scripts": {
     "check:csp": "node tools/update-csp.js --check",
     "check:versions": "node tools/check-versions.js",

@@ -30,12 +30,15 @@
 
   const STATIONS = [
     { id: 'saudi_quran', cat: 'quran', ar: 'إذاعة القرآن الكريم (السعودية)', en: 'Quran Radio (Saudi Arabia)', url: 'https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/playlist.m3u8' },
-    // مصدر رسمي مباشر (HLS مشفّر AES-128) مأخوذ من الموقع الرسمي للراديو المصري،
+    // مصدر صوتي فقط (MP3) لإذاعة القرآن الكريم من القاهرة:
+    // المصدر الرسمي (webvideocore) بث HLS فيديو 720p (فيه مسار فيديو)، وWebView على أندرويد
+    // يوقف تلقائيًا أي وسائط تحتوي مسار فيديو عند انتقال الصفحة للخلفية — بخلاف الصوت فقط.
+    // لذا نستخدم بثًا صوتيًا HTTPS مباشرًا (OmniRadio) ليكمل في الخلفية مثل باقي الإذاعات،
     // مع رابط احتياطي MP3 (radiojar) يُستخدم عند تعذر المصدر الأساسي.
-    { id: 'quran_cairo', cat: 'quran', ar: 'إذاعة القرآن الكريم - القاهرة', en: 'Quran Radio – Cairo', url: 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8', fallbackUrl: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
-    // قناة السنة النبوية السعودية: البث الرسمي على aloula.sba.sa يتطلب رمز hdnts قصير الصلاحية (≈10 ثوانٍ)
-    // ويقصر CORS على نطاق الموقع الرسمي، لذا لا يمكن تضمينه في المشغّل؛ نفتح الصفحة الرسمية مباشرة عبر allow-intent.
-    { id: 'sunna_saudi', cat: 'quran', ar: 'قناة السنة النبوية السعودية', en: 'Sunnah TV Channel (Saudi Arabia)', external: true, externalUrl: 'https://aloula.sba.sa/live/sunna' },
+    { id: 'quran_cairo', cat: 'quran', ar: 'إذاعة القرآن الكريم - القاهرة', en: 'Quran Radio – Cairo', url: 'https://radio.xecod.com/station/quran-cairo', fallbackUrl: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
+    // قناة السنة النبوية السعودية: بث HLS الرسمي عبر Globecast/Akamai (بدون رمز قصير الصلاحية)
+    // ويعمل داخل المشغّل مباشرة بدل فتح المتصفح الخارجي.
+    { id: 'sunna_saudi', cat: 'quran', ar: 'قناة السنة النبوية السعودية', en: 'Sunnah TV Channel (Saudi Arabia)', url: 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8' },
     { id: 'tarateel', cat: 'quran', ar: 'إذاعة تراتيل', en: 'Tarateel Radio', ...qgStation('tarateel') },
     { id: 'sakeenah', cat: 'quran', ar: 'إذاعة سكينة', en: 'Sakeenah Radio', ...qgStation('sakeenah') },
     { id: 'tafseer', cat: 'tafsir', ar: 'إذاعة التفسير', en: 'Tafsir Radio', ...qgStation('tafseer') },

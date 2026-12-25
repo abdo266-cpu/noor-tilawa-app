@@ -28,7 +28,7 @@
     'المزيد': 'More',
     'شارك التطبيق': 'Share the app',
     'الإعدادات': 'Settings',
-    'نور التلاوة • الإصدار 4.2.2': 'Noor Tilawa • Version 4.2.2',
+    'نور التلاوة • الإصدار 4.2.3': 'Noor Tilawa • Version 4.2.3',
     'أذكارك ووردك وتلاوتك في مكان واحد': 'Your adhkar, daily portion and recitation in one place',
     'افتح المصحف': 'Open the Quran',
     'أذكار اليوم': "Today's Adhkar",

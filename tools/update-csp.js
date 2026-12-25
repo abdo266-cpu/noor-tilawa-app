@@ -35,10 +35,12 @@ function buildCsp(html) {
   //   kwikmotion.com    = بث HLS لإذاعة القرآن الكريم السعودية + قناة السنة (media/connect)
   //   webvideocore.net  = بث HLS الرسمي لإذاعة القرآن الكريم من القاهرة (media/connect)
   //   radiojar.com      = بث MP3 احتياطي لإذاعة القرآن الكريم من القاهرة (media/connect)
+  //   radio.xecod.com   = بث MP3 صوتي فقط لإذاعة القرآن الكريم من القاهرة (OmniRadio، media/connect)
+  //   cdn-globecast.akamaized.net = بث HLS الرسمي لقناة السنة النبوية السعودية (media/connect)
   //   raw.githubusercontent.com = فحص تحديثات المحتوى (connect فقط)
   //   api.aladhan.com   = تقويم مواقيت الصلاة (connect فقط)
-  const MEDIA = "'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com";
-  const CONNECT = "'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://api.aladhan.com";
+  const MEDIA = "'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net";
+  const CONNECT = "'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net https://api.aladhan.com";
   const directives = [
     "default-src 'self'",
     "script-src 'self' " + hashes.join(' '),

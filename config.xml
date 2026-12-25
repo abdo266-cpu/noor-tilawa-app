@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<widget id="com.noor.tilawa" version="4.2.2" android-versionCode="40202" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+<widget id="com.noor.tilawa" version="4.2.3" android-versionCode="40203" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
   <name>نور التلاوة</name>
   <content src="index.html"/>
   <!-- الشبكة: نطاقات المحتوى والصوت فقط (HTTPS). لا يوجد أي نطاق آخر مسموح -->
@@ -11,6 +11,10 @@
   <access origin="https://*.webvideocore.net"/>
   <!-- بث احتياطي MP3 لإذاعة القرآن الكريم من القاهرة (radiojar) -->
   <access origin="https://*.radiojar.com"/>
+  <!-- بث MP3 صوتي فقط لإذاعة القرآن الكريم من القاهرة (OmniRadio) ليكمل في الخلفية -->
+  <access origin="https://radio.xecod.com"/>
+  <!-- بث HLS الرسمي لقناة السنة النبوية السعودية -->
+  <access origin="https://cdn-globecast.akamaized.net"/>
   <!-- تقويم مواقيت الصلاة (يُستخدم فقط عند تفعيل إشعارات النظام البديلة) -->
   <access origin="https://api.aladhan.com"/>
   <!-- استضافة ملف تحديثات المحتوى (update-manifest.json) وملفات JSON على الفرع main -->

@@ -10,8 +10,8 @@
   Noor.Config = Object.freeze({
     appName: 'نور التلاوة',
     // يجب أن يوازي version في config.xml و package.json
-    version: '4.2.2',
-    build: 40202,
+    version: '4.2.3',
+    build: 40203,
     widgetId: 'com.noor.tilawa',
 
     // رابط ملف التحديثات (update-manifest.json) المستضاف على الفرع main من مستودع GitHub الرسمي.

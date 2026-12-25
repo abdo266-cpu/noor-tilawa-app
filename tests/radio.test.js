@@ -35,7 +35,7 @@ function loadRadio() {
   return sandbox;
 }
 
-const ALLOWED_HOSTS = [/^([a-z0-9-]+\.)*mp3quran\.net$/, /^([a-z0-9-]+\.)*qurango\.net$/, /^([a-z0-9-]+\.)*kwikmotion\.com$/, /^([a-z0-9-]+\.)*webvideocore\.net$/, /^([a-z0-9-]+\.)*radiojar\.com$/];
+const ALLOWED_HOSTS = [/^([a-z0-9-]+\.)*mp3quran\.net$/, /^([a-z0-9-]+\.)*qurango\.net$/, /^([a-z0-9-]+\.)*kwikmotion\.com$/, /^([a-z0-9-]+\.)*webvideocore\.net$/, /^([a-z0-9-]+\.)*radiojar\.com$/, /^radio\.xecod\.com$/, /^cdn-globecast\.akamaized\.net$/];
 
 test('every radio station is unique, HTTPS, and on an allowlisted origin', () => {
   const sandbox = loadRadio();
@@ -68,23 +68,25 @@ test('Saudi Quran radio exists once and is not duplicated', () => {
   assert.equal(saudi[0].url, 'https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/playlist.m3u8');
 });
 
-test('Cairo Quran radio uses the official HLS source with radiojar MP3 backup', () => {
+test('Cairo Quran radio uses an audio-only HTTPS stream (no video track) so it keeps playing in background, with radiojar MP3 backup', () => {
   const stations = loadRadio().NoorRadio.stations;
   const cairo = stations.find((s) => s.id === 'quran_cairo');
   assert.ok(cairo);
-  assert.equal(cairo.url, 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8');
+  assert.equal(cairo.url, 'https://radio.xecod.com/station/quran-cairo');
+  // البث الأساسي يجب ألا يكون HLS فيديو: WebView يوقف الوسائط ذات مسار الفيديو عند إخفاء الصفحة
+  assert.ok(!/\.m3u8(\?|$)/i.test(cairo.url), 'Cairo primary must be audio-only, not a video HLS playlist');
   assert.equal(cairo.fallbackUrl, 'https://stream.radiojar.com/8s5u5tpdtwzuv');
   assert.ok(JSON.stringify(stations).includes('stream.radiojar.com/8s5u5tpdtwzuv'));
 });
 
-test('Saudi Sunnah channel is present with the exact required Arabic name and official URL, as external link', () => {
+test('Saudi Sunnah channel is present with the exact required Arabic name and plays in-app via its HLS stream', () => {
   const stations = loadRadio().NoorRadio.stations;
   const sunna = stations.filter((s) => s.ar === 'قناة السنة النبوية السعودية');
   assert.equal(sunna.length, 1);
   assert.equal(sunna[0].id, 'sunna_saudi');
-  assert.equal(sunna[0].external, true);
-  assert.equal(sunna[0].externalUrl, 'https://aloula.sba.sa/live/sunna');
-  assert.equal(sunna[0].url, undefined);
+  assert.equal(sunna[0].external, undefined);
+  assert.equal(sunna[0].externalUrl, undefined);
+  assert.equal(sunna[0].url, 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8');
 });
 
 test('Khalid Al-Jaleel has an apex qurango fallback (backup host returns 520 for it)', () => {
