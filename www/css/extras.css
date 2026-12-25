@@ -174,6 +174,9 @@
   transition: all .18s ease;
 }
 .radio-station:hover { border-color: var(--acc-300); background: var(--paper); }
+/* القناة الخارجية رابط <a> بنفس شكل أزرار المحطات */
+a.radio-station { text-decoration: none; color: inherit; }
+.radio-station-external .radio-station-icon { color: var(--acc-600, #c22c64); background: rgba(226, 74, 128, .1); }
 .radio-station-icon {
   flex: 0 0 auto;
   display: inline-flex;
@@ -657,8 +660,8 @@ html[dir="ltr"] .featured-card::before { right: 28px; left: auto; }
 html[dir="ltr"] .featured-card::after { left: 22px; right: auto; }
 html[dir="ltr"] .quran-hero-art { left: auto; right: 34px; }
 html[dir="ltr"] .search-results, html[dir="ltr"] .index-list { padding-left: 0; padding-right: 2px; }
-html[dir="ltr"] .page-side-btn[data-mushaf-prev] { right: max(14px, calc(50% - 400px)); left: auto; }
-html[dir="ltr"] .page-side-btn[data-mushaf-next] { left: max(14px, calc(50% - 400px)); right: auto; }
+html[dir="ltr"] .page-side-btn[data-mushaf-prev] { right: auto; left: max(14px, calc(50% - 400px)); }
+html[dir="ltr"] .page-side-btn[data-mushaf-next] { left: auto; right: max(14px, calc(50% - 400px)); }
 html[dir="ltr"] .page-side-btn .icon,
 html[dir="ltr"] .pager-btn .icon { transform: scaleX(-1); }
 html[dir="ltr"] .mushaf-foot-right { text-align: left; align-items: flex-start; }

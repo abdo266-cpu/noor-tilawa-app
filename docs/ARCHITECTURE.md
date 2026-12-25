@@ -1,4 +1,4 @@
-# معمارية نور التلاوة (الإصدار 4.1.0)
+# معمارية نور التلاوة (الإصدار 4.2.2)
 
 هذا الملف يشرح بنية التطبيق بعد المرحلة 15 (نظام قابل للتحديث والتوسّع)، وكيف تضيف ميزة أو قسمًا أو وحدة أو ملف محتوى جديدًا دون كسر ما هو قائم.
 
@@ -12,19 +12,19 @@
 
 ```
 noor/
-├─ config.xml                  إعدادات Cordova (المعرّف، الإصدار 4.1.0، versionCode 40100)
-├─ package.json                تبعيات Cordova + رقم الإصدار
-├─ update-manifest.example.json نموذج لملف التحديثات (مُولَّد بالأداة)
-├─ tools/build-update-manifest.js  أداة بناء update-manifest.json (SHA-256 + الأحجام)
-├─ docs/                       ARCHITECTURE.md (هذا الملف) و UPDATES.md
-├─ backup/pre-release-4.1.0/   نسخة احتياطية كاملة قبل تعديلات المرحلة 15
-├─ original-backup/            نسخة الأصل الأولى من التطبيق
+├─ config.xml                  إعدادات Cordova (المعرّف، الإصدار 4.2.2، versionCode 40202)
+├─ package.json                تبعيات Cordova 13 + رقم الإصدار
+├─ tools/build-update-manifest.js  أداة بناء update-manifest.json الموقّع (Ed25519 + SHA-256 + الأحجام)
+├─ tools/update-csp.js         تحديث/فحص بصمة CSP
+├─ docs/                       ARCHITECTURE.md و UPDATES.md و SECURITY.md
 ├─ plugins-local/athan/        إضافة الأذان الأصلية (Java)
 └─ www/
    ├─ index.html               الهيكل + سكربت التطبيق الرئيسي (inline)
    ├─ css/noor-pro.css         نظام التصميم «أُرجوان ملكي» 4.0 (فاتح/داكن)
    ├─ css/core-ui.css          أنماط مركز النظام (تعتمد متغيرات noor-pro.css)
    ├─ css/extras.css           أنماط الإضافات (الإذاعة، البطاقات، المحفوظات، الإحصائيات، خطة الختمة…)
+   ├─ js/vendor/hls.min.js     مكتبة HLS محلية للإذاعات
+   ├─ js/vendor/nacl-fast.min.js  TweetNaCl محلية للتحقق من توقيع Ed25519
    ├─ js/adhan.umd.min.js      مكتبة مواقيت الصلاة (طرف ثالث)
    ├─ js/athan.js              تكامل الأذان والمواقيت (مُصلَّح ومحمي)
    ├─ js/core/config.js        Noor.Config  — التكوين المركزي
@@ -69,8 +69,8 @@ noor/
 | `Noor.Errors` | `list()`، `log(scope, err)`، `clear()`، `install()` | سجل آخر 40 خطأً في الذاكرة + `localStorage['noor_error_log_v1']`. |
 | `Noor.Storage` | `schemaVersion`، `migrate(state)`، `upgrade(state, raw)`، `pushBackup(raw, label)`، `backups()`، `latestBackup()`، `exportState(state)`، `importState(text)` | ترحيلات متسلسلة غير مدمّرة مع نسخ احتياطي (آخر 3). |
 | `Noor.Features` | `configure(bridge)`، `register({id,title,tab,enabledByDefault})`، `get`، `all`، `isEnabled(id)`، `isTabEnabled(tab)`، `setEnabled(id, on)`، `applyNav()` | تبديل الأقسام من الإعدادات. أي تبويب غير مسجّل (الرئيسية/المصحف/الإعدادات) أساسي ولا يُعطَّل. |
-| `Noor.Content` | `getOverride(path)`، `listOverrides()`، `listBackup()`، `installFiles(records)`، `rollback()`، `clearOverrides()`، `loadJson(path)` | IndexedDB `noor_content_v1` (مخزنان: `files` و`backup`). `loadJson` يقرأ التحديث المثبّت إن وُجد وإلا يرجع للملف المحلي. |
-| `Noor.Updater` | `manifestUrl()`، `isAllowedUrl(url)`، `check({force})`، `installContent()`، `rollbackContent()`، `resetContent()`، `installed()`، `summarize()`، `init()` | فحص التحديثات، التحقق من البيان والملفات، التثبيت الذرّي، التراجع. |
+| `Noor.Content` | `getOverride(path)`، `listOverrides()`، `listBackup()`، `installFiles(records)`، `rollback()`، `clearOverrides()`، `loadJson(path, {forceRefresh})` | IndexedDB `noor_content_v1` (مخزنان: `files` و`backup`). `loadJson` يقرأ التحديث المثبّت إن وُجد ثم النسخة المضمّنة ثم الملف المحلي؛ `forceRefresh` يتجاوز الاثنين ويجلب من المصدر بـ `no-store`. |
+| `Noor.Updater` | `manifestUrl()`، `isAllowedUrl(url)`، `check({force})`، `installContent()`، `rollbackContent()`، `resetContent()`، `installed()`، `summarize()`، `init()` | فحص التحديثات، التحقق من توقيع Ed25519 للبيان ونطاق روابط مستودع المالك، التحقق من الملفات، التثبيت الذرّي، التراجع. |
 | `Noor.App` | `version`، `getState()`، `setState(next)`، `save()`، `toast(msg)`، `arDigits(n)`، `reload()`، `switchTab(tab)` | الجسر بين الوحدات ومنطق التطبيق الداخلي (يُنشأ في `index.html`). |
 | `Noor.SystemCenter` | `refresh()` | إعادة رسم بطاقات مركز النظام. |
 | `Noor.i18n` | `lang()`، `setLang('ar'\|'en')`، `t(key)`، `L(ar,en)`، `apply()`، `latDigits(n)`، `loadTafsirEn()` | التبديل اللغوي؛ `setLang` يحفظ `state.settings.lang` عبر `Noor.App.save()` ثم يعيد التطبيق فورًا. |
@@ -82,14 +82,18 @@ noor/
 - المفتاح: `noor_tilawa_state_v7` (لم يتغيّر حفاظًا على بيانات المستخدمين الحاليين).
 - الحقول الأساسية: `theme`، `activeTab`، `settings` (بما فيها `settings.features` و`settings.lang`)، `quran` (`lastRead`، `bookmark`، `fontSizeRem`)، `adhkar` (`chapterId`، `counts`)، `tasbih`، `prayer`، `featuredIndex`، `update`، و`_schema`.
 - حقول الإضافات (تُضاف تدريجيًا بواسطة التطبيع في `loadState` دون رفع `SCHEMA_VERSION`): `savedAyahs` (الآيات المحفوظة والملاحظات)، `khatma` (`active`، `days`، `startDate`، `startPage`، `completedAt`)، `stats` (`pages`، `days`، `daily`، `khatmas`، `lastKhatmaAt`)، ومفاتيح التذكير في `settings`: `quranReminderEnabled/Time`، `adhkarReminderEnabled/Time`، `khatmaReminderEnabled/Time`، و`settings.lang` (`ar`/`en`).
-- استماع بدون إنترنت تُخزَّن في IndexedDB `noor_offline_audio_v1` (مخزن `files`، مفتاح `key`) وتُشغَّل عبر `blob:` URL.
+- نص المصحف الكامل (~1.85MB) والأذكار لا تُكتب في `localStorage`؛ تُقرأ من IndexedDB (تحديث OTA) أو النسخة المضمّنة أو `fetch`، وتُنظَّف المفاتيح القديمة تلقائيًا. `saveState` يُبلّغ عن فشل الحفظ ولا يتجاهله، وعند تلف الحالة تُستعاد أحدث نسخة صالحة من `noor_state_backup_v1` مع حفظ الخام في `noor_state_corrupt_v1`.
+- «المهام اليومية» في الرئيسية مرتبطة بتاريخ اليوم المحلي (`state.stats.daily[YYYY-MM-DD]`) وتُصفَّر تلقائيًا مع تغيّر اليوم.
+- استماع بدون إنترنت تُخزَّن في IndexedDB `noor_offline_audio_v1` (الإصدار 2: مخزن `meta` للميتاداتا فقط + مخزن `files` للبيانات) وتُشغَّل عبر `blob:` URL مع إلغاء التحميل وحد أقصى 60MB.
 - `SCHEMA_VERSION = 2` في `www/js/core/storage.js`:
   - `m0to1`: إضافة `settings.features` مع دمج الافتراضي من `Noor.Config.features`.
   - `m1to2`: إضافة `update {autoCheck:true, lastCheck:0}`، تصحيح `prayer.cityIdx` السالب، وضبط `fontSizeRem` الشاذ.
 - قواعد الترحيل: لا حذف لأي حقل، الترحيل يعمل على نسخة (deep clone)، عند أي خطأ تبقى الحالة الأصلية كما هي، والنسخة الخام تُحفظ في `noor_state_backup_v1` قبل الترحيل (بحد أقصى 3 نسخ، وعند التخطي يُسقط الأقدم).
 - **لإضافة ترحيل جديد (مثال v2→v3):** أضف الدالة `m2to3(st)` في `storage.js`، أضفها إلى `MIGRATIONS`، وارفع `SCHEMA_VERSION` إلى 3. لا تعدّل ترحيلًا قديمًا منشورًا؛ الترحيلات تُضاف فقط.
 - التصدير/الاستيراد: `exportState` ينتج مغلفًا `{ app: 'noor-tilawa', exportedAt, schema, state }`، و`importState` يتحقق من البنية ويشغّل الترحيلات اللازمة ويرفض الملفات غير الصالحة برسالة عربية. الاستيراد من الواجهة يأخذ نسخة احتياطية `pre-import` أولًا ثم يعيد التحميل.
-- كاشات أخرى (لا تُرحَّل): `noor_tilawa_full_quran_v9`، `noor_tilawa_hisn_chapters_v7`، `noor_tilawa_prayer_v1`، `noor_tajweed_v1`، `noor_athan_v1`.
+- كاشات أخرى (لا تُرحَّل): `noor_tilawa_prayer_v1`، `noor_tajweed_v1`، `noor_athan_v1`، و`noor_content_installed_v1`/`noor_update_state_v1`، و`noor_error_log_v1`. المفاتيح القديمة لمحتوى المصحف/الأذكار في `localStorage` تُحذف عند الإقلاع.
+- «مسح جميع البيانات» يفرّغ `localStorage` و`sessionStorage` ومخازن IndexedDB الخاصة بالمحتوى والتحميلات وCacheStorage (بأفضل جهد) ويعيد الحالة الافتراضية.
+- جدولة الأذان في `athan.js` تغطي 45 يومًا قادمة (حد أقصى ~675 حدثًا أقل من سقف 1000 في الإضافة الأصلية) وتُعاد الجدولة عند فتح التطبيق/العودة للمقدمة/تغيير الإعدادات/تغيّر اليوم.
 
 ## 6) كيف تضيف ميزة/قسمًا جديدًا (مثال: «إذاعة القرآن»)
 
@@ -105,7 +109,7 @@ noor/
 
 1. ضع الملف في `www/data/` وأضف مساره إلى `contentFiles` في `config.js` و`ALLOWED` في `tools/build-update-manifest.js`.
 2. حمّله في التطبيق عبر `Noor.Content.loadJson('data/xxx.json')` بدل `fetch` المباشر (يرجع للتحديث المثبّت ثم للملف المحلي).
-3. إن كان يُخزَّن في `localStorage`، تجاوز الكاش عندما يكون هناك override (كما في `loadFullQuran`/`loadFullAdhkar`).
+3. النواة تُقرأ عبر `Noor.Content.loadJson` (تحديث IndexedDB ← النسخة المضمّنة ← fetch)؛ لا تُخزَّن بيانات المصحف الكاملة في `localStorage`. عند التلف يُستعاد أحدث backup محلي.
 
 ### كيف تضيف وحدة/شاشة إدارية جديدة
 

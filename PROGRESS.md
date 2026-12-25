@@ -1,10 +1,22 @@
-# PROGRESS — نور التلاوة 4.1.0
+# PROGRESS — نور التلاوة 4.2.2
 
-آخر تحديث: 2026-12-23
+آخر تحديث: 2026-12-25
 
-الحالة: **جاهز للإصدار 4.1.0** — التصميم الجديد «أُرجوان ملكي | Royal Orchid» مكتمل، الاستقرار أُصلح، والمرحلة 15 (نظام قابل للتحديث والتوسّع) منفّذة ومختبَرة. المتبقي فقط: بناء APK وتجربته على جهاز فعلي (غير متاح في بيئة العمل).
+الحالة: **جاهز للإصدار 4.2.2** — حزمة الإصلاحات الشاملة (CSP، تحديثات موقّعة Ed25519، تقليب المصحف، إذاعة القاهرة، الإشعارات والأذان، التخزين، التحميلات، المهام اليومية، الأمان والبناء) منفّذة ومختبَرة، وبناء APK/AAB موقّع ومرفوع على GitHub Release 4.2.2.
 
 > الإهداء محفوظ كما هو: صدقة جارية عن روح والدي ياسر خليل الخولي — تطوير م. عبدالرحمن ياسر الخولي.
+
+## 0-د) حزمة 4.2.2 (2026-12-25)
+
+- **CSP:** أُعيد توليد البصمة بوساطة `tools/update-csp.js` وأُضيف `*.radiojar.com` لـ CSP و`config.xml`، وتم تضييق `media-src`/`connect-src` إلى النطاقات الفعلية فقط. `node tools/update-csp.js --check` يعيد `CSP OK`.
+- **التحديثات الموقّعة:** `tools/build-update-manifest.js` يوقّع البيان بمفتاح Ed25519 خاص خارج المستودع، والتطبيق يتحقق عبر TweetNaCl المحلي ويقيّد الروابط بمستودع المالك فقط ويمنع تجاوز رابط البيان. `update-manifest.json` مُولَّد لـ 4.2.2.
+- **إذاعة القاهرة:** رابط HLS رسمي مُتحقَّق + احتياطي MP3 radiojar، مع إعادة تشغيل عند `ended` وتحويل تلقائي عند الفشل.
+- **المصحف:** تصحيح اتجاه تقليب الصفحات RTL/LTR للسحب والأزرار والحركة ولوحة المفاتيح، واختبارها.
+- **الأذان والإشعارات:** مسار إذن صحيح عبر `Athan.permissions` وفتح إعداد المنبهات الدقيقة، ومدى جدولة 45 يومًا (<=675 حدثًا) مع إعادة جدولة تلقائية.
+- **التخزين والبيانات:** إزالة كاش المصحف من `localStorage`، إظهار أخطاء الحفظ، استعادة النسخ الاحتياطية عند التلف، «تحديث المصادر» يجلب فعليًا، «مسح جميع البيانات» يفرّغ كل المخازن، المهام اليومية تُصفَّر يوميًا، عدّاد التخزين يشمل IndexedDB، والتحميلات بميتاداتا فقط مع إلغاء وحد 60MB.
+- **الأمان والبناء:** Cordova 13 + lock نظيف، إجراءات GitHub Actions مثبتة على SHA، فصل `npm ci --ignore-scripts` بلا أسرار عن البناء الموقّع، حذف `backup/` و`original-backup/`، وتحديث التوثيق.
+
+## 0-ج) أيقونة اللانشر وإشعار الميديا (2026-12-23)
 
 ## 0) إصلاحات ما بعد تجربة صاحب التطبيق (2026-12-23)
 
@@ -88,11 +100,11 @@
 
 ## 5) الملفات
 
-**جديدة:** `www/js/core/{config,bus,errors,storage,features,content,updater}.js`، `www/js/modules/system-center.js`، `www/css/core-ui.css`، `tools/build-update-manifest.js`، `tools/build-data-js.js`، `www/data/{quran,adhkar,tafsir}.data.js`، `www/assets/adhan_{makka,abdulbasit,refaat}.mp3`، `update-manifest.example.json`، `docs/ARCHITECTURE.md`، `docs/UPDATES.md`، `CHANGELOG.md`، `backup/pre-release-4.1.0/`.
+**جديدة:** `www/js/core/{config,bus,errors,storage,features,content,updater}.js`، `www/js/modules/system-center.js`، `www/css/core-ui.css`، `tools/build-update-manifest.js`، `tools/build-data-js.js`، `www/data/{quran,adhkar,tafsir}.data.js`، `www/assets/adhan_{makka,abdulbasit,refaat}.mp3`، `update-manifest.example.json`، `docs/ARCHITECTURE.md`، `docs/UPDATES.md`، `CHANGELOG.md`.
 
 **معدَّلة:** `www/index.html` (تصميم + استقرار + دمج النواة + إصلاح `resolveQuranPositions` + لوحة التفسير + قارئ المصحف + صوت الأذان + صياغة التواصل وسطر النسب)، `www/css/noor-pro.css` (نظام التصميم 4.0 + القارئ + لوحة التفسير + سطر النسب)، `www/js/athan.js` (إعادة كتابة محمية + تغيير المؤذن)، `www/js/core/content.js` (قراءة النسخة المضمّنة)، `config.xml`، `package.json`، `README.md`، `PROGRESS.md`.
 
-**بدون تغيير:** `www/data/*.json`، `www/js/adhan.umd.min.js`، `www/fonts/`، `www/assets/adhan_madina.mp3`، `plugins-local/`، `.github/workflows/apk.yml`، `original-backup/`.
+**بدون تغيير:** `www/data/*.json`، `www/js/adhan.umd.min.js`، `www/fonts/`، `www/assets/adhan_madina.mp3`، `plugins-local/`، `.github/workflows/apk.yml`.
 
 ## 6) الاختبارات ونتائجها
 
@@ -136,7 +148,7 @@
 
 ## 9) خطة التراجع
 
-- الكود: استرجاع `backup/pre-release-4.1.0/` (نسخة كاملة من الويب والإعدادات قبل تعديلات المرحلة 15؛ تمثّل تصميم 4.0).
+- الكود: الرجوع إلى وسم/إصدار سابق في Git (تم حذف النسخ الاحتياطية القديمة من المستودع).
 - المحتوى: «تراجع» من مركز النظام أو إعادة نشر بيان سابق.
 - التطبيق: APK بالإصدار السابق مع `android-versionCode` أعلى.
 - البيانات: تصدير/استيراد من مركز النظام أو «استعادة» آخر نسخة محلية، والترحيل نفسه لا يحذف أي حقل.

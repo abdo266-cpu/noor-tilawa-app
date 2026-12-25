@@ -29,14 +29,24 @@ function inlineScripts(html) {
 function buildCsp(html) {
   const hashes = inlineScripts(html).map((src) => "'sha256-" + crypto.createHash('sha256').update(src, 'utf8').digest('base64') + "'");
   if (!hashes.length) throw new Error('لم يُعثر على أي سكربت مضمّن في index.html');
+  // نطاقات الشبكة الفعلية فقط (بدون https: العامة في connect-src):
+  //   mp3quran.net      = تلاوات السور والإذاعات (media) + تنزيل التلاوات (connect)
+  //   qurango.net       = بث الإذاعات (إذاعة احتياطية + بعض المحطات على النطاق الجذر qurango.net)
+  //   kwikmotion.com    = بث HLS لإذاعة القرآن الكريم السعودية + قناة السنة (media/connect)
+  //   webvideocore.net  = بث HLS الرسمي لإذاعة القرآن الكريم من القاهرة (media/connect)
+  //   radiojar.com      = بث MP3 احتياطي لإذاعة القرآن الكريم من القاهرة (media/connect)
+  //   raw.githubusercontent.com = فحص تحديثات المحتوى (connect فقط)
+  //   api.aladhan.com   = تقويم مواقيت الصلاة (connect فقط)
+  const MEDIA = "'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com";
+  const CONNECT = "'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://api.aladhan.com";
   const directives = [
     "default-src 'self'",
     "script-src 'self' " + hashes.join(' '),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    "media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net",
-    "connect-src 'self' https:",
+    "media-src " + MEDIA,
+    "connect-src " + CONNECT,
     "object-src 'none'",
     "base-uri 'none'",
     "frame-src 'none'",

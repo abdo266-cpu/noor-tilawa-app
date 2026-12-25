@@ -4,8 +4,10 @@
  *      ثم تُكتب ذريًا في IndexedDB مع نسخة احتياطية تسمح بالتراجع الفوري. لا تُحدَّث أبدًا ملفات الكود/HTML/JS.
  *   2) تحديث التطبيق نفسه (APK): يُكتشف من manifest.app ويُعرض للمستخدم زر لفتح صفحة التنزيل
  *      (لا يوجد تثبيت صامت — تثبيت APK يتم من نظام أندرويد).
- * الأمان: يُرفض أي رابط غير https (باستثناء localhost للاختبار)، وتُرفض المسارات غير المصرح بها.
- * ملف الـ manifest يُضبط عبر Noor.Config.updateManifestUrl أو مؤقتًا عبر localStorage['noor_update_manifest_url'].
+ * الأمان: يُرفض أي رابط خارج نطاقات مستودع المالك على GitHub، ويجب أن يكون update-manifest.json
+ * موقّعًا بمفتاح Ed25519 الخاص بالمالك (التحقق بالمفتاح العام المضمّن في التطبيق).
+ * ثم يُتحقق لكل ملف محتوى من الحجم + SHA-256 + صلاحية JSON قبل التثبيت الذري.
+ * لا يوجد أي تجاوز لرابط الـ manifest من localStorage.
  */
 (function (global) {
   'use strict';
@@ -95,9 +97,58 @@
 
   function isAllowedUrl(url) {
     if (typeof url !== 'string' || !url || /\s/.test(url)) return false;
-    if (/^https:\/\/[^\s]+$/i.test(url)) return true;
-    // http مسموح فقط للاختبار المحلي على الجهاز نفسه
-    return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
+    // localhost مسموح فقط لاختبارات التطوير المحلية
+    if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)) return true;
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+      if (/(^|\/)\.\.(\/|$)/.test(u.pathname)) return false;
+      return (Cfg.updateAllowedPrefixes || []).some((prefix) => u.href.startsWith(prefix));
+    } catch { return false; }
+  }
+
+  // تمثيل JSON قانوني (مفاتيح مرتبة تصاعديًا) يطابق أداة البناء في Node لكانونية التوقيع.
+  function canonicalStringify(value) {
+    if (value === null || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + value.map(canonicalStringify).join(',') + ']';
+    const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
+    return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalStringify(value[k])).join(',') + '}';
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(String(b64 || ''));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    const encoded = unescape(encodeURIComponent(str));
+    const out = new Uint8Array(encoded.length);
+    for (let i = 0; i < encoded.length; i++) out[i] = encoded.charCodeAt(i);
+    return out;
+  }
+  function verifyManifestSignature(m) {
+    if (!m || typeof m !== 'object' || Array.isArray(m) || !m.signature || typeof m.signature !== 'object') {
+      throw new Error('ملف التحديثات غير موقّع');
+    }
+    const sig = m.signature;
+    const expected = Cfg.updateSigning || {};
+    if (sig.alg !== 'ed25519') throw new Error('خوارزمية توقيع ملف التحديثات غير مدعومة');
+    if (String(sig.keyId || '') !== String(expected.keyId || '')) throw new Error('مفتاح توقيع ملف التحديثات غير معروف');
+    if (!global.nacl || !global.nacl.sign || typeof global.nacl.sign.detached.verify !== 'function') {
+      throw new Error('مدقق التوقيع غير متاح');
+    }
+    const payload = Object.assign({}, m);
+    delete payload.signature;
+    let sigBytes, pubBytes;
+    try {
+      sigBytes = base64ToBytes(sig.value);
+      pubBytes = base64ToBytes(expected.publicKey);
+    } catch { throw new Error('ترميز توقيع ملف التحديثات غير صالح'); }
+    if (sigBytes.length !== 64 || pubBytes.length !== 32) throw new Error('توقيع ملف التحديثات غير صالح');
+    const ok = global.nacl.sign.detached.verify(utf8Bytes(canonicalStringify(payload)), sigBytes, pubBytes);
+    if (!ok) throw new Error('توقيع ملف التحديثات غير صالح');
+    return true;
   }
 
   /** يتحقق من صحة الـ manifest ويبني نسخة منظفة تحتوي الحقول المعروفة فقط. */
@@ -107,17 +158,19 @@
     if (m.app != null) {
       const a = m.app;
       if (typeof a !== 'object' || !/^\d+\.\d+\.\d+$/.test(String(a.version || ''))) throw new Error('رقم إصدار التطبيق غير صالح');
-      if (a.apkUrl && !isAllowedUrl(a.apkUrl)) throw new Error('رابط تنزيل التطبيق يجب أن يكون https');
+      if (a.apkUrl && !isAllowedUrl(a.apkUrl)) throw new Error('رابط تنزيل التطبيق غير مسموح');
+      if (a.sha256 && !HEX64.test(String(a.sha256))) throw new Error('بصمة ملف التطبيق غير صالحة');
       clean.app = {
         version: String(a.version),
         apkUrl: a.apkUrl ? String(a.apkUrl) : '',
+        sha256: a.sha256 ? String(a.sha256) : '',
         notes: Array.isArray(a.notes) ? a.notes.filter((x) => typeof x === 'string').slice(0, 12).map((x) => x.slice(0, 300)) : []
       };
     }
     if (m.content != null) {
       const c = m.content;
       if (typeof c !== 'object' || typeof c.version !== 'string' || !c.version.trim() || c.version.length > 40) throw new Error('رقم إصدار المحتوى غير صالح');
-      if (!isAllowedUrl(c.baseUrl)) throw new Error('رابط المحتوى يجب أن يكون https');
+      if (!isAllowedUrl(c.baseUrl)) throw new Error('رابط المحتوى غير مسموح');
       if (!Array.isArray(c.files) || !c.files.length) throw new Error('قائمة ملفات المحتوى فارغة');
       const seen = new Set();
       const files = c.files.map((f) => {
@@ -159,13 +212,13 @@
   Noor.Updater = {
     _sha256Hex: sha256Hex,
     _sanitizeManifest: sanitizeManifest,
+    _canonicalStringify: canonicalStringify,
+    _verifyManifestSignature: verifyManifestSignature,
     _compareVersions: cmpSemver,
     isAllowedUrl,
 
     manifestUrl() {
-      let override = '';
-      try { override = localStorage.getItem(K.updateManifestOverride) || ''; } catch {}
-      if (override && isAllowedUrl(override)) return override;
+      // الرابط ثابت من الإعدادات المضمّنة فقط؛ لا يُقبل أي تجاوز من localStorage.
       return Cfg.updateManifestUrl || '';
     },
 
@@ -179,7 +232,7 @@
       let contentUpdate = null;
       if (st.manifest) {
         if (st.manifest.app && cmpSemver(st.manifest.app.version, Cfg.version) > 0) {
-          appUpdate = { version: st.manifest.app.version, apkUrl: st.manifest.app.apkUrl, notes: st.manifest.app.notes || [] };
+          appUpdate = { version: st.manifest.app.version, apkUrl: st.manifest.app.apkUrl, sha256: st.manifest.app.sha256 || '', notes: st.manifest.app.notes || [] };
         }
         if (st.manifest.content && st.manifest.content.version !== (installed ? installed.version : '')) {
           contentUpdate = {
@@ -206,10 +259,13 @@
         return Object.assign({ status: 'throttled' }, this.summarize());
       }
       try {
-        if (!isAllowedUrl(url)) throw new Error('رابط التحديثات يجب أن يكون https');
+        if (!isAllowedUrl(url)) throw new Error('رابط التحديثات غير مسموح');
         const res = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + now, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const manifest = sanitizeManifest(await res.json());
+        const rawManifest = await res.json();
+        // التحقق من التوقيع أولًا: يضمن أن الروابط والبصمات كلها صادرة من المالك.
+        verifyManifestSignature(rawManifest);
+        const manifest = sanitizeManifest(rawManifest);
         st.manifest = manifest;
         st.lastCheck = now;
         st.lastError = '';
@@ -241,7 +297,7 @@
       const st = loadSt();
       const content = st.manifest && st.manifest.content;
       if (!content) throw new Error('لا يوجد تحديث محتوى متاح');
-      if (!isAllowedUrl(content.baseUrl)) throw new Error('رابط المحتوى يجب أن يكون https');
+      if (!isAllowedUrl(content.baseUrl)) throw new Error('رابط المحتوى غير مسموح');
       const base = content.baseUrl.replace(/\/?$/, '/');
       const records = [];
       for (const f of content.files) {
@@ -255,7 +311,11 @@
         const hex = sha256Hex(new Uint8Array(buf));
         if (hex !== f.sha256) throw new Error('فشل التحقق من سلامة الملف: ' + f.path);
         const text = new TextDecoder('utf-8').decode(buf);
-        try { JSON.parse(text); } catch { throw new Error('محتوى JSON غير صالح: ' + f.path); }
+        let parsed;
+        try { parsed = JSON.parse(text); } catch { throw new Error('محتوى JSON غير صالح: ' + f.path); }
+        // تحقق بنيوي كامل (عدد السور/الآيات، الأذكار، التفسير) قبل الكتابة في IndexedDB
+        try { Noor.Content.validate(f.path, parsed); }
+        catch (err) { throw new Error('محتوى غير صالح (' + f.path + '): ' + errMsg(err)); }
         records.push({ path: f.path, version: content.version, sha256: hex, size: f.size, text, savedAt: Date.now() });
       }
       try {

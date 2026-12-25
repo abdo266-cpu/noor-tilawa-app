@@ -154,7 +154,7 @@
     </div>`;
   }
 
-  function storageBytes() {
+  async function storageBytes() {
     let bytes = 0;
     try {
       for (let i = 0; i < localStorage.length; i++) {
@@ -162,11 +162,25 @@
         bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
       }
     } catch {}
+    // يُضاف حجم IndexedDB (تحديثات المحتوى + التلاوات المحمّلة) عبر تقدير التخزين الأصلي إن توفر،
+    // وإلا نحسبه يدويًا من البيانات الوصفية.
+    try {
+      if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+        const est = await navigator.storage.estimate();
+        const usage = Number(est && est.usage) || 0;
+        if (usage > bytes) bytes = usage;
+      } else {
+        let idb = 0;
+        try { if (Noor.Content && Noor.Content.listOverrides) idb += (await Noor.Content.listOverrides()).reduce((s, r) => s + (Number(r.size) || 0), 0); } catch {}
+        try { if (window.NoorExtras && NoorExtras.downloadsBytes) idb += await NoorExtras.downloadsBytes(); } catch {}
+        bytes += idb;
+      }
+    } catch {}
     return bytes;
   }
 
-  function renderDiag() {
-    const bytes = storageBytes();
+  async function renderDiag() {
+    const bytes = await storageBytes();
     $('#sys-storage').textContent = bytes > 1048576 ? `${arNum((bytes / 1048576).toFixed(1))} م.ب` : `${arNum(Math.round(bytes / 1024))} ك.ب`;
     const latest = Noor.Storage.latestBackup();
     const restoreBtn = $('#sys-restore-btn');

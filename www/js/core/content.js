@@ -136,29 +136,68 @@
       });
     },
 
-    /** القراءة الموحّدة لأي ملف JSON: تحديث مثبّت ← ثم النسخة المضمّنة (data/*.data.js) ← ثم fetch. */
-    async loadJson(path) {
+    /** يتحقق من صحة الملف إن توفرت وحدة التحقق؛ يرفع خطأً للملفات غير الصالحة. */
+    validate(path, data) {
+      if (Noor.Validation && typeof Noor.Validation.validateContentFile === 'function') {
+        return Noor.Validation.validateContentFile(path, data);
+      }
+      return null;
+    },
+
+    async _dropOverride(path) {
       try {
-        const rec = await Noor.Content.getOverride(path);
-        if (rec && typeof rec.text === 'string') {
-          try { return JSON.parse(rec.text); }
-          catch (err) {
-            // ملف تحديث تالف: أزله واستخدم الملف الأساسي
-            try { Noor.Errors && Noor.Errors.log('content.corrupt:' + path, err); } catch {}
-            try {
-              const db = await openDb();
-              db.transaction(STORE_FILES, 'readwrite').objectStore(STORE_FILES).delete(path);
-            } catch {}
-          }
-        }
+        const db = await openDb();
+        await new Promise((resolve) => {
+          try {
+            const t = db.transaction(STORE_FILES, 'readwrite');
+            t.objectStore(STORE_FILES).delete(path);
+            t.oncomplete = () => resolve(true);
+            t.onerror = () => resolve(false);
+            t.onabort = () => resolve(false);
+          } catch { resolve(false); }
+        });
       } catch {}
-      // النسخة المضمّنة تُحمَّل بوسم <script> (data/*.data.js) فتعمل حتى عند فتح index.html من file://
-      // حيث تمنع المتصفحات fetch() للملفات المحلية.
-      const bundled = global.__NOOR_BUNDLED__;
-      if (bundled && Object.prototype.hasOwnProperty.call(bundled, path)) return bundled[path];
-      const res = await fetch(path);
+    },
+
+    /** القراءة الموحّدة لأي ملف JSON: تحديث مثبّت ← ثم النسخة المضمّنة (data/*.data.js) ← ثم fetch.
+     *  opts.forceRefresh = true يتخطى التحديث المثبّت والنسخة المضمّنة ويجلب الملف من مصدره مباشرةً دون ذاكرة مؤقتة.
+     *  كل ملف يُتحقق من بنيته عبر Noor.Validation قبل تسليمه للتطبيق. */
+    async loadJson(path, opts) {
+      const forceRefresh = Boolean(opts && opts.forceRefresh);
+      if (!forceRefresh) {
+        try {
+          const rec = await Noor.Content.getOverride(path);
+          if (rec && typeof rec.text === 'string') {
+            try {
+              const parsed = JSON.parse(rec.text);
+              Noor.Content.validate(path, parsed);
+              return parsed;
+            } catch (err) {
+              // ملف تحديث تالف أو غير مطابق للبنية: أزله واستخدم الملف الأساسي
+              try { Noor.Errors && Noor.Errors.log('content.invalid:' + path, err); } catch {}
+              await Noor.Content._dropOverride(path);
+            }
+          }
+        } catch {}
+        // النسخة المضمّنة تُحمَّل بوسم <script> (data/*.data.js) فتعمل حتى عند فتح index.html من file://
+        // حيث تمنع المتصفحات fetch() للملفات المحلية.
+        const bundled = global.__NOOR_BUNDLED__;
+        if (bundled && Object.prototype.hasOwnProperty.call(bundled, path)) {
+          Noor.Content.validate(path, bundled[path]);
+          return bundled[path];
+        }
+      }
+      let url = path;
+      let init;
+      if (forceRefresh) {
+        url = path + (path.includes('?') ? '&' : '?') + '_=' + Date.now();
+        init = { cache: 'no-store' };
+      }
+      const res = await fetch(url, init);
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+      const data = await res.json();
+      Noor.Content.validate(path, data);
+      return data;
     }
   };
 })(window);

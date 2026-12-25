@@ -13,7 +13,13 @@
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const qg = (slug) => `https://backup.qurango.net/radio/${slug}`;
+  // نفس محطة qurango على النطاق الجذر — تُستخدم كرابط احتياطي (بعض المحطات مثل خالد الجليل
+  // تعمل على qurango.net بينما backup.qurango.net يعيد 520 لها).
+  const qa = (slug) => `https://qurango.net/radio/${slug}`;
+  const qgStation = (slug) => ({ url: qg(slug), fallbackUrl: qa(slug) });
   const PREFS_KEY = 'noor_radio_v1';
+  const MAX_RETRIES = 3;
+  const RETRY_DELAYS_MS = [1200, 3000, 7000];
 
   const CATS = [
     { id: 'quran', ar: 'إذاعات القرآن الكريم', en: 'Quran Radio Stations' },
@@ -24,26 +30,31 @@
 
   const STATIONS = [
     { id: 'saudi_quran', cat: 'quran', ar: 'إذاعة القرآن الكريم (السعودية)', en: 'Quran Radio (Saudi Arabia)', url: 'https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/playlist.m3u8' },
-    { id: 'quran_cairo', cat: 'quran', ar: 'إذاعة القرآن الكريم - القاهرة', en: 'Quran Radio – Cairo', url: 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eDj2EPG1TJSZ96I3501GHL8PEQn19iEPIDOufl8yq2RY/a_8zddwpw4qxwk.m3u8' },
-    { id: 'tarateel', cat: 'quran', ar: 'إذاعة تراتيل', en: 'Tarateel Radio', url: qg('tarateel') },
-    { id: 'sakeenah', cat: 'quran', ar: 'إذاعة سكينة', en: 'Sakeenah Radio', url: qg('sakeenah') },
-    { id: 'tafseer', cat: 'tafsir', ar: 'إذاعة التفسير', en: 'Tafsir Radio', url: qg('tafseer') },
-    { id: 'mukhtasartafsir', cat: 'tafsir', ar: 'إذاعة التفسير الميسر', en: 'Simplified Tafsir Radio', url: qg('mukhtasartafsir') },
-    { id: 'athkar_sabah', cat: 'adhkar', ar: 'إذاعة أذكار الصباح', en: 'Morning Adhkar Radio', url: qg('athkar_sabah') },
-    { id: 'athkar_masa', cat: 'adhkar', ar: 'إذاعة أذكار المساء', en: 'Evening Adhkar Radio', url: qg('athkar_masa') },
-    { id: 'abdulbasit_abdulsamad', cat: 'reciters', ar: 'عبد الباسط عبد الصمد', en: 'Abdul Basit Abdul Samad', url: qg('abdulbasit_abdulsamad') },
-    { id: 'abdulrahman_alsudaes', cat: 'reciters', ar: 'عبد الرحمن السديس', en: 'Abdulrahman Al-Sudais', url: qg('abdulrahman_alsudaes') },
-    { id: 'saud_alshuraim', cat: 'reciters', ar: 'سعود الشريم', en: 'Saud Al-Shuraim', url: qg('saud_alshuraim') },
-    { id: 'yasser_aldosari', cat: 'reciters', ar: 'ياسر الدوسري', en: 'Yasser Al-Dosari', url: qg('yasser_aldosari') },
-    { id: 'maher', cat: 'reciters', ar: 'ماهر المعيقلي', en: 'Maher Al-Muaiqly', url: qg('maher') },
-    { id: 'saad_alghamdi', cat: 'reciters', ar: 'سعد الغامدي', en: 'Saad Al-Ghamdi', url: qg('saad_alghamdi') },
-    { id: 'ali_jaber', cat: 'reciters', ar: 'علي جابر', en: 'Ali Jaber', url: qg('ali_jaber') },
-    { id: 'nasser_alqatami', cat: 'reciters', ar: 'ناصر القطامي', en: 'Nasser Al-Qatami', url: qg('nasser_alqatami') },
-    { id: 'abdullah_aljohany', cat: 'reciters', ar: 'عبد الله الجهني', en: 'Abdullah Al-Juhany', url: qg('abdullah_aljohany') },
-    { id: 'mohammed_ayyub', cat: 'reciters', ar: 'محمد أيوب', en: 'Muhammad Ayyub', url: qg('mohammed_ayyub') },
-    { id: 'mohammed_siddiq_alminshawi', cat: 'reciters', ar: 'محمد صديق المنشاوي', en: 'Mohamed Siddiq Al-Minshawi', url: qg('mohammed_siddiq_alminshawi') },
-    { id: 'mahmoud_khalil_alhussary', cat: 'reciters', ar: 'محمود خليل الحصري', en: 'Mahmoud Khalil Al-Hussary', url: qg('mahmoud_khalil_alhussary') },
-    { id: 'khalid_aljileel', cat: 'reciters', ar: 'خالد الجليل', en: 'Khalid Al-Jalil', url: qg('khalid_aljileel') }
+    // مصدر رسمي مباشر (HLS مشفّر AES-128) مأخوذ من الموقع الرسمي للراديو المصري،
+    // مع رابط احتياطي MP3 (radiojar) يُستخدم عند تعذر المصدر الأساسي.
+    { id: 'quran_cairo', cat: 'quran', ar: 'إذاعة القرآن الكريم - القاهرة', en: 'Quran Radio – Cairo', url: 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8', fallbackUrl: 'https://stream.radiojar.com/8s5u5tpdtwzuv' },
+    // قناة السنة النبوية السعودية: البث الرسمي على aloula.sba.sa يتطلب رمز hdnts قصير الصلاحية (≈10 ثوانٍ)
+    // ويقصر CORS على نطاق الموقع الرسمي، لذا لا يمكن تضمينه في المشغّل؛ نفتح الصفحة الرسمية مباشرة عبر allow-intent.
+    { id: 'sunna_saudi', cat: 'quran', ar: 'قناة السنة النبوية السعودية', en: 'Sunnah TV Channel (Saudi Arabia)', external: true, externalUrl: 'https://aloula.sba.sa/live/sunna' },
+    { id: 'tarateel', cat: 'quran', ar: 'إذاعة تراتيل', en: 'Tarateel Radio', ...qgStation('tarateel') },
+    { id: 'sakeenah', cat: 'quran', ar: 'إذاعة سكينة', en: 'Sakeenah Radio', ...qgStation('sakeenah') },
+    { id: 'tafseer', cat: 'tafsir', ar: 'إذاعة التفسير', en: 'Tafsir Radio', ...qgStation('tafseer') },
+    { id: 'mukhtasartafsir', cat: 'tafsir', ar: 'إذاعة التفسير الميسر', en: 'Simplified Tafsir Radio', ...qgStation('mukhtasartafsir') },
+    { id: 'athkar_sabah', cat: 'adhkar', ar: 'إذاعة أذكار الصباح', en: 'Morning Adhkar Radio', ...qgStation('athkar_sabah') },
+    { id: 'athkar_masa', cat: 'adhkar', ar: 'إذاعة أذكار المساء', en: 'Evening Adhkar Radio', ...qgStation('athkar_masa') },
+    { id: 'abdulbasit_abdulsamad', cat: 'reciters', ar: 'عبد الباسط عبد الصمد', en: 'Abdul Basit Abdul Samad', ...qgStation('abdulbasit_abdulsamad') },
+    { id: 'abdulrahman_alsudaes', cat: 'reciters', ar: 'عبد الرحمن السديس', en: 'Abdulrahman Al-Sudais', ...qgStation('abdulrahman_alsudaes') },
+    { id: 'saud_alshuraim', cat: 'reciters', ar: 'سعود الشريم', en: 'Saud Al-Shuraim', ...qgStation('saud_alshuraim') },
+    { id: 'yasser_aldosari', cat: 'reciters', ar: 'ياسر الدوسري', en: 'Yasser Al-Dosari', ...qgStation('yasser_aldosari') },
+    { id: 'maher', cat: 'reciters', ar: 'ماهر المعيقلي', en: 'Maher Al-Muaiqly', ...qgStation('maher') },
+    { id: 'saad_alghamdi', cat: 'reciters', ar: 'سعد الغامدي', en: 'Saad Al-Ghamdi', ...qgStation('saad_alghamdi') },
+    { id: 'ali_jaber', cat: 'reciters', ar: 'علي جابر', en: 'Ali Jaber', ...qgStation('ali_jaber') },
+    { id: 'nasser_alqatami', cat: 'reciters', ar: 'ناصر القطامي', en: 'Nasser Al-Qatami', ...qgStation('nasser_alqatami') },
+    { id: 'abdullah_aljohany', cat: 'reciters', ar: 'عبد الله الجهني', en: 'Abdullah Al-Juhany', ...qgStation('abdullah_aljohany') },
+    { id: 'mohammed_ayyub', cat: 'reciters', ar: 'محمد أيوب', en: 'Muhammad Ayyub', ...qgStation('mohammed_ayyub') },
+    { id: 'mohammed_siddiq_alminshawi', cat: 'reciters', ar: 'محمد صديق المنشاوي', en: 'Mohamed Siddiq Al-Minshawi', ...qgStation('mohammed_siddiq_alminshawi') },
+    { id: 'mahmoud_khalil_alhussary', cat: 'reciters', ar: 'محمود خليل الحصري', en: 'Mahmoud Khalil Al-Hussary', ...qgStation('mahmoud_khalil_alhussary') },
+    { id: 'khalid_aljileel', cat: 'reciters', ar: 'خالد الجليل', en: 'Khalid Al-Jalil', ...qgStation('khalid_aljileel') }
   ];
 
   let current = null;          // المحطة المختارة
@@ -52,7 +63,18 @@
   let connectTimer = 0;
   let bound = false;
   let suppressPauseStatus = false;
+  let suppressPauseUntil = 0;  // تجاهل أحداث pause الناتجة عن تبديل المصدر/الرابط أثناء الاتصال
+  let suppressErrorUntil = 0;  // تجاهل أحداث error المتأخرة من المصدر السابق بعد تبديل src/hls
   let hls = null;              // نسخة hls.js الحالية لبث HLS (m3u8)
+  let activeSources = [];      // روابط المحطة الحالية (أساسي ثم احتياطي)
+  let activeSourceIdx = 0;
+  let activeSourceUrl = '';
+  let playSeq = 0;             // يمنع تداخل نتائج محاولات التشغيل القديمة
+  let endedRetryTimer = 0;
+  let retryTimer = 0;          // مؤقت إعادة المحاولة مع تباعد متزايد
+  let retryCount = 0;          // عدد المحاولات المتتالية الفاشلة (0..MAX_RETRIES)
+  let retrying = false;        // لعرض حالة «إعادة محاولة الاتصال» للمستخدم
+  let wantPlaying = false;     // نية المستخدم: هل يريد الاستماع الآن؟ (لا تُستأنف المحطة بعد إيقاف/إيقاف مؤقت)
 
   const audioEl = () => $('radio-audio');
   const stationName = (s) => (isEn() ? s.en : s.ar);
@@ -75,16 +97,19 @@
       if (!raw) return;
       const p = JSON.parse(raw);
       if (p && Number.isFinite(Number(p.volume))) volume = Math.max(0, Math.min(100, Number(p.volume)));
-      if (p && p.stationId) current = stationById(p.stationId);
+      // القنوات الخارجية لا تُحفظ كمحطة حالية لأنها لا تُشغَّل داخل المشغّل
+      if (p && p.stationId) { const st = stationById(p.stationId); if (st && !st.external) current = st; }
     } catch {}
   }
   function savePrefs() {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ stationId: current ? current.id : '', volume })); } catch {}
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ stationId: current && !current.external ? current.id : '', volume })); } catch {}
   }
 
   function statusInfo() {
     switch (status) {
-      case 'connecting': return { text: L('جاري الاتصال بالمحطة...', 'Connecting to the station...'), cls: '' };
+      case 'connecting': return retrying
+        ? { text: L(`تعذر الاتصال — إعادة المحاولة (${dsp(retryCount)}/${dsp(MAX_RETRIES)})...`, `Connection failed — retrying (${latDigits(retryCount)}/${latDigits(MAX_RETRIES)})...`), cls: 'is-error' }
+        : { text: L('جاري الاتصال بالمحطة...', 'Connecting to the station...'), cls: '' };
       case 'playing': return { text: L('يعمل الآن — بث مباشر', 'Now playing — live stream'), cls: 'is-live' };
       case 'paused': return { text: L('متوقف مؤقتًا — اضغط تشغيل للمتابعة', 'Paused — press Play to resume'), cls: '' };
       case 'stopped': return { text: L('تم إيقاف الإذاعة — اضغط تشغيل للاستماع مرة أخرى', 'Radio stopped — press Play to listen again'), cls: '' };
@@ -132,6 +157,13 @@
       html += `<div class="radio-cat-group" data-radio-cat="${cat.id}">
         <span class="radio-cat-title">${esc(isEn() ? cat.en : cat.ar)}</span>
         ${list.map((s) => {
+          if (s.external) {
+            // قناة خارجية رسمية: رابط مباشر يُفتح في المتصفح عبر allow-intent (وليست بثًا داخل WebView)
+            return `<a class="radio-station radio-station-external" href="${esc(s.externalUrl)}" target="_blank" rel="noopener noreferrer" data-station-id="${esc(s.id)}">
+              <span class="radio-station-icon"><svg class="icon"><use href="#ic-share"/></svg></span>
+              <span class="radio-station-name">${esc(stationName(s))}<small>${esc(L('البث الرسمي — يُفتح في المتصفح', 'Official stream — opens in browser'))}</small></span>
+            </a>`;
+          }
           const active = current && current.id === s.id;
           const playing = active && status === 'playing';
           return `<button type="button" class="radio-station${active ? ' is-active' : ''}${playing ? ' is-playing' : ''}" data-station-id="${esc(s.id)}" aria-pressed="${active ? 'true' : 'false'}">
@@ -160,6 +192,8 @@
   }
 
   function clearConnectTimer() { if (connectTimer) { clearTimeout(connectTimer); connectTimer = 0; } }
+  function clearEndedRetry() { if (endedRetryTimer) { clearTimeout(endedRetryTimer); endedRetryTimer = 0; } }
+  function clearRetryTimer() { if (retryTimer) { clearTimeout(retryTimer); retryTimer = 0; } }
 
   function setStatus(next) {
     status = next;
@@ -167,18 +201,74 @@
     renderStations();
   }
 
-  function playStation(st) {
+  function openExternal(st) {
+    try {
+      const link = document.createElement('a');
+      link.href = st.externalUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch {}
+  }
+
+  /** إعادة المحاولة بعد استنفاد الروابط: تباعد متزايد ومحدود (3 محاولات) ولا تُستأنف بعد إيقاف المستخدم. */
+  function scheduleRetry(st) {
+    if (!wantPlaying || current !== st) return;
+    clearRetryTimer();
+    if (global.navigator && navigator.onLine === false) { retrying = false; setStatus('offline'); return; }
+    if (retryCount >= MAX_RETRIES) { retrying = false; setStatus('error'); return; }
+    retryCount += 1;
+    retrying = true;
+    setStatus('connecting');
+    const delay = RETRY_DELAYS_MS[Math.min(retryCount - 1, RETRY_DELAYS_MS.length - 1)];
+    retryTimer = setTimeout(() => {
+      retryTimer = 0;
+      if (!wantPlaying || current !== st || status !== 'connecting') return;
+      startSource(st, 0);
+    }, delay);
+  }
+
+  /** فشل المحاولة الحالية: جرّب الرابط الاحتياطي أولًا ثم انتقل لإعادة المحاولة المتباعدة. */
+  function handlePlaybackFailure() {
     const a = audioEl();
-    if (!a || !st) return;
+    clearConnectTimer();
+    if (!current || current.external) return;
+    if (status !== 'connecting' && status !== 'playing') return;
+    destroyHls();
+    if (activeSourceIdx + 1 < activeSources.length) {
+      try { if (a) a.pause(); } catch {}
+      startSource(current, activeSourceIdx + 1);
+      return;
+    }
+    scheduleRetry(current);
+  }
+
+  function startSource(st, sourceIndex) {
+    const a = audioEl();
+    if (!a || !st || st.external) return;
+    clearConnectTimer();
+    clearEndedRetry();
     if (global.navigator && navigator.onLine === false) {
       current = st;
       savePrefs();
       setStatus('offline');
       return;
     }
+    // المحطة قد تملك رابطًا أساسيًا (HLS) ورابطًا احتياطيًا (MP3) للتبديل التلقائي عند الفشل
+    const sources = [st.url, st.fallbackUrl].filter(Boolean);
+    const idx = Math.max(0, Math.min(sources.length - 1, Number(sourceIndex) || 0));
+    const sourceUrl = sources[idx] || st.url;
+    activeSources = sources;
+    activeSourceIdx = idx;
+    activeSourceUrl = sourceUrl;
+    const seq = ++playSeq;
+    suppressPauseUntil = Date.now() + 700;
+    suppressErrorUntil = Date.now() + 800;
     current = st;
     savePrefs();
-    clearConnectTimer();
     destroyHls();
     // إيقاف أي صوت آخر داخل التطبيق (تلاوات أوفلاين/أذان/سور)
     try {
@@ -189,21 +279,19 @@
     } catch {}
     try { if (window.NoorExtras && NoorExtras.stopOfflineAudio) NoorExtras.stopOfflineAudio(); } catch {}
     setStatus('connecting');
-    const useHlsJs = isHlsUrl(st.url) && canUseHlsJs();
-    const failPlayback = () => {
-      clearConnectTimer();
-      destroyHls();
-      if (status === 'connecting' || status === 'playing') {
-        setStatus(global.navigator && navigator.onLine === false ? 'offline' : 'error');
-      }
+    const useHlsJs = isHlsUrl(sourceUrl) && canUseHlsJs();
+    const failThisAttempt = () => {
+      if (seq !== playSeq) return;
+      handlePlaybackFailure();
     };
     const startPlayback = () => {
+      if (seq !== playSeq) return;
       a.volume = Math.max(0, Math.min(1, volume / 100));
       const p = a.play();
       if (p && p.catch) {
         p.catch((err) => {
           if (err && err.name === 'AbortError') return;
-          failPlayback();
+          failThisAttempt();
         });
       }
     };
@@ -212,42 +300,67 @@
         // بث HLS (m3u8) عبر hls.js المحلي فوق HTTPS — بدون أي redirect إلى HTTP أو mixed content
         const Hls = global.Hls;
         hls = new Hls({ enableWorker: false, lowLatencyMode: false, backBufferLength: 30, maxBufferLength: 30 });
-        hls.on(Hls.Events.MANIFEST_PARSED, () => { try { startPlayback(); } catch { failPlayback(); } });
-        hls.on(Hls.Events.ERROR, (evt, data) => { if (data && data.fatal) failPlayback(); });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { try { startPlayback(); } catch { failThisAttempt(); } });
+        hls.on(Hls.Events.ERROR, (evt, data) => { if (data && data.fatal) failThisAttempt(); });
         hls.attachMedia(a);
-        hls.loadSource(st.url);
+        hls.loadSource(sourceUrl);
       } else {
-        a.src = st.url;
+        a.src = sourceUrl;
         startPlayback();
       }
     } catch (err) {
-      failPlayback();
+      failThisAttempt();
       return;
     }
     connectTimer = setTimeout(() => {
       connectTimer = 0;
-      if (status === 'connecting' && a.readyState < 2) {
-        try { a.pause(); } catch {}
-        destroyHls();
-        setStatus(global.navigator && navigator.onLine === false ? 'offline' : 'error');
-      }
+      if (seq !== playSeq) return;
+      if (status === 'connecting' && a.readyState < 2) failThisAttempt();
     }, useHlsJs ? 20000 : 14000);
+  }
+
+  function playStation(st, sourceIndex) {
+    const station = typeof st === 'string' ? stationById(st) : st;
+    const a = audioEl();
+    if (!station || !a) return;
+    if (station.external) { openExternal(station); return; }
+    clearRetryTimer();
+    clearEndedRetry();
+    retryCount = 0;
+    retrying = false;
+    wantPlaying = true;
+    startSource(station, sourceIndex);
   }
 
   function pause() {
     const a = audioEl();
     if (!a) return;
     clearConnectTimer();
+    clearEndedRetry();
+    clearRetryTimer();
+    retryCount = 0;
+    retrying = false;
+    wantPlaying = false;
+    playSeq++;
     if (!a.paused) {
       try { a.pause(); } catch {}
     }
-    if (status === 'playing' || status === 'connecting') setStatus('paused');
+    if (status === 'playing' || status === 'connecting' || status === 'offline') setStatus('paused');
   }
 
   function stop() {
     const a = audioEl();
     if (!a) return;
     clearConnectTimer();
+    clearEndedRetry();
+    clearRetryTimer();
+    retryCount = 0;
+    retrying = false;
+    wantPlaying = false;
+    playSeq++;
+    activeSources = [];
+    activeSourceIdx = 0;
+    activeSourceUrl = '';
     destroyHls();
     suppressPauseStatus = true;
     try { a.pause(); a.removeAttribute('src'); a.load(); } catch {}
@@ -275,6 +388,8 @@
         if (!btn) return;
         const st = stationById(btn.dataset.stationId);
         if (!st) return;
+        // القناة الخارجية رابط رسمي يُفتح في المتصفح — اترك السلوك الافتراضي للرابط (allow-intent في Cordova)
+        if (st.external) return;
         // الضغط على المحطة الحالية أثناء التشغيل يوقف مؤقتًا
         if (current && current.id === st.id && (status === 'playing' || status === 'connecting')) { pause(); return; }
         playStation(st);
@@ -296,24 +411,51 @@
       vol.addEventListener('change', applyVol);
     }
     if (a) {
-      a.addEventListener('playing', () => { clearConnectTimer(); setStatus('playing'); });
-      a.addEventListener('waiting', () => { if (status === 'playing' || status === 'connecting') { setStatus('connecting'); } });
+      a.addEventListener('playing', () => {
+        clearConnectTimer();
+        retrying = false;
+        retryCount = 0;
+        setStatus('playing');
+      });
+      a.addEventListener('waiting', () => {
+        if (status === 'playing' || status === 'connecting') {
+          setStatus('connecting');
+          // إذا طال الانتظار بلا عودة الصوت نعتبر المحاولة فاشلة وندخل في إعادة المحاولة المتباعدة
+          if (!connectTimer) {
+            const seq = playSeq;
+            connectTimer = setTimeout(() => {
+              connectTimer = 0;
+              if (seq !== playSeq) return;
+              if (status === 'connecting' && a.readyState < 3) handlePlaybackFailure();
+            }, 15000);
+          }
+        }
+      });
       a.addEventListener('pause', () => {
         clearConnectTimer();
-        if (suppressPauseStatus) return;
+        if (suppressPauseStatus || Date.now() < suppressPauseUntil) return;
         if (status === 'playing' || status === 'connecting') setStatus('paused');
       });
       a.addEventListener('error', () => {
-        if (!a.getAttribute('src')) return;
-        clearConnectTimer();
-        if (status === 'connecting' || status === 'playing') {
-          setStatus(global.navigator && navigator.onLine === false ? 'offline' : 'error');
-        }
+        if (!activeSourceUrl || Date.now() < suppressErrorUntil) return;
+        if (status === 'connecting' || status === 'playing') handlePlaybackFailure();
       });
       a.addEventListener('stalled', () => {
         if (status === 'playing' && global.navigator && navigator.onLine === false) setStatus('offline');
       });
-      a.addEventListener('ended', () => { if (status === 'playing') setStatus('stopped'); });
+      a.addEventListener('ended', () => {
+        // البث المباشر لا يجب أن يتوقف عند ended: نعيد المحاولة بتباعد بدل حلقة إعادة تشغيل سريعة
+        if (!current || current.external || (status !== 'playing' && status !== 'connecting')) return;
+        const st = current;
+        const seq = playSeq;
+        clearEndedRetry();
+        endedRetryTimer = setTimeout(() => {
+          endedRetryTimer = 0;
+          if (seq !== playSeq || current !== st) return;
+          if (status === 'paused' || status === 'stopped' || status === 'idle' || status === 'offline') return;
+          handlePlaybackFailure();
+        }, 400);
+      });
     }
     // إيقاف الإذاعة تلقائيًا عند تشغيل أي صوت آخر داخل التطبيق
     document.addEventListener('play', (e) => {
@@ -324,7 +466,13 @@
     }, true);
     global.addEventListener('offline', () => {
       if (status === 'playing' || status === 'connecting') {
+        // نبقي wantPlaying=true كي تستأنف المحطة تلقائيًا عند عودة الشبكة (إن لم يوقفها المستخدم)
         clearConnectTimer();
+        clearEndedRetry();
+        clearRetryTimer();
+        playSeq++;
+        destroyHls();
+        retrying = false;
         try { a && a.pause(); } catch {}
         setStatus('offline');
       } else if (current) {
@@ -332,7 +480,10 @@
       }
     });
     global.addEventListener('online', () => {
-      if (status === 'offline') setStatus('idle');
+      if (status === 'offline') {
+        if (current && !current.external && wantPlaying) playStation(current);
+        else { retrying = false; setStatus('idle'); }
+      }
     });
   }
 
@@ -350,7 +501,7 @@
     stop,
     playStation: (id) => { const st = typeof id === 'string' ? stationById(id) : id; if (st) playStation(st); },
     stations: STATIONS,
-    _state: () => ({ status, current: current ? current.id : null, volume })
+    _state: () => ({ status, current: current ? current.id : null, volume, source: activeSourceUrl, sourceIndex: activeSourceIdx, sources: activeSources.slice(), retryCount, retrying, wantPlaying })
   };
 
   function init() {

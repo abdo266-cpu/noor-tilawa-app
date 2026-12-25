@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9a5a33r8tbxVgzugLRi8+xis6x77wnTHVxLqKAUiz94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net; connect-src 'self' https:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+MSacoebTmkDiPQLDsvc4RXQpcy1a1wcRB5YPz+JE7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com; connect-src 'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://api.aladhan.com; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24104d" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -153,7 +153,7 @@
     </nav>
     <div class="sidebar-foot">
       <div class="sidebar-ayah">﴿ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</div>
-      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.1</div>
+      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.2</div>
     </div>
   </aside>
 
@@ -839,6 +839,7 @@
             <div class="field-group"><label for="dl-reciter">القارئ</label><select id="dl-reciter" class="field-select"></select></div>
             <div class="field-group"><label for="dl-surah">السورة</label><select id="dl-surah" class="field-select"></select></div>
             <button id="dl-start-btn" type="button" class="btn btn-rose"><svg class="icon"><use href="#ic-download"/></svg> تحميل</button>
+            <button id="dl-cancel-btn" type="button" class="btn btn-soft hidden">إلغاء التحميل</button>
           </div>
           <div id="dl-progress" class="dl-progress hidden"><div class="dl-progress-bar"><span id="dl-progress-fill"></span></div><span id="dl-progress-text">0%</span></div>
           <p id="dl-hint" class="panel-hint">تُحفظ الملفات داخل التطبيق على جهازك وتعمل دون اتصال، ويمكنك حذفها في أي وقت.</p>
@@ -1008,11 +1009,11 @@
           <div class="scard">
             <div class="stitle"><svg class="icon"><use href="#ic-list"/></svg> البيانات</div>
             <div class="srow">
-              <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار المحفوظة على جهازك من مصدرها — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
+              <div><div class="font-bold srow-title">تحديث المصحف والأذكار</div><div class="srow-sub">إعادة تحميل بيانات المصحف والأذكار من مصدرها المحلي وتجاهل النسخ المؤقتة — أما فحص تحديثات التطبيق والمحتوى فيوجد في «مركز النظام ← التحديثات والنظام»</div></div>
               <button id="refresh-sources-btn" type="button" class="btn btn-soft btn-sm">تحديث</button>
             </div>
             <div class="srow">
-              <div><div class="font-bold srow-title">إعادة ضبط الإعدادات والعدادات</div><div class="srow-sub">يرجّع كل شيء كما كان</div></div>
+              <div><div class="font-bold srow-title">مسح جميع البيانات وإعادة الضبط</div><div class="srow-sub">يمسح إعداداتك وعداداتك ومحفوظاتك وتحديثات المحتوى والملفات المحمّلة نهائيًا من الجهاز</div></div>
               <button id="reset-all-data-btn" type="button" class="btn btn-danger-soft btn-sm">إعادة ضبط</button>
             </div>
           </div>
@@ -1171,11 +1172,14 @@
   <audio id="radio-audio" preload="none" class="hidden"></audio>
   <audio id="offline-audio" preload="none" class="hidden"></audio>
   <script src="cordova.js"></script>
+  <script src="js/vendor/nacl-fast.min.js"></script>
   <script src="js/core/config.js"></script>
   <script src="js/core/bus.js"></script>
   <script src="js/core/errors.js"></script>
   <script src="js/core/storage.js"></script>
   <script src="js/core/features.js"></script>
+  <script src="js/core/validation.js"></script>
+  <script src="js/core/mushaf-nav.js"></script>
   <script src="js/core/content.js"></script>
   <script src="js/core/updater.js"></script>
   <!-- بيانات مضمّنة بصيغة JS تعمل عند فتح index.html مباشرة (file://) بدون خادم -->
@@ -1186,10 +1190,16 @@
   <script src="js/athan.js"></script>
   <script>
     const STORAGE_KEY = 'noor_tilawa_state_v7';
-    const QURAN_CACHE_KEY = 'noor_tilawa_full_quran_v9';
-    const OLD_QURAN_CACHE_KEY = 'noor_tilawa_full_quran_v8';
-    const LEGACY_QURAN_CACHE_KEY = 'noor_tilawa_full_quran_v7';
-    const ADHKAR_CHAPTERS_CACHE_KEY = 'noor_tilawa_hisn_chapters_v7';
+    // مفاتيح قديمة كانت تحفظ المصحف كاملًا في localStorage (تجاوزت حصة التخزين) — تُنظّف تلقائيًا.
+    const LEGACY_CONTENT_CACHE_KEYS = [
+      'noor_tilawa_full_quran_v9',
+      'noor_tilawa_full_quran_v8',
+      'noor_tilawa_full_quran_v7',
+      'noor_tilawa_hisn_chapters_v7'
+    ];
+    function clearLegacyContentCaches() {
+      LEGACY_CONTENT_CACHE_KEYS.forEach((k) => { try { localStorage.removeItem(k); } catch {} });
+    }
 
     const FALLBACK_SURAHS = [
       {
@@ -1745,41 +1755,68 @@
       };
     }
 
+    function hydrateState(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid state payload');
+      const base = cloneDefaultState();
+      return {
+        ...base,
+        ...parsed,
+        // التطبيق يفتح دائمًا على الرئيسية عند كل تشغيل جديد
+        activeTab: 'home',
+        settings: { ...base.settings, ...(parsed.settings || {}) },
+        quran: normalizeQuranState(base.quran, parsed.quran || {}),
+        adhkar: {
+          ...base.adhkar,
+          ...(parsed.adhkar || {}),
+          counts: { ...(parsed.adhkar?.counts || {}) }
+        },
+        tasbih: { ...base.tasbih, ...(parsed.tasbih || {}) },
+        prayer: { ...base.prayer, ...(parsed.prayer || {}) },
+        khatma: { ...base.khatma, ...(parsed.khatma && typeof parsed.khatma === 'object' ? parsed.khatma : {}) },
+        savedAyahs: Array.isArray(parsed.savedAyahs) ? parsed.savedAyahs : [],
+        stats: {
+          khatmas: Number(parsed.stats?.khatmas) || 0,
+          lastKhatmaAt: Number(parsed.stats?.lastKhatmaAt) || 0,
+          pages: Array.isArray(parsed.stats?.pages) ? parsed.stats.pages : [],
+          days: Array.isArray(parsed.stats?.days) ? parsed.stats.days : [],
+          daily: parsed.stats && typeof parsed.stats.daily === 'object' && parsed.stats.daily ? parsed.stats.daily : {}
+        }
+      };
+    }
+
+    let stateRestoredFromBackup = false;
     function loadState() {
+      let raw = null;
+      try { raw = localStorage.getItem(STORAGE_KEY); } catch {}
+      if (!raw) return cloneDefaultState();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefaultState();
-        const parsed = JSON.parse(raw);
-        const base = cloneDefaultState();
-        return {
-          ...base,
-          ...parsed,
-          // التطبيق يفتح دائمًا على الرئيسية عند كل تشغيل جديد
-          activeTab: 'home',
-          settings: { ...base.settings, ...(parsed.settings || {}) },
-          quran: normalizeQuranState(base.quran, parsed.quran || {}),
-          adhkar: {
-            ...base.adhkar,
-            ...(parsed.adhkar || {}),
-            counts: { ...(parsed.adhkar?.counts || {}) }
-          },
-          tasbih: { ...base.tasbih, ...(parsed.tasbih || {}) },
-          prayer: { ...base.prayer, ...(parsed.prayer || {}) },
-          khatma: { ...base.khatma, ...(parsed.khatma && typeof parsed.khatma === 'object' ? parsed.khatma : {}) },
-          savedAyahs: Array.isArray(parsed.savedAyahs) ? parsed.savedAyahs : [],
-          stats: {
-            khatmas: Number(parsed.stats?.khatmas) || 0,
-            lastKhatmaAt: Number(parsed.stats?.lastKhatmaAt) || 0,
-            pages: Array.isArray(parsed.stats?.pages) ? parsed.stats.pages : [],
-            days: Array.isArray(parsed.stats?.days) ? parsed.stats.days : [],
-            daily: parsed.stats && typeof parsed.stats.daily === 'object' && parsed.stats.daily ? parsed.stats.daily : {}
+        return hydrateState(JSON.parse(raw));
+      } catch (err) {
+        try { Noor.Errors && Noor.Errors.log('storage.state_corrupt', err); } catch {}
+        // نحتفظ بالنسخة التالفة للتشخيص ونحاول استرجاع آخر نسخة احتياطية صالحة بدل التصفير الصامت.
+        try { localStorage.setItem('noor_state_corrupt_v1', raw); } catch {}
+        try {
+          const backups = window.Noor && Noor.Storage
+            ? Noor.Storage.backups()
+            : JSON.parse(localStorage.getItem('noor_state_backup_v1') || '[]');
+          if (Array.isArray(backups)) {
+            for (let i = backups.length - 1; i >= 0; i--) {
+              try {
+                const entry = backups[i];
+                const data = entry && (typeof entry.data === 'string' ? entry.data : JSON.stringify(entry.data));
+                if (!data) continue;
+                const restored = hydrateState(JSON.parse(data));
+                stateRestoredFromBackup = true;
+                return restored;
+              } catch {}
+            }
           }
-        };
-      } catch {
+        } catch {}
         return cloneDefaultState();
       }
     }
 
+    clearLegacyContentCaches();
     let state = loadState();
     // ترقية قاعدة البيانات المحلية (localStorage): نسخة احتياطية + ترحيل متسلسل آمن عبر Noor.Storage
     if (window.Noor && Noor.Storage) {
@@ -1789,9 +1826,12 @@
         const upg = Noor.Storage.upgrade(state, rawStored);
         if (upg.migrated) {
           state = upg.state;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          saveState();
         }
       } catch (e) { try { Noor.Errors.log('storage.upgrade', e); } catch {} }
+    }
+    if (stateRestoredFromBackup) {
+      setTimeout(() => { try { showToast('تم استرجاع أحدث نسخة احتياطية صالحة لبياناتك', 3600); } catch {} }, 500);
     }
     // ضمان ثبات الصفحة الافتتاحية على الرئيسية في كل تشغيل جديد
     state.activeTab = 'home';
@@ -1809,10 +1849,42 @@
     let quranSaveTimer = 0;
     let quranSearchTimer = 0;
 
+    let saveErrorAt = 0;
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
+        return true;
+      } catch (err) {
+        try { Noor.Errors && Noor.Errors.log('storage.save', err); } catch {}
+        const now = Date.now();
+        if (now - saveErrorAt > 10000) {
+          saveErrorAt = now;
+          try { showToast('تعذر حفظ بياناتك على الجهاز — مساحة التخزين ممتلئة أو غير متاحة', 3600); } catch {}
+        }
+        return false;
+      }
+    }
+
+    function localDayKey(date = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+    function todayDailyEntry() {
+      if (!state.stats || typeof state.stats !== 'object') state.stats = { pages: [], days: [], daily: {}, khatmas: 0, lastKhatmaAt: 0 };
+      if (!state.stats.daily || typeof state.stats.daily !== 'object') state.stats.daily = {};
+      const key = localDayKey();
+      let day = state.stats.daily[key];
+      if (!day || typeof day !== 'object') day = { pages: [], ayahs: 0, adhkar: 0, tasbih: 0 };
+      if (!Array.isArray(day.pages)) day.pages = [];
+      day.ayahs = Number(day.ayahs) || 0;
+      day.adhkar = Number(day.adhkar) || 0;
+      day.tasbih = Number(day.tasbih) || 0;
+      state.stats.daily[key] = day;
+      return day;
+    }
+    function bumpTodayDaily(field) {
+      const day = todayDailyEntry();
+      day[field] = (Number(day[field]) || 0) + 1;
     }
 
     function trI18n(ar, en) {
@@ -1908,18 +1980,6 @@
       };
     }
 
-    function quranCacheIsValid(list) {
-      if (!Array.isArray(list) || list.length !== 114) return false;
-      return list.every((s) => {
-        const len = Array.isArray(s?.ayahs) ? s.ayahs.length : 0;
-        return len > 0
-          && Array.isArray(s.ayahPages) && s.ayahPages.length === len
-          && Array.isArray(s.ayahJuz) && s.ayahJuz.length === len
-          && Array.isArray(s.ayahHizb) && s.ayahHizb.length === len
-          && Array.isArray(s.ayahSajda) && s.ayahSajda.length === len;
-      });
-    }
-
     function hydrateQuran(rawList) {
       SURAHS = rawList.map(fixSurah);
       quranDataVersion++;
@@ -1936,36 +1996,18 @@
 
     async function loadFullQuran(forceRefresh = false) {
       const statusEl = document.getElementById('quran-sync-status');
-
-      let contentOverride = false;
-      try { contentOverride = Boolean(window.Noor && Noor.Content && (await Noor.Content.getOverride('data/quran.json'))); } catch {}
-      if (!forceRefresh && !contentOverride) {
-        try {
-          const cached = localStorage.getItem(QURAN_CACHE_KEY);
-          if (cached) {
-            const parsedCache = JSON.parse(cached);
-            if (quranCacheIsValid(parsedCache)) {
-              hydrateQuran(parsedCache);
-              try {
-                localStorage.removeItem(OLD_QURAN_CACHE_KEY);
-                localStorage.removeItem(LEGACY_QURAN_CACHE_KEY);
-              } catch {}
-              statusEl.textContent = `${arDigits(SURAHS.length)} سورة • ${arDigits(MUSHAF_PAGES.length)} صفحة`;
-              renderQuran();
-              renderHome();
-              if (isReaderOpen()) { renderMushafPage(); fitMushafPage(); }
-              saveState();
-              return;
-            }
-          }
-        } catch {}
-      }
-
-      statusEl.textContent = 'جاري تحميل المصحف الكامل...';
+      // لا يُحفظ المصحف الكامل في localStorage (حجمه يتجاوز الحصة)؛ المصدر هو تحديث IndexedDB ثم النسخة المضمّنة.
+      // forceRefresh يتخطى الاثنين ويجلب data/quran.json من المصدر مباشرةً دون ذاكرة مؤقتة.
+      statusEl.textContent = forceRefresh ? 'جاري تحديث المصحف من المصدر...' : 'جاري تحميل المصحف الكامل...';
       try {
         const json = (window.Noor && Noor.Content)
-          ? await Noor.Content.loadJson('data/quran.json')
-          : await (async () => { const res = await fetch('data/quran.json'); if (!res.ok) throw new Error('Network error'); return res.json(); })();
+          ? await Noor.Content.loadJson('data/quran.json', { forceRefresh })
+          : await (async () => {
+            const res = await fetch(forceRefresh ? `data/quran.json?_=${Date.now()}` : 'data/quran.json', forceRefresh ? { cache: 'no-store' } : undefined);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })();
+        if (window.Noor && Noor.Validation) Noor.Validation.validateQuran(json);
         const apiSurahs = json?.data?.surahs;
         if (!Array.isArray(apiSurahs) || apiSurahs.length !== 114) throw new Error('Invalid payload');
 
@@ -2001,12 +2043,7 @@
         });
 
         hydrateQuran(cleaned);
-        try {
-          if (contentOverride) localStorage.removeItem(QURAN_CACHE_KEY);
-          else localStorage.setItem(QURAN_CACHE_KEY, JSON.stringify(SURAHS));
-          localStorage.removeItem(OLD_QURAN_CACHE_KEY);
-          localStorage.removeItem(LEGACY_QURAN_CACHE_KEY);
-        } catch {}
+        clearLegacyContentCaches();
 
         statusEl.textContent = `${arDigits(SURAHS.length)} سورة • ${arDigits(MUSHAF_PAGES.length)} صفحة`;
         renderQuran();
@@ -2014,37 +2051,27 @@
         if (isReaderOpen()) { renderMushafPage(); fitMushafPage(); }
         saveState();
       } catch {
-        statusEl.textContent = 'تعذر التحديث — تحقق من الاتصال';
+        // فشل المصدر المحلي ليس مشكلة اتصال بالإنترنت؛ لا نضلل المستخدم برسالة «تحقق من الاتصال».
+        statusEl.textContent = forceRefresh
+          ? 'تعذر تحديث المصحف من المصدر — لم تتغير البيانات المحفوظة'
+          : 'تعذر تحميل بيانات المصحف المحلية — أعد فتح التطبيق أو أعد المحاولة';
         if (!MUSHAF_PAGES.length) { buildQuranPages(); resolveQuranPositions(); renderQuran(); renderHome(); }
       }
     }
 
     async function loadFullAdhkar(forceRefresh = false) {
       const statusEl = document.getElementById('adhkar-sync-status');
-
-      let contentOverride = false;
-      try { contentOverride = Boolean(window.Noor && Noor.Content && (await Noor.Content.getOverride('data/adhkar.json'))); } catch {}
-      if (!forceRefresh && !contentOverride) {
-        try {
-          const cached = localStorage.getItem(ADHKAR_CHAPTERS_CACHE_KEY);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (Array.isArray(parsed) && parsed.length >= 10) {
-              ADHKAR_CHAPTERS = applyCustomChapters(parsed);
-              statusEl.textContent = `${ADHKAR_CHAPTERS.length} باباً مستقلاً`;
-              renderAdhkar();
-              return;
-            }
-          }
-        } catch {}
-      }
-
-      statusEl.textContent = 'جاري تحميل جميع الأبواب...';
+      statusEl.textContent = forceRefresh ? 'جاري تحديث الأذكار من المصدر...' : 'جاري تحميل جميع الأبواب...';
       try {
         const data = (window.Noor && Noor.Content)
-          ? await Noor.Content.loadJson('data/adhkar.json')
-          : await (async () => { const res = await fetch('data/adhkar.json'); if (!res.ok) throw new Error('Adhkar fetch error'); return res.json(); })();
+          ? await Noor.Content.loadJson('data/adhkar.json', { forceRefresh })
+          : await (async () => {
+            const res = await fetch(forceRefresh ? `data/adhkar.json?_=${Date.now()}` : 'data/adhkar.json', forceRefresh ? { cache: 'no-store' } : undefined);
+            if (!res.ok) throw new Error('Adhkar fetch error');
+            return res.json();
+          })();
 
+        if (window.Noor && Noor.Validation) Noor.Validation.validateAdhkar(data);
         if (!Array.isArray(data) || data.length === 0) throw new Error('Empty adhkar list');
 
         const remoteChapters = data.map((section, idx) => {
@@ -2060,16 +2087,14 @@
           return { id, title, items };
         });
         ADHKAR_CHAPTERS = applyCustomChapters(remoteChapters);
-
-        try {
-          if (contentOverride) localStorage.removeItem(ADHKAR_CHAPTERS_CACHE_KEY);
-          else localStorage.setItem(ADHKAR_CHAPTERS_CACHE_KEY, JSON.stringify(ADHKAR_CHAPTERS));
-        } catch {}
+        clearLegacyContentCaches();
 
         statusEl.textContent = `${ADHKAR_CHAPTERS.length} باباً مستقلاً`;
         renderAdhkar();
       } catch {
-        statusEl.textContent = 'الأبواب الأساسية';
+        statusEl.textContent = forceRefresh
+          ? 'تعذر تحديث الأذكار من المصدر — لم تتغير البيانات المحفوظة'
+          : (ADHKAR_CHAPTERS && ADHKAR_CHAPTERS.length ? `${ADHKAR_CHAPTERS.length} باباً مستقلاً` : 'تعذر تحميل الأذكار المحلية');
       }
     }
 
@@ -2668,9 +2693,11 @@
     function renderHome() {
       const lr = state.quran.lastRead || { surahId: 1, ayahNum: 1, page: 1 };
       const lrPage = clampPage(lr.page || 1);
-      const hasQuranProgress = Number(lr.surahId) !== 1 || Number(lr.ayahNum) !== 1 || lrPage > 1;
-      const hasAdhkar = Object.values(state.adhkar.counts).some((v) => v > 0);
-      const hasTasbih = state.tasbih.total > 0;
+      // المهام اليومية مرتبطة بتاريخ اليوم فقط وتُصفّر تلقائيًا مع بداية يوم جديد.
+      const today = (state.stats && state.stats.daily && state.stats.daily[localDayKey()]) || {};
+      const hasQuranProgress = (Array.isArray(today.pages) && today.pages.length > 0) || Number(today.ayahs) > 0;
+      const hasAdhkar = Number(today.adhkar) > 0;
+      const hasTasbih = Number(today.tasbih) > 0;
       const completed = [hasQuranProgress, hasAdhkar, hasTasbih].filter(Boolean).length;
       const pct = Math.round((completed / 3) * 100);
 
@@ -2993,7 +3020,11 @@
         tafsirLoadPromise = (window.Noor && Noor.Content
           ? Noor.Content.loadJson('data/tafsir.json')
           : fetch('data/tafsir.json').then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }))
-          .then((data) => { TAFSIR_DATA = data; return data; })
+          .then((data) => {
+            if (window.Noor && Noor.Validation) Noor.Validation.validateTafsir(data);
+            TAFSIR_DATA = data;
+            return data;
+          })
           .catch((err) => { tafsirLoadPromise = null; throw err; });
       }
       return tafsirLoadPromise;
@@ -3591,12 +3622,47 @@
     document.getElementById('refresh-sources-btn').addEventListener('click', () => {
       loadFullQuran(true);
       loadFullAdhkar(true);
-      showToast('جاري تحديث المصحف والأذكار...');
+      showToast('جاري تحديث المصحف والأذكار من المصدر...');
     });
 
-    document.getElementById('reset-all-data-btn').addEventListener('click', () => {
+    document.getElementById('reset-all-data-btn').addEventListener('click', async () => {
       closeIndexModal();
       closeQuranReader(false);
+      try { if (window.NoorRadio && NoorRadio.stop) NoorRadio.stop(); } catch {}
+      try { if (window.NoorExtras && NoorExtras.stopOfflineAudio) NoorExtras.stopOfflineAudio(); } catch {}
+      try { if (window.Athan && Athan.stop) Athan.stop(); } catch {}
+      // 1) مسح كل مفاتيح التخزين المحلي والجلسة
+      try { localStorage.clear(); } catch {}
+      try { sessionStorage.clear(); } catch {}
+      // 2) مسح تحديثات المحتوى والملفات المحمّلة من IndexedDB عبر واجهاتها ثم حذف قواعد البيانات المتبقية
+      try { if (window.Noor && Noor.Content && Noor.Content.clearOverrides) await Noor.Content.clearOverrides(); } catch {}
+      try { if (window.NoorExtras && NoorExtras.clearAllDownloads) await NoorExtras.clearAllDownloads(); } catch {}
+      try {
+        if (window.indexedDB) {
+          const names = ['noor_content_v1', 'noor_offline_audio_v1'];
+          if (typeof indexedDB.databases === 'function') {
+            try {
+              const dbs = await indexedDB.databases();
+              (dbs || []).forEach((d) => { if (d && d.name && !names.includes(d.name)) names.push(d.name); });
+            } catch {}
+          }
+          await Promise.all(names.map((name) => new Promise((resolve) => {
+            try {
+              const req = indexedDB.deleteDatabase(name);
+              const done = () => resolve();
+              req.onsuccess = done; req.onerror = done; req.onblocked = done;
+              setTimeout(done, 800);
+            } catch { resolve(); }
+          })));
+        }
+      } catch {}
+      // 3) مسح كاش المتصفح إن وُجد
+      try {
+        if (window.caches && typeof caches.keys === 'function') {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch {}
       state = cloneDefaultState();
       if (window.Noor && Noor.Storage) { try { state = Noor.Storage.migrate(state).state; } catch {} }
       saveState();
@@ -3604,7 +3670,8 @@
       if (window.Noor && Noor.Features) { try { Noor.Features.applyNav(); } catch {} }
       renderAll();
       renderHome();
-      showToast('تمت استعادة الإعدادات الافتراضية');
+      try { if (window.NoorExtras && NoorExtras.render) NoorExtras.render(); } catch {}
+      showToast('تم مسح جميع البيانات والإعدادات والملفات المحفوظة');
     });
 
     // التنقل
@@ -3777,8 +3844,14 @@
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
       if (modal && !modal.classList.contains('hidden')) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); changeMushafPage(isLtrUi() ? -1 : 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); changeMushafPage(isLtrUi() ? 1 : -1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        // منطق الاتجاه الموحّد (مُختبَر في tests/mushaf.test.js): RTL يسار=التالية، LTR يسار=السابقة
+        const d = (window.Noor && Noor.MushafNav)
+          ? Noor.MushafNav.deltaForKey(e.key, isLtrUi())
+          : (e.key === 'ArrowLeft' ? (isLtrUi() ? -1 : 1) : (isLtrUi() ? 1 : -1));
+        if (d) changeMushafPage(d);
+      }
     });
 
     const mushafStageEl = document.getElementById('mushaf-stage');
@@ -3793,10 +3866,11 @@
         const dx = e.clientX - mushafSwipeStart.x;
         const dy = e.clientY - mushafSwipeStart.y;
         mushafSwipeStart = null;
-        if (Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx) * 0.75) return;
-        // العربي (RTL): التقدّم من اليمين إلى اليسار؛ الإنجليزي (LTR): الاتجاه المعاكس المرآة
-        const forward = isLtrUi() ? dx > 0 : dx < 0;
-        changeMushafPage(forward ? 1 : -1);
+        // RTL: السحب لليمين (dx>0) = التالية؛ LTR: السحب لليسار (dx<0) = التالية (مرآة تامة).
+        const d = (window.Noor && Noor.MushafNav)
+          ? Noor.MushafNav.deltaForSwipe(dx, dy, isLtrUi())
+          : ((Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx) * 0.75) ? 0 : (isLtrUi() ? (dx < 0 ? 1 : -1) : (dx > 0 ? 1 : -1)));
+        if (d) changeMushafPage(d);
       });
       mushafStageEl.addEventListener('pointercancel', () => { mushafSwipeStart = null; });
     }
@@ -3855,6 +3929,8 @@
       const cur = state.adhkar.counts[id] || 0;
       if (cur < target) {
         state.adhkar.counts[id] = cur + 1;
+        // عدّاد المهام اليومية: يُسجَّل مرة واحدة على الأقل لكل يوم ثم يُصفّر تلقائيًا مع اليوم التالي.
+        bumpTodayDaily('adhkar');
         playClickTone(cur + 1 === target);
         saveState();
         renderAdhkar();
@@ -3920,6 +3996,7 @@
     document.getElementById('tasbih-tap-btn').addEventListener('click', () => {
       state.tasbih.current += 1;
       state.tasbih.total += 1;
+      bumpTodayDaily('tasbih');
 
       if (state.tasbih.current >= state.tasbih.goal) {
         state.tasbih.current = 0;
@@ -4190,7 +4267,7 @@
 
     const ADHAN_CHANNEL_ID = 'adhan-madina-v1';
     const REMINDER_CHANNEL_ID = 'noor-reminders-v1';
-    const ADHAN_REMOTE_URL = 'https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_(%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9).mp3';
+    // مصادر صوت الأذان محلية فقط (www/assets) — لا اعتماد على أي رابط خارجي.
     let nativeScheduleTimer = null;
     let nativeScheduleBusy = false;
     let nativeScheduleAgain = false;
@@ -4199,7 +4276,8 @@
     const foregroundReminderFired = new Set();
 
     function hasNativeNotifications() {
-      try { return Boolean(window.LocalNotifications && window.Capacitor && window.Capacitor.isNativePlatform()); } catch { return false; }
+      // الإشعارات في التطبيق الأصلي تُدار عبر إضافة Athan المحلية فقط (Cordova)؛ لا نستخدم Capacitor.
+      try { return Boolean(window.Athan); } catch { return false; }
     }
 
     // ملفات صوت الأذان المضمّنة في www/assets — لكل مؤذن ملفه الخاص
@@ -4228,13 +4306,13 @@
         audio.addEventListener('error', () => {
           if (!audio.dataset.soundFile) return;
           const tries = Number(audio.dataset.retries || 0);
-          if (tries >= 2) return;
-          audio.dataset.retries = String(tries + 1);
-          // إن تعذّر ملف المؤذن المختار: صوت المدينة ثم الرابط البعيد
+          if (tries >= 1) return;
           const madinaFile = './assets/' + ADHAN_SOUND_FILES.madina;
-          const next = tries === 0 && audio.dataset.soundFile !== madinaFile ? madinaFile : ADHAN_REMOTE_URL;
-          audio.dataset.soundFile = next;
-          audio.src = next;
+          if (audio.dataset.soundFile === madinaFile) return;
+          audio.dataset.retries = '1';
+          // إن تعذّر ملف المؤذن المختار: نرجع لصوت المدينة المضمّن محليًا فقط
+          audio.dataset.soundFile = madinaFile;
+          audio.src = madinaFile;
           if (adhanPlaying) audio.play().catch(() => {});
         });
       }
@@ -4250,15 +4328,15 @@
 
     async function requestLocalNotificationPermission() {
       try {
-        if (hasNativeNotifications()) {
-          let status = await window.LocalNotifications.checkPermissions();
-          if (status.display !== 'granted') status = await window.LocalNotifications.requestPermissions();
-          if (status.display === 'granted') {
-            queueNativeNotificationRefresh();
-            showToast('تم تفعيل الإشعارات ✓');
-            return true;
-          }
-        } else if ('Notification' in window) {
+        // التطبيق الأصلي يستخدم إضافة Athan المحلية: permissions(false) يطلب إذن الإشعارات (أندرويد 13+)
+        // ثم يفتح إعدادات المنبه الدقيق (أندرويد 12+) أو إعدادات التطبيق إن كان الإذن مرفوضًا.
+        if (window.Athan && typeof window.Athan.permissions === 'function') {
+          window.Athan.permissions(false);
+          queueNativeNotificationRefresh();
+          showToast('اتبع رسالة النظام للسماح بالإشعارات والمنبهات الدقيقة');
+          return true;
+        }
+        if ('Notification' in window) {
           const permission = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission;
           if (permission === 'granted') { showToast('تم تفعيل الإشعارات ✓'); return true; }
         }
@@ -4391,7 +4469,7 @@
     function prayerNotify(msg, strong) {
       showToast(msg, strong ? 7000 : 4500);
       if (strong) {
-        if (!window.LocalNotifications && state.settings.prayerAdhan !== false) playAdhan();
+        if (!hasNativeNotifications() && state.settings.prayerAdhan !== false) playAdhan();
         if (state.settings.vibrate && navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
       }
       try {

@@ -1,6 +1,7 @@
 package com.noor.athan;
 import android.app.*;
 import android.content.*;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
@@ -9,6 +10,7 @@ import org.json.*;
 
 public class AthanPlugin extends CordovaPlugin {
   private static final java.util.Set<String> SOUNDS=new java.util.HashSet<>(java.util.Arrays.asList("makka","madina","abdulbasit","refaat"));
+  private boolean permissionFirst=false;
   @Override public boolean execute(String a,JSONArray args,CallbackContext cb) throws JSONException {
     Context c=cordova.getActivity().getApplicationContext();
     if(a.equals("schedule")){
@@ -38,12 +40,42 @@ public class AthanPlugin extends CordovaPlugin {
   }
   private void permissions(Context c,boolean first){
     if(Build.VERSION.SDK_INT>=33 && !cordova.hasPermission("android.permission.POST_NOTIFICATIONS")){
-      cordova.requestPermission(this,1,"android.permission.POST_NOTIFICATIONS"); return;
+      permissionFirst=first;
+      cordova.requestPermission(this,1,"android.permission.POST_NOTIFICATIONS");
+      return;
     }
     if(first) return;
+    openNotificationOrAlarmSettings(c);
+  }
+  // يفتح إعدادات المنبه الدقيق (أندرويد 12+) إن لم يكن مسموحًا، وإلا يفتح إعدادات التطبيق.
+  private void openNotificationOrAlarmSettings(Context c){
     Uri me=Uri.parse("package:"+c.getPackageName());
-    if(Build.VERSION.SDK_INT>=31 && !c.getSystemService(AlarmManager.class).canScheduleExactAlarms())
-      cordova.getActivity().startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,me));
-    else cordova.getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,me));
+    Activity act=cordova.getActivity();
+    try{
+      AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
+      if(Build.VERSION.SDK_INT>=31 && am!=null && !am.canScheduleExactAlarms()){
+        act.startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,me));
+        return;
+      }
+      act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,me));
+    }catch(Exception e){
+      try{ act.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,me)); }catch(Exception ignored){}
+    }
+  }
+  @Override public void onRequestPermissionResult(int requestCode,String[] permissions,int[] grantResults) throws JSONException{
+    if(requestCode!=1) return;
+    boolean wasFirst=permissionFirst;
+    permissionFirst=false;
+    boolean granted=grantResults!=null && grantResults.length>0 && grantResults[0]==PackageManager.PERMISSION_GRANTED;
+    try{
+      if(granted){
+        // طلب الإذن من زر الصلاحيات: بعد الموافقة نكمل مباشرة إلى إعدادات المنبه الدقيق/التطبيق.
+        if(!wasFirst) openNotificationOrAlarmSettings(cordova.getActivity().getApplicationContext());
+      }else{
+        // رُفض الإذن: افتح إعدادات التطبيق ليمكن تفعيل الإشعارات يدويًا.
+        Uri me=Uri.parse("package:"+cordova.getActivity().getPackageName());
+        cordova.getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,me));
+      }
+    }catch(Exception ignored){}
   }
 }

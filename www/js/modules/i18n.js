@@ -28,7 +28,7 @@
     'المزيد': 'More',
     'شارك التطبيق': 'Share the app',
     'الإعدادات': 'Settings',
-    'نور التلاوة • الإصدار 4.2.1': 'Noor Tilawa • Version 4.2.1',
+    'نور التلاوة • الإصدار 4.2.2': 'Noor Tilawa • Version 4.2.2',
     'أذكارك ووردك وتلاوتك في مكان واحد': 'Your adhkar, daily portion and recitation in one place',
     'افتح المصحف': 'Open the Quran',
     'أذكار اليوم': "Today's Adhkar",
@@ -740,7 +740,7 @@
   const SKIP_SELECTOR = 'script, style, noscript, textarea, #mushaf-text, #tafsir-body .tafsir-text, #tafsir-body .tafsir-ayah, .featured-arabic, .mushaf-basmala, .quran-text, .ayah-text, [data-no-i18n], .lang-opt, #radio-now-name[data-station], .dhikr-arabic, .dhikr-text, .dhikr-note, .saved-ayah-text, #share-preview, .tj-lesson-body, .tj-quiz-q, .tj-quiz-opt';
 
   const ATTRS = ['placeholder', 'aria-label', 'title'];
-  const origText = new Map(); // TextNode -> original Arabic string
+  const origText = new WeakMap(); // TextNode -> original Arabic string (لا يحتفظ بالعقد المحذوفة → لا تسرب ذاكرة)
   const origAttr = new WeakMap(); // Element -> { attr: original }
   let observer = null;
   let applying = false;
@@ -944,10 +944,15 @@
   }
 
   function restoreAll() {
-    for (const [node, orig] of origText.entries()) {
-      try { if (node && node.nodeType === 3) node.nodeValue = orig; } catch {}
-    }
-    origText.clear();
+    // WeakMap غير قابل للتعداد: نمرّ على عقد النصّ الحيّة في الصفحة فقط. العقد المنفصلة تُحرَّر تلقائيًا.
+    try {
+      const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+      let cur;
+      while ((cur = walker.nextNode())) {
+        if (!origText.has(cur)) continue;
+        try { cur.nodeValue = origText.get(cur); } catch {}
+      }
+    } catch {}
     // السمات: نعيدها بالمرور على العناصر المخزّنة (WeakMap غير قابل للتعداد) → نعالج السمات المعروفة في الشجرة
     try {
       document.querySelectorAll('[placeholder], [aria-label], [title]').forEach((el) => {
@@ -1061,23 +1066,43 @@
   function loadTafsirEn() {
     if (global.__NOOR_TAFSIR_EN__) return Promise.resolve(global.__NOOR_TAFSIR_EN__);
     if (tafsirEnPromise) return tafsirEnPromise;
-    tafsirEnPromise = new Promise((resolve, reject) => {
-      const pick = () => {
-        try {
-          const b = global.__NOOR_BUNDLED__ && global.__NOOR_BUNDLED__['data/tafsir_en.json'];
-          if (b) { global.__NOOR_TAFSIR_EN__ = b; resolve(b); return true; }
-        } catch {}
-        return false;
-      };
-      if (pick()) return;
-      if (typeof document === 'undefined') { reject(new Error('no document')); return; }
-      const sc = document.createElement('script');
-      sc.src = 'data/tafsir_en.data.js';
-      sc.async = true;
-      sc.onload = () => { if (pick()) return; reject(new Error('tafsir_en missing')); };
-      sc.onerror = () => reject(new Error('tafsir_en load error'));
-      document.head.appendChild(sc);
-    }).catch((err) => { tafsirEnPromise = null; throw err; });
+    const validate = (data) => {
+      if (global.Noor && global.Noor.Validation) global.Noor.Validation.validateTafsirEn(data);
+      return data;
+    };
+    tafsirEnPromise = (async () => {
+      // 1) تحديث مثبّت في IndexedDB (مُتحقَّق من بنيته) — يُقدَّم على النسخة المضمّنة
+      try {
+        if (global.Noor && Noor.Content && typeof Noor.Content.getOverride === 'function') {
+          const rec = await Noor.Content.getOverride('data/tafsir_en.json');
+          if (rec && typeof rec.text === 'string') {
+            try {
+              const parsed = validate(JSON.parse(rec.text));
+              global.__NOOR_TAFSIR_EN__ = parsed;
+              return parsed;
+            } catch (err) {
+              try { await Noor.Content._dropOverride('data/tafsir_en.json'); } catch {}
+            }
+          }
+        }
+      } catch {}
+      // 2) النسخة المضمّنة (تُحمَّل بوسم script فتعمل عبر file://)
+      const bundled = global.__NOOR_BUNDLED__ && global.__NOOR_BUNDLED__['data/tafsir_en.json'];
+      if (bundled) { global.__NOOR_TAFSIR_EN__ = validate(bundled); return global.__NOOR_TAFSIR_EN__; }
+      if (typeof document === 'undefined') throw new Error('no document');
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'data/tafsir_en.data.js';
+        sc.async = true;
+        sc.onload = () => resolve();
+        sc.onerror = () => reject(new Error('tafsir_en load error'));
+        document.head.appendChild(sc);
+      });
+      const loaded = global.__NOOR_BUNDLED__ && global.__NOOR_BUNDLED__['data/tafsir_en.json'];
+      if (!loaded) throw new Error('tafsir_en missing');
+      global.__NOOR_TAFSIR_EN__ = validate(loaded);
+      return global.__NOOR_TAFSIR_EN__;
+    })().catch((err) => { tafsirEnPromise = null; throw err; });
     return tafsirEnPromise;
   }
 

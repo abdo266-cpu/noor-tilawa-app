@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T19:54:09.095Z",
+  "generatedAt": "2026-12-25T07:56:27.100Z",
   "content": {
-    "version": "2026.12.23.4",
+    "version": "2026.12.25.1",
     "baseUrl": "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/",
     "notes": [
-      "تحديث بيانات الأذكار: ضبط عناوين الأبواب وتحسين عرضها"
+      "تحديث بيانات المحتوى المضمّن لإصدار 4.2.2"
     ],
     "files": [
       {
@@ -22,18 +22,25 @@
         "path": "data/tafsir.json",
         "sha256": "0488fc9cbd86e0f01be7e858e703179d95df11b1cd5b63c5c5d413779562a722",
         "size": 2513981
+      },
+      {
+        "path": "data/tafsir_en.json",
+        "sha256": "9be352962e50e784a677ad971cb0cd238d9425a1fa44c2481639ccba7a0d96be",
+        "size": 1757395
       }
     ]
   },
   "app": {
-    "version": "4.2.1",
-    "apkUrl": "https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.1/noor-tilawa-4.2.1.apk",
+    "version": "4.2.2",
+    "apkUrl": "https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.2/noor-tilawa-4.2.2.apk",
     "notes": [
-      "إصلاح مشاركة التطبيق: الرسالة تتضمن رابط التحميل المباشر لأحدث إصدار وصفحة الإصدار بالعربية والإنجليزية",
-      "إضافة زر رجوع واضح في هيدر كل الشاشات الداخلية، مع دعم زر الرجوع الخلفي لأندرويد",
-      "عكس اتجاه تقليب صفحات المصحف: التالية من اليمين إلى الشمال مع حركة انتقال صحيحة ومراعاة اتجاه الواجهة عربي/إنجليزي",
-      "نقل «البيانات ومركز النظام» بالكامل داخل شاشة الإعدادات وإزالتها من قائمة «المزيد»",
-      "يشمل إصدار 4.2.1 تحسينات 4.2.0: تنظيم الواجهة، إصلاح «استخدم موقعي»، حقول الوقت بنظام 12 ساعة، وسجل التشخيص"
-    ]
+      "إصلاحات شاملة: تقليب المصحف، إذاعة القاهرة، الإشعارات والأذان، التخزين، والتحميلات"
+    ],
+    "sha256": "0eacd35e5690cdf5fb88cacdbfaa3b9e1b97b32ee24f6ca39ef6f94788965077"
+  },
+  "signature": {
+    "alg": "ed25519",
+    "keyId": "noor-main-1",
+    "value": "UujlnxtW1xkKuRFlRiiUY63Cpynh5RE1BDbdM6Ijwd8D1h5TsF9lNxh8YS6+qaZVwBib4+G16buK5BQsjpHyAg=="
   }
 }

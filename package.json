@@ -1,10 +1,17 @@
 {
   "name": "noor-tilawa",
-  "version": "4.2.1",
+  "version": "4.2.2",
+  "scripts": {
+    "check:csp": "node tools/update-csp.js --check",
+    "check:versions": "node tools/check-versions.js",
+    "check:content": "node tools/verify-content.js",
+    "test": "node --test tests",
+    "verify": "npm run check:csp && npm run check:versions && npm run check:content && npm test",
+    "check:release": "node tools/check-versions.js --online"
+  },
   "devDependencies": {
-    "cordova": "^12.0.0",
+    "cordova": "^13.0.0",
     "cordova-android": "^13.0.0",
-    "cordova-plugin-geolocation": "^5.0.0",
     "cordova-plugin-noor-athan": "file:plugins-local/athan",
     "cordova-plugin-noor-media": "file:plugins-local/media"
   },
@@ -14,10 +21,13 @@
     ],
     "plugins": {
       "cordova-plugin-geolocation": {
-        "GPS_REQUIRED": "true"
+        "GPS_REQUIRED": "false"
       },
       "cordova-plugin-noor-athan": {},
       "cordova-plugin-noor-media": {}
     }
+  },
+  "dependencies": {
+    "cordova-plugin-geolocation": "5.0.0"
   }
 }

@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<widget id="com.noor.tilawa" version="4.2.1" android-versionCode="40201" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+<widget id="com.noor.tilawa" version="4.2.2" android-versionCode="40202" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
   <name>نور التلاوة</name>
   <content src="index.html"/>
   <!-- الشبكة: نطاقات المحتوى والصوت فقط (HTTPS). لا يوجد أي نطاق آخر مسموح -->
   <access origin="https://*.mp3quran.net"/>
   <access origin="https://*.qurango.net"/>
+  <!-- بعض محطات qurango تعمل على النطاق الجذر فقط (مثل خالد الجليل) -->
+  <access origin="https://qurango.net"/>
   <access origin="https://*.kwikmotion.com"/>
   <access origin="https://*.webvideocore.net"/>
-  <access origin="https://cdn.mp3quran.net"/>
+  <!-- بث احتياطي MP3 لإذاعة القرآن الكريم من القاهرة (radiojar) -->
+  <access origin="https://*.radiojar.com"/>
+  <!-- تقويم مواقيت الصلاة (يُستخدم فقط عند تفعيل إشعارات النظام البديلة) -->
+  <access origin="https://api.aladhan.com"/>
   <!-- استضافة ملف تحديثات المحتوى (update-manifest.json) وملفات JSON على الفرع main -->
   <access origin="https://raw.githubusercontent.com"/>
   <!-- الروابط الخارجية تُفتح في المتصفح/التطبيق الخارجي فقط عبر allow-intent، وليست تنقّلًا داخل WebView -->

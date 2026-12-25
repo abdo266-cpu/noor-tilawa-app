@@ -674,8 +674,13 @@ body.reader-mode-active #toast-banner { top: calc(70px + env(safe-area-inset-top
   border: 1px solid rgba(102, 51, 196, .14); box-shadow: 0 10px 24px rgba(36, 16, 77, .16);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: all .16s ease; cursor: pointer;
 }
-.page-side-btn[data-mushaf-prev] { left: max(14px, calc(50% - 400px)); }
-.page-side-btn[data-mushaf-next] { right: max(14px, calc(50% - 400px)); }
+.page-side-btn[data-mushaf-prev] { right: max(14px, calc(50% - 400px)); }
+.page-side-btn[data-mushaf-next] { left: max(14px, calc(50% - 400px)); }
+/* LTR: مرآة تامة — السابقة يسار والتالية يمين */
+html[dir="ltr"] .page-side-btn[data-mushaf-prev] { right: auto; left: max(14px, calc(50% - 400px)); }
+html[dir="ltr"] .page-side-btn[data-mushaf-next] { left: auto; right: max(14px, calc(50% - 400px)); }
+html[dir="ltr"] .page-side-btn .icon,
+html[dir="ltr"] .pager-btn .icon { transform: scaleX(-1); }
 .page-side-btn:hover { background: #fff; transform: translateY(-50%) scale(1.06); border-color: rgba(240, 111, 159, .6); }
 .page-side-btn:disabled { opacity: .28; pointer-events: none; }
 html.dark .page-side-btn { color: var(--acc-300); background: rgba(34, 20, 58, .88); border-color: rgba(240, 111, 159, .24); }
@@ -697,11 +702,11 @@ html.dark .mushaf-page {
   border-color: rgba(240, 111, 159, .38);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 70px rgba(0, 0, 0, .55);
 }
-/* تقليب المصحف: التالية من اليمين إلى اليسار في العربي، ومعكوسة مرآة في الإنجليزي */
-@keyframes mushafTurnNextRtl { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
-@keyframes mushafTurnPrevRtl { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
-@keyframes mushafTurnNextLtr { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
-@keyframes mushafTurnPrevLtr { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+/* تقليب المصحف: في RTL التالية تدخل من الشمال (translateX(-14%)) والسابقة من اليمين؛ في LTR العكس */
+@keyframes mushafTurnNextRtl { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnPrevRtl { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnNextLtr { from { opacity: .35; transform: translateX(14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes mushafTurnPrevLtr { from { opacity: .35; transform: translateX(-14%) scale(.985); } to { opacity: 1; transform: translateX(0) scale(1); } }
 .mushaf-page.is-turn-next { animation: mushafTurnNextRtl .2s ease-out; }
 .mushaf-page.is-turn-prev { animation: mushafTurnPrevRtl .2s ease-out; }
 html[dir="ltr"] .mushaf-page.is-turn-next { animation-name: mushafTurnNextLtr; }
@@ -807,10 +812,10 @@ html.dark .pager-progress { background: rgba(255, 255, 255, .12); }
   display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 15px; border-radius: 999px;
   color: #f4effc; font-size: .78rem; font-weight: 700; border: 1px solid transparent; background: transparent; transition: all .16s ease; cursor: pointer;
 }
-/* زر «التالية» على اليمين في العربي (وعلى اليسار في الإنجليزي بالمرآة) */
-.pager-inner #mushaf-next-btn { order: 1; }
+/* في RTL: السابقة على اليمين والتالية على الشمال؛ في LTR: السابقة يسار والتالية يمين */
+.pager-inner #mushaf-prev-btn { order: 1; }
 .pager-inner #mushaf-page-indicator { order: 2; }
-.pager-inner #mushaf-prev-btn { order: 3; }
+.pager-inner #mushaf-next-btn { order: 3; }
 .pager-btn:hover { background: rgba(255, 255, 255, .09); }
 .pager-btn:disabled { opacity: .32; pointer-events: none; }
 .pager-btn .icon { width: 18px; height: 18px; }

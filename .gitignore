@@ -11,6 +11,8 @@ local.properties
 *.p12
 *.pfx
 *.b64
+*.pem
+*.key
 keystore.properties
 release-signing.properties
 debug-signing.properties

@@ -850,8 +850,11 @@
   ];
   const DL_DB = 'noor_offline_audio_v1';
   const DL_STORE = 'files';
+  const DL_META_STORE = 'meta';
+  const DL_MAX_BYTES = 60 * 1024 * 1024; // حد أقصى لحجم التلاوة الواحدة (60 م.ب)
   let dlDbPromise = null;
   let dlBusy = false;
+  let dlAbort = null;
   let offlinePlayingKey = null;
   let offlineUrl = null;
 
@@ -860,11 +863,25 @@
     dlDbPromise = new Promise((resolve, reject) => {
       if (!global.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
       let req;
-      try { req = indexedDB.open(DL_DB, 1); } catch (e) { reject(e); return; }
+      try { req = indexedDB.open(DL_DB, 2); } catch (e) { reject(e); return; }
       req.onupgradeneeded = () => {
         try {
           const db = req.result;
+          const upTx = req.transaction;
           if (!db.objectStoreNames.contains(DL_STORE)) db.createObjectStore(DL_STORE, { keyPath: 'key' });
+          if (!db.objectStoreNames.contains(DL_META_STORE)) db.createObjectStore(DL_META_STORE, { keyPath: 'key' });
+          // ترقية من الإصدار 1: بناء فهرس بيانات وصفية خفيف بدون Blobs لتفادي تحميل كل الملفات في الذاكرة.
+          if (upTx && req.oldVersion < 2 && db.objectStoreNames.contains(DL_STORE)) {
+            const metaStore = upTx.objectStore(DL_META_STORE);
+            const curReq = upTx.objectStore(DL_STORE).openCursor();
+            curReq.onsuccess = () => {
+              const cur = curReq.result;
+              if (!cur) return;
+              const r = cur.value || {};
+              if (r.key) metaStore.put(dlMetaOf(r));
+              cur.continue();
+            };
+          }
         } catch {}
       };
       req.onsuccess = () => resolve(req.result);
@@ -872,15 +889,38 @@
     }).catch((err) => { dlDbPromise = null; throw err; });
     return dlDbPromise;
   }
+  function dlMetaOf(rec) {
+    return {
+      key: rec.key,
+      reciterId: rec.reciterId,
+      surahId: rec.surahId,
+      surahNameAr: rec.surahNameAr,
+      surahNameEn: rec.surahNameEn,
+      size: Number(rec.size) || 0,
+      savedAt: Number(rec.savedAt) || 0
+    };
+  }
+  // قائمة التحميلات: بيانات وصفية فقط (بدون Blobs) حتى لا تُستهلك الذاكرة.
   async function dlAll() {
     const db = await dlDb();
     return new Promise((resolve, reject) => {
       try {
-        const tx = db.transaction(DL_STORE, 'readonly');
-        const req = tx.objectStore(DL_STORE).getAll();
+        const tx = db.transaction(DL_META_STORE, 'readonly');
+        const req = tx.objectStore(DL_META_STORE).getAll();
         req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
         req.onerror = () => reject(req.error || new Error('IndexedDB read failed'));
       } catch (e) { reject(e); }
+    });
+  }
+  async function dlHas(key) {
+    const db = await dlDb();
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(DL_META_STORE, 'readonly');
+        const req = tx.objectStore(DL_META_STORE).get(key);
+        req.onsuccess = () => resolve(Boolean(req.result));
+        req.onerror = () => resolve(false);
+      } catch { resolve(false); }
     });
   }
   async function dlGet(key) {
@@ -898,8 +938,9 @@
     const db = await dlDb();
     return new Promise((resolve, reject) => {
       try {
-        const tx = db.transaction(DL_STORE, 'readwrite');
+        const tx = db.transaction([DL_STORE, DL_META_STORE], 'readwrite');
         tx.objectStore(DL_STORE).put(rec);
+        tx.objectStore(DL_META_STORE).put(dlMetaOf(rec));
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
         tx.onabort = () => reject(tx.error || new Error('IndexedDB write aborted'));
@@ -910,12 +951,39 @@
     const db = await dlDb();
     return new Promise((resolve, reject) => {
       try {
-        const tx = db.transaction(DL_STORE, 'readwrite');
+        const tx = db.transaction([DL_STORE, DL_META_STORE], 'readwrite');
         tx.objectStore(DL_STORE).delete(key);
+        tx.objectStore(DL_META_STORE).delete(key);
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => reject(tx.error || new Error('IndexedDB delete failed'));
       } catch (e) { reject(e); }
     });
+  }
+  async function clearAllDownloads() {
+    try { if (dlAbort) { try { dlAbort.abort(); } catch {} dlAbort = null; } } catch {}
+    stopOfflineAudio();
+    const db = await dlDb();
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction([DL_STORE, DL_META_STORE], 'readwrite');
+        tx.objectStore(DL_STORE).clear();
+        tx.objectStore(DL_META_STORE).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('IndexedDB clear failed'));
+        tx.onabort = () => reject(tx.error || new Error('IndexedDB clear aborted'));
+      } catch (e) { reject(e); }
+    });
+  }
+  async function downloadsBytes() {
+    try {
+      const all = await dlAll();
+      return all.reduce((sum, r) => sum + (Number(r.size) || 0), 0);
+    } catch { return 0; }
+  }
+  function cancelDownload() {
+    if (!dlAbort) return false;
+    try { dlAbort.abort(); } catch {}
+    return true;
   }
   function reciterLabel(r) { return isEn() ? r.en : r.ar; }
   function reciterById(id) { return RECITERS.find((r) => r.id === id) || null; }
@@ -959,9 +1027,10 @@
     const su = surahById(surahId);
     const sName = isEn() ? surahEn(surahId) : (su ? su.name : `#${surahId}`);
     const btn = $('dl-start-btn');
+    const cancelBtn = $('dl-cancel-btn');
     try {
-      const existing = await dlGet(key).catch(() => null);
-      if (existing) { toast(L('هذه السورة محمّلة بالفعل لهذا القارئ', 'This surah is already downloaded for this reciter')); return; }
+      const exists = await dlHas(key);
+      if (exists) { toast(L('هذه السورة محمّلة بالفعل لهذا القارئ', 'This surah is already downloaded for this reciter')); return; }
     } catch {}
     if (global.navigator && navigator.onLine === false) {
       toast(L('لا يوجد اتصال بالإنترنت. تحتاج اتصالًا لتحميل التلاوة، وباقي التطبيق يعمل بدون إنترنت.', 'No internet connection. You need a connection to download the recitation; the rest of the app works offline.'), 3600);
@@ -969,14 +1038,18 @@
     }
     const url = `${reciter.base}${String(surahId).padStart(3, '0')}.mp3`;
     dlBusy = true;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    dlAbort = controller;
     if (btn) btn.disabled = true;
+    if (cancelBtn) cancelBtn.classList.remove('hidden');
     setDlProgress(0, '0%');
     try {
       let res;
-      try { res = await fetch(url, { mode: 'cors' }); }
-      catch (e) { throw new Error(global.navigator && navigator.onLine === false ? 'offline' : 'network'); }
+      try { res = await fetch(url, { mode: 'cors', signal: controller ? controller.signal : undefined }); }
+      catch (e) { if (e && e.name === 'AbortError') throw e; throw new Error(global.navigator && navigator.onLine === false ? 'offline' : 'network'); }
       if (!res.ok) throw new Error('http');
       const total = Number(res.headers.get('content-length')) || 0;
+      if (total > DL_MAX_BYTES) { try { if (controller) controller.abort(); } catch {} throw new Error('toolarge'); }
       let blob;
       if (res.body && res.body.getReader) {
         const reader = res.body.getReader();
@@ -987,17 +1060,25 @@
           const { done, value } = await reader.read();
           if (done) break;
           if (value) {
-            chunks.push(value);
             received += value.length || value.byteLength || 0;
+            if (received > DL_MAX_BYTES) {
+              try { await reader.cancel(); } catch {}
+              try { if (controller) controller.abort(); } catch {}
+              throw new Error('toolarge');
+            }
+            chunks.push(value);
             const pct = total ? Math.min(99, (received / total) * 100) : 0;
-            setDlProgress(total ? pct : 50, total ? null : `${fmtBytes(received)}`);
+            setDlProgress(total ? pct : 50, total ? null : `${fmtBytes(received)} / ${fmtBytes(DL_MAX_BYTES)}`);
           }
         }
         blob = new Blob(chunks, { type: 'audio/mpeg' });
+        chunks.length = 0;
       } else {
         blob = await res.blob();
       }
+      if (controller && controller.signal.aborted) throw new Error('canceled');
       if (!blob || !blob.size) throw new Error('empty');
+      if (blob.size > DL_MAX_BYTES) throw new Error('toolarge');
       setDlProgress(100, '100%');
       await dlPut({
         key, reciterId: reciter.id, surahId,
@@ -1006,14 +1087,18 @@
       });
       toast(L(`تم تحميل سورة ${sName} بصوت ${reciter.ar} — يمكنك الاستماع إليها بدون إنترنت`, `Surah ${sName} by ${reciter.en} downloaded — you can listen offline`), 3400);
     } catch (err) {
-      const code = err && err.message;
-      if (code === 'offline') toast(L('انقطع الاتصال بالإنترنت — تعذر إكمال التحميل', 'Connection lost — download could not be completed'), 3400);
+      const code = (err && err.name === 'AbortError') ? 'canceled' : (err && err.message);
+      if (code === 'toolarge') toast(L(`حجم الملف أكبر من الحد المسموح (${fmtBytes(DL_MAX_BYTES)}) — اختر سورة أقصر`, `The file exceeds the allowed size (${fmtBytes(DL_MAX_BYTES)}) — pick a shorter surah`), 3600);
+      else if (code === 'canceled') toast(L('تم إلغاء التحميل', 'Download canceled'));
+      else if (code === 'offline') toast(L('انقطع الاتصال بالإنترنت — تعذر إكمال التحميل', 'Connection lost — download could not be completed'), 3400);
       else if (code === 'http') toast(L('تعذر العثور على ملف التلاوة على الخادم، جرّب قارئًا أو سورة أخرى', 'The recitation file was not found on the server; try another reciter or surah'), 3600);
       else if (code === 'network') toast(L('تعذر الاتصال بخادم التحميل — تأكد من الاتصال بالإنترنت', 'Could not reach the download server — check your internet connection'), 3600);
       else toast(L('تعذر حفظ التلاوة على الجهاز', 'Could not save the recitation on this device'), 3400);
     } finally {
       dlBusy = false;
+      dlAbort = null;
       if (btn) btn.disabled = false;
+      if (cancelBtn) cancelBtn.classList.add('hidden');
       setTimeout(hideDlProgress, 700);
       renderDownloads();
     }
@@ -1054,7 +1139,12 @@
     } catch (_) {}
     audio.src = offlineUrl;
     try { audio.volume = 1; await audio.play(); }
-    catch (err) { toast(L('تعذر تشغيل التلاوة', 'Could not play the recitation')); offlinePlayingKey = null; }
+    catch (err) {
+      toast(L('تعذر تشغيل التلاوة', 'Could not play the recitation'));
+      offlinePlayingKey = null;
+      try { audio.removeAttribute('src'); audio.load(); } catch {}
+      if (offlineUrl) { try { URL.revokeObjectURL(offlineUrl); } catch {} offlineUrl = null; }
+    }
     try { if (typeof state !== 'undefined' && state && state.activeTab === 'downloads') renderDownloads(); } catch {}
   }
 
@@ -1283,6 +1373,8 @@
     // استماع بدون إنترنت
     const dlBtn = $('dl-start-btn');
     if (dlBtn) dlBtn.addEventListener('click', startDownload);
+    const dlCancel = $('dl-cancel-btn');
+    if (dlCancel) dlCancel.addEventListener('click', () => { if (!cancelDownload()) toast(L('لا يوجد تحميل جارٍ', 'No download in progress')); });
     const dlList = $('dl-list');
     if (dlList) {
       dlList.addEventListener('click', (e) => {
@@ -1320,6 +1412,9 @@
     saveAyah,
     openAyahSheet,
     stopOfflineAudio,
+    cancelDownload,
+    clearAllDownloads,
+    downloadsBytes,
     // للاختبارات والاستخدام الداخلي
     _startKhatma: startKhatma,
     _cancelKhatma: cancelKhatma,

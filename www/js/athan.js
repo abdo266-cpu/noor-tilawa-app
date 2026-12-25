@@ -18,7 +18,10 @@ function athanSync(){
     const leadEl=document.getElementById('prayer-lead');
     const lead=Number(leadEl&&leadEl.value)||0;
     const alertOn=state.prayer.alert!==false;
-    for(let n=0;n<120;n++){
+    // 45 يومًا كحد أقصى: 15 حدثًا/يوم كحد أعلى = 675 حدثًا، أقل من حد الإضافة الأصلي (1000 حدث).
+    // وتُعاد الجدولة تلقائيًا عند فتح التطبيق أو العودة إليه أو تغيّر الإعدادات أو اليوم.
+    const ATHAN_RANGE_DAYS=45;
+    for(let n=0;n<ATHAN_RANGE_DAYS;n++){
       const d=new Date();d.setDate(d.getDate()+n);
       const ts=athanTimes(d);
       if(ts) ts.forEach((t,i)=>{
@@ -76,8 +79,15 @@ function athanUI(){
       }
     }catch(err){try{console.warn('[Noor] adhan sound change:',err);}catch{}}
   });
-  q('#a-perm').onclick=()=>{try{window.Athan&&Athan.permissions();}catch{}};
-  let last='';setInterval(()=>{try{const k=JSON.stringify([state.prayer,state.settings]);if(k!==last){last=k;athanSync();}}catch{}},3000);
+  q('#a-perm').onclick=()=>{try{if(window.Athan){Athan.permissions();setTimeout(()=>{try{queueNativeNotificationRefresh();}catch{}},1200);}}catch{}};
+  let last='';let lastDay='';
+  setInterval(()=>{
+    try{
+      const k=JSON.stringify([state.prayer,state.settings]);
+      const day=localDayKey();
+      if(k!==last||day!==lastDay){last=k;lastDay=day;athanSync();}
+    }catch{}
+  },3000);
   document.addEventListener('deviceready',()=>{try{if(window.Athan){Athan.permissions(true);athanSync();}}catch{}});
   document.addEventListener('resume',()=>{try{athanSync();}catch{}});
 }
