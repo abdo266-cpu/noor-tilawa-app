@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+MSacoebTmkDiPQLDsvc4RXQpcy1a1wcRB5YPz+JE7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net; connect-src 'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net https://api.aladhan.com; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OItEM/NedYfrspWwwNdU2RatS9j4fbA+G+F75uPdxTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net; connect-src 'self' https://raw.githubusercontent.com https://*.mp3quran.net https://*.qurango.net https://qurango.net https://*.kwikmotion.com https://*.webvideocore.net https://*.radiojar.com https://radio.xecod.com https://cdn-globecast.akamaized.net https://api.aladhan.com; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24104d" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -153,7 +153,7 @@
     </nav>
     <div class="sidebar-foot">
       <div class="sidebar-ayah">﴿ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</div>
-      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.3</div>
+      <div class="sidebar-version">نور التلاوة • الإصدار 4.2.4</div>
     </div>
   </aside>
 
@@ -1687,7 +1687,8 @@
       },
       adhkar: {
         chapterId: 1001,
-        counts: {}
+        counts: {},
+        countsDay: ''
       },
       tasbih: {
         phrase: 'سُبْحَانَ اللَّهِ',
@@ -1718,7 +1719,8 @@
         },
         adhkar: {
           chapterId: defaultState.adhkar.chapterId,
-          counts: {}
+          counts: {},
+          countsDay: ''
         },
         tasbih: { ...defaultState.tasbih },
         featuredIndex: defaultState.featuredIndex,
@@ -1758,6 +1760,10 @@
     function hydrateState(parsed) {
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid state payload');
       const base = cloneDefaultState();
+      const todayKey = localDayKey();
+      const parsedAdhkar = parsed.adhkar || {};
+      // عدادات الأذكار مرتبطة بتاريخ اليوم: تُصفّر إذا كان اليوم مختلفًا. الحالة القديمة بلا countsDay تُعتمد كعدادات اليوم الحالي.
+      const adhkarSameDay = !parsedAdhkar.countsDay || parsedAdhkar.countsDay === todayKey;
       return {
         ...base,
         ...parsed,
@@ -1767,8 +1773,9 @@
         quran: normalizeQuranState(base.quran, parsed.quran || {}),
         adhkar: {
           ...base.adhkar,
-          ...(parsed.adhkar || {}),
-          counts: { ...(parsed.adhkar?.counts || {}) }
+          ...parsedAdhkar,
+          countsDay: todayKey,
+          counts: adhkarSameDay ? { ...(parsedAdhkar.counts || {}) } : {}
         },
         tasbih: { ...base.tasbih, ...(parsed.tasbih || {}) },
         prayer: { ...base.prayer, ...(parsed.prayer || {}) },
@@ -1885,6 +1892,14 @@
     function bumpTodayDaily(field) {
       const day = todayDailyEntry();
       day[field] = (Number(day[field]) || 0) + 1;
+    }
+    // عدادات الأذكار («تم الذكر»/التكرار) مرتبطة بتاريخ اليوم مثل بطاقة «إنجاز اليوم»: تُصفّر تلقائيًا عند بداية يوم جديد.
+    function ensureAdhkarDay() {
+      const key = localDayKey();
+      if (state.adhkar.countsDay === key) return false;
+      state.adhkar.counts = {};
+      state.adhkar.countsDay = key;
+      return true;
     }
 
     function trI18n(ar, en) {
@@ -2731,6 +2746,22 @@
       document.getElementById('featured-reflection').textContent = trText(feat.reflection);
     }
 
+    // إعادة رسم بطاقة «إنجاز اليوم» وواجهة الأذكار تلقائيًا عند تغيّر اليوم والتطبيق حيّ في الخلفية أو مفتوح عبر منتصف الليل.
+    let homeDayKey = localDayKey();
+    function refreshDailyIfDayChanged() {
+      const key = localDayKey();
+      if (key === homeDayKey) return false;
+      homeDayKey = key;
+      try { renderHome(); } catch (err) { try { console.warn('[Noor] renderHome (day change):', err); } catch {} }
+      try {
+        if (ensureAdhkarDay()) {
+          saveState();
+          renderAdhkar();
+        }
+      } catch (err) { try { console.warn('[Noor] renderAdhkar (day change):', err); } catch {} }
+      return true;
+    }
+
     // فهرس بحث المصحف: يُحسب تطبيع النصوص مرة واحدة عند أول بحث ثم يُعاد استخدامه لكل حرف يكتبه المستخدم
     function getQuranSearchIndex() {
       if (quranSearchIndex) return quranSearchIndex;
@@ -2897,6 +2928,7 @@
     }
 
     function renderAdhkar() {
+      if (ensureAdhkarDay()) { try { saveState(); } catch {} }
       const chapterSelect = document.getElementById('adhkar-chapter-select');
       chapterSelect.innerHTML = ADHKAR_CHAPTERS
         .map((ch) => `<option value="${ch.id}">${escapeHtml(chLabel(ch))} (${arDigits(ch.items.length)})</option>`)
@@ -3924,6 +3956,7 @@
     document.getElementById('adhkar-list').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-dhikr-id]');
       if (!btn || btn.disabled) return;
+      ensureAdhkarDay();
       const id = btn.dataset.dhikrId;
       const target = Number(btn.dataset.dhikrTarget) || 1;
       const cur = state.adhkar.counts[id] || 0;
@@ -4954,11 +4987,21 @@
     loadFullQuran();
     loadFullAdhkar();
     renderPrayer();
-    setInterval(() => { try { renderPrayer(); } catch {} }, 1000);
+    setInterval(() => {
+      try { renderPrayer(); } catch {}
+      refreshDailyIfDayChanged();
+    }, 1000);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) flushQuranSave();
-      else { try { renderPrayer(); } catch {} }
+      else {
+        try { renderPrayer(); } catch {}
+        refreshDailyIfDayChanged();
+      }
     });
+    document.addEventListener('resume', () => {
+      try { renderPrayer(); } catch {}
+      refreshDailyIfDayChanged();
+    }, false);
     window.addEventListener('pagehide', flushQuranSave);
     window.addEventListener('beforeunload', flushQuranSave);
   </script>
