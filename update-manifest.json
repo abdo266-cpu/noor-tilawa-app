@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T16:33:40.863Z",
+  "generatedAt": "2026-12-25T18:00:23.387Z",
   "content": {
     "version": "2026.12.25.1",
     "baseUrl": "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/",
@@ -22,11 +22,6 @@
         "path": "data/tafsir.json",
         "sha256": "0488fc9cbd86e0f01be7e858e703179d95df11b1cd5b63c5c5d413779562a722",
         "size": 2513981
-      },
-      {
-        "path": "data/tafsir_en.json",
-        "sha256": "9be352962e50e784a677ad971cb0cd238d9425a1fa44c2481639ccba7a0d96be",
-        "size": 1757395
       }
     ]
   },
@@ -41,6 +36,6 @@
   "signature": {
     "alg": "ed25519",
     "keyId": "noor-main-1",
-    "value": "fXnUFh0rJUCXFR2zf/ep71/tC1NrAAqtRqSIiCykphO1XLrpB7J+eW95lIIyIFQK+3NjLuUYW76yCmUEEk2aAA=="
+    "value": "e1n1iCxris3AzOLLgeXl9oOEFp1z/NxL8oRFCiYKvIcz322BxEvyI27rlS50MGzwJ8B3k+LazYb3XSCRn73QAw=="
   }
 }
