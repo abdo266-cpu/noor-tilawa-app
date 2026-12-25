@@ -52,11 +52,11 @@
     }),
 
     // روابط مشاركة التطبيق: رابط تحميل مباشر لآخر إصدار منشور فعليًا على GitHub + صفحة الإصدار.
-    // الإصدار 4.2.3 هو الإصدار الحالي؛ (npm run check:release -- --online يتحقق من الرابط بعد النشر).
+    // الإصدار 4.2.4 هو الإصدار الحالي؛ (npm run check:release -- --online يتحقق من الرابط بعد النشر).
     share: Object.freeze({
-      publishedVersion: '4.2.3',
-      downloadUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.3/noor-tilawa-4.2.3.apk',
-      releaseUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/tag/4.2.3'
+      publishedVersion: '4.2.4',
+      downloadUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.4/noor-tilawa-4.2.4.apk',
+      releaseUrl: 'https://github.com/abdo266-cpu/noor-tilawa-app/releases/tag/4.2.4'
     }),
 
     // الميزات القابلة للتفعيل/التعطيل من مركز النظام (الأقسام الأساسية: الرئيسية، المصحف، الإعدادات غير قابلة للتعطيل)

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T13:42:04.414Z",
+  "generatedAt": "2026-12-25T16:33:40.863Z",
   "content": {
     "version": "2026.12.25.1",
     "baseUrl": "https://raw.githubusercontent.com/abdo266-cpu/noor-tilawa-app/main/www/",
@@ -31,16 +31,16 @@
     ]
   },
   "app": {
-    "version": "4.2.3",
-    "apkUrl": "https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.3/noor-tilawa-4.2.3.apk",
+    "version": "4.2.4",
+    "apkUrl": "https://github.com/abdo266-cpu/noor-tilawa-app/releases/download/4.2.4/noor-tilawa-4.2.4.apk",
     "notes": [
-      "إصلاح استمرار إذاعة القرآن الكريم من القاهرة في الخلفية (بث صوتي فقط)"
+      "إصلاح الإنجازات اليومية: بطاقة «إنجاز اليوم» وعدادات الأذكار تتصفّر تلقائيًا مع اليوم الجديد"
     ],
-    "sha256": "ed70cfe1c209e398b5f36dd19b0cd7bec656b8447d2441ef3cabf2161a245a8e"
+    "sha256": "a088d848ab9c2b3f3b589b790be172ec84ad57f86a24701265d2cff341956033"
   },
   "signature": {
     "alg": "ed25519",
     "keyId": "noor-main-1",
-    "value": "mDvjYZAip5xb9/oSuEXoA1ex5Qhh2lUXaZhqGA078rukoiZKz2JSwYy5OKmwyt+/dxVS5iYxyKKQIpuj0ITjDg=="
+    "value": "fXnUFh0rJUCXFR2zf/ep71/tC1NrAAqtRqSIiCykphO1XLrpB7J+eW95lIIyIFQK+3NjLuUYW76yCmUEEk2aAA=="
   }
 }
